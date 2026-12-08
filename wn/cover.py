@@ -9,9 +9,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 
 WIDTH, HEIGHT = 1200, 630
-BG = (250, 247, 239)
+BG = (255, 253, 248)
 INK = (24, 27, 31)
-PAPER = (250, 247, 239)
+PAPER = (255, 253, 248)
 ORANGE = (215, 83, 39)
 MUTED = (157, 157, 151)
 FONT_PATHS = (

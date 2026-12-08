@@ -165,6 +165,12 @@ def build_html(article: dict, date_str: str, settings, cover_src: str = "") -> s
             f'style="display:block;width:100%;height:auto;" alt="技术精选封面"></p>'
         )
     intro = article.get("intro") or article.get("digest") or ""
+    title_html = ""
+    if not cover_html:
+        title_html = (
+            f'<h1 style="margin:0 0 18px;font-size:26px;line-height:1.5;'
+            f'font-weight:700;color:{INK};letter-spacing:0.3px;">{esc(title)}</h1>'
+        )
     items_html = "\n".join(_item_block(item, idx) for idx, item in enumerate(article.get("items", []), 1))
 
     closing = article.get("closing") or ""
@@ -195,16 +201,8 @@ def build_html(article: dict, date_str: str, settings, cover_src: str = "") -> s
 <!-- 微信公众号正文：全选复制下面这一整块，粘贴到公众号编辑器即可 -->
 <div id="wx-article" style="max-width:677px;margin:0 auto;background:{PAPER};font-family:{FONT};color:{BODY};-webkit-font-smoothing:antialiased;">
   {cover_html}
-  <section style="background:{INK};padding:38px 26px 32px;border-bottom:4px solid {ACCENT};">
-    <p style="margin:0 0 20px;font-family:{MONO};font-size:11px;letter-spacing:1.6px;color:{ACCENT};">
-      TECH NOTES / {len(article.get('items', []))} STORIES
-    </p>
-    <h1 style="margin:0;font-size:27px;line-height:1.42;font-weight:700;color:#fbf8f2;letter-spacing:0.3px;">{esc(title)}</h1>
-    <p style="margin:16px 0 0;font-size:12px;letter-spacing:2px;color:#8b8f96;">{esc(article.get('cover_tag') or '')}</p>
-    <div style="margin:24px 0 0;width:46px;height:2px;background:{ACCENT};"></div>
-  </section>
-
   <section style="padding:28px 26px 0;">
+    {title_html}
     <p style="margin:0;font-size:16px;line-height:1.9;color:#4b463d;text-align:justify;">{esc(intro)}</p>
     {digest_html}
   </section>
