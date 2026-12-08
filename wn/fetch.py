@@ -13,6 +13,7 @@ from urllib.parse import urljoin
 import feedparser
 from bs4 import BeautifulSoup
 
+from . import aiskills
 from .common import canonical_url, clean_html, clean_title, get, log, slugify
 from .sources import (
     FEEDS,
@@ -418,6 +419,15 @@ def collect(settings) -> tuple[list[dict], dict[str, int]]:
                 items = []
             stats[name] = len(items)
             all_items.extend(items)
+
+    log("抓取 AI skill / 工具源 ...")
+    try:
+        skill_items = aiskills.collect(settings)
+        stats["AI 工具源"] = len(skill_items)
+        all_items.extend(skill_items)
+    except Exception as exc:
+        log(f"  [失败] AI 工具源: {type(exc).__name__} {exc}")
+        stats["AI 工具源"] = 0
 
     log(f"抓取完成：{len(all_items)} 条原始条目，用时 {time.time() - started:.1f}s")
     return all_items, stats

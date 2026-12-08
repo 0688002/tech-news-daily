@@ -25,8 +25,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--mock", action="store_true", help="不调用 AI，用规则兜底稿")
     parser.add_argument("--no-images", action="store_true", help="跳过配图下载")
     parser.add_argument("--no-youtube", action="store_true", help="跳过 YouTube")
-    parser.add_argument("--top", type=int, default=0, help="文章条数，默认 10")
-    parser.add_argument("--pool", type=int, default=0, help="候选池大小，默认 36")
+    parser.add_argument("--no-deai", action="store_true", help="跳过去 AI 味润色")
+    parser.add_argument("--top", type=int, default=0, help="文章条数，默认 5")
+    parser.add_argument("--pool", type=int, default=0, help="候选池大小，默认 30")
     parser.add_argument("--quiet", action="store_true", help="减少日志")
     return parser.parse_args()
 
@@ -69,6 +70,8 @@ def main() -> int:
     if args.no_images:
         settings.images_enabled = False
         settings.embed_images = False
+    if args.no_deai:
+        settings.deai_pass = False
 
     try:
         datetime.strptime(settings.date, "%Y-%m-%d")

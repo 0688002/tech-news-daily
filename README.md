@@ -1,7 +1,7 @@
 # 技术早八 · 每日技术新闻 → 公众号文章
 
-每天自动从 GitHub Trending、Hacker News、Reddit、YouTube 和十几个中文科技源抓新闻，
-用大模型挑出 10 条、写成中文总结，输出一篇**全内联样式、可直接粘贴进微信公众号编辑器**的 HTML。
+每天自动从 GitHub Trending、Hacker News、Reddit、YouTube、AI skill/工具源和十几个中文科技源抓新闻，
+用大模型挑出当天最有价值的 5 条、写成中文总结，输出一篇**全内联样式、可直接粘贴进微信公众号编辑器**的 HTML。
 
 产物示例：`output/2026-12-08.html`，配图在 `images/2026-12-08/`。
 
@@ -9,12 +9,13 @@
 
 ## 它每天做什么
 
-1. **抓**：GitHub Trending、Hacker News、Reddit r/programming、YouTube 技术频道（RSS + 搜索 + 可选字幕）、机器之心、InfoQ、Solidot、少数派、小众软件、异次元、IT之家、蓝点网、开源中国、cnBeta、36氪、V2EX。
-2. **筛**：URL 规范化 + 标题相似度去重，按"源权重 × 热度 × 时效 × 你的兴趣词（Java / AI / 装机折腾 / 软件工具 / 安全）"打分，再做分类配额，得到 36 条候选。
-3. **写**：把候选喂给任意 OpenAI 兼容接口，要求输出严格 JSON：标题、摘要、导语、10 条正文（130–200 字）、每条一句点评、结尾互动。提示词里锁死了分类配比和"至少 1 条 GitHub 项目"。
-4. **配图**：GitHub 项目用官方 OG 卡片图，YouTube 用官方缩略图，下载到本地并内联为 base64（复制粘贴不丢图）。
-5. **排版**：纸感底色 + 墨黑封面 + 单一橙色强调色，全部 inline style，不依赖 `<style>`、class、JS，兼容公众号编辑器。
-6. **兜底**：模型挂了 / 没配 Key → 输出规则摘录稿，并在 JSON 里标记 `degraded`，绝不断更。
+1. **抓**：GitHub Trending、Hacker News、Reddit r/programming、YouTube 技术频道（RSS + 搜索 + 可选字幕）、AI skill / MCP / 工具推荐源（GitHub topic 搜索 + 10 个 AI 工具仓库的 release 更新）、量子位、雷峰网、InfoQ、Solidot、阮一峰、少数派、小众软件、异次元、IT之家、爱范儿、快科技、蓝点网、开源中国、钛媒体、V2EX。
+2. **筛**：URL 规范化 + 标题相似度去重，按"源权重 × 热度 × 时效 × 你的兴趣词（Java / AI / Agent / 装机折腾 / 软件工具 / 安全）"打分，再做分类配额，得到 30 条候选。
+3. **写**：把候选喂给任意 OpenAI 兼容接口，要求输出严格 JSON：标题、摘要、导语、5 条正文（160–220 字）、每条一句点评、结尾互动。提示词里锁死了分类配比和"AI skill / 工具类至少 1 条"。
+4. **润色**：成稿后再走一遍 `SKILL.md` 里的「去 AI 味」规范，只改表达、不动事实和链接，删掉二元句式、废话开场、黑话大词、假深刻结尾这类东西。
+5. **配图**：GitHub 项目用官方 OG 卡片图，YouTube 用官方缩略图，下载到本地并内联为 base64（复制粘贴不丢图）。
+6. **排版**：纸感底色 + 墨黑封面 + 单一橙色强调色，全部 inline style，不依赖 `<style>`、class、JS，兼容公众号编辑器。
+7. **兜底**：模型挂了 / 没配 Key → 输出规则摘录稿，并在 JSON 里标记 `degraded`，绝不断更。
 
 ## 快速开始（本机）
 
@@ -84,6 +85,7 @@ python main.py --date 2026-12-08     # 指定日期
 python main.py --mock                # 不调模型
 python main.py --no-images           # 不下载配图
 python main.py --no-youtube          # 跳过 YouTube
+python main.py --no-deai             # 跳过去 AI 味润色
 python main.py --top 8 --pool 40     # 8 条正文 / 候选池 40 条
 ```
 
@@ -94,18 +96,28 @@ python main.py --top 8 --pool 40     # 8 条正文 / 候选池 40 条
 | `AI_BASE_URL` / `AI_API_KEY` / `AI_MODEL` | — | 必填（缺了会走兜底稿） |
 | `AI_TEMPERATURE` | 0.65 | 写稿温度 |
 | `AI_MAX_TOKENS` | 4096 | 单次输出上限 |
-| `NEWS_TOP_N` | 10 | 正文条数 |
-| `NEWS_CANDIDATE_POOL` | 36 | 送给模型的候选数 |
+| `NEWS_TOP_N` | 5 | 正文条数 |
+| `NEWS_CANDIDATE_POOL` | 30 | 送给模型的候选数 |
 | `NEWS_MAX_AGE_HOURS` | 48 | 只收最近这些小时的新闻 |
 | `NEWS_EMBED_IMAGES` | 1 | 图片内联 base64 |
+| `NEWS_DEAI_PASS` | 1 | 成稿后跑一遍去 AI 味润色 |
 | `YOUTUBE_ENABLED` | 1 | 是否抓 YouTube |
 | `YOUTUBE_TRANSCRIPT` | 1 | 是否尝试解析字幕 |
 | `YOUTUBE_TRANSCRIPT_LIMIT` | 4 | 最多给几条视频取字幕 |
 | `WX_ACCOUNT_NAME` | 技术早八 | 公众号名（提示词里用） |
 
+## 去 AI 味
+
+`SKILL.md` 是一份中文「去 AI 味」编辑规范（25 类 AI 味模式 + 公众号专属模式）。程序这样用它：
+
+- 主写作提示词里带一份精简版规范，避免一开始就写成 AI 腔。
+- 成稿后再用完整 `SKILL.md` 跑一遍润色，只改表达、不改事实和链接，长度限制在原文 ±20%。
+- 直接改 `SKILL.md` 就会生效，不用改代码；不想润色可以设 `NEWS_DEAI_PASS=0` 或加 `--no-deai`。
+
 ## 新闻源与扩展
 
 - RSS 源、分类、权重：`wn/sources.py` 的 `FEEDS`。加一行 `Feed("名字", "rss 地址", "分类", 权重, 条数)` 即可。
+- AI skill / 工具推荐源：`wn/aiskills.py`。上面是 GitHub topic 搜索（MCP、ai-agents、agent-skills、llm-apps、ai-tools），下面是 AI 工具仓库的 release 订阅；会自动跳过最近 3 天已经推荐过的条目。
 - YouTube 频道：`wn/youtube.py` 的 `CHANNELS`，用 `@handle` 写，运行时自动解析 channel_id 并缓存到 `.state/`。
 - 分类固定 8 个（AI、开源/编程、软件/效率、数码/硬件、系统/装机、安全、科技/商业、极客），颜色在 `CATEGORY_COLORS`。
 - 想调节"更偏 Java / 更偏装机"，改 `wn/rank.py` 的 `INTERESTS` 关键词和 `SOURCE_WEIGHT`。
@@ -124,12 +136,15 @@ wn/
   config.py              配置加载
   sources.py             RSS 源 / 分类 / 配色
   fetch.py               RSS + GitHub + HN + Reddit
+  aiskills.py            AI skill / MCP / 工具推荐源
   youtube.py             YouTube 频道 / 搜索 / 字幕
   rank.py                去重、打分、分类配额
-  ai.py                  提示词、模型调用、JSON 校验、兜底稿
+  ai.py                  提示词、模型调用、JSON 校验、去 AI 味润色
+  style.py               去 AI 味规范加载
   images.py              OG 图 / 缩略图下载与内联
   render.py              公众号 HTML / Markdown / 归档页
   common.py              HTTP、清洗、URL 规范化
+SKILL.md                 去 AI 味技能（可直接编辑）
 output/                  每天的文章（html / md / json）与 index.html
 images/                  当天配图
 .github/workflows/daily.yml
@@ -147,7 +162,7 @@ images/                  当天配图
 仓库 60 天无提交会自动停用 schedule；产物每天 commit 正好避免这个问题。另外 fork 的仓库默认不跑 schedule。
 
 **Q：一次运行花多少钱？**
-36 条候选 ≈ 6k token 输入、2k token 输出，用 deepseek-chat 一天不到一分钱。
+30 条候选 ≈ 5k token 输入、1.5k token 输出，用 deepseek-chat 一天不到一分钱。
 
 ## 安全
 

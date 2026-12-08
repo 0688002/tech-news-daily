@@ -61,12 +61,13 @@ class Settings:
     ai_max_tokens: int = 4096
     ai_temperature: float = 0.65
     # 稿件
-    top_n: int = 10
-    candidate_pool: int = 36
+    top_n: int = 5
+    candidate_pool: int = 30
     max_age_hours: float = 48.0
     embed_images: bool = True
     images_enabled: bool = True
     image_max_bytes: int = 1_500_000
+    deai_pass: bool = True
     # YouTube
     youtube_enabled: bool = True
     youtube_transcript: bool = True
@@ -103,11 +104,12 @@ def load_settings() -> Settings:
         ai_timeout=_env_int("AI_TIMEOUT", 180),
         ai_max_tokens=_env_int("AI_MAX_TOKENS", 4096),
         ai_temperature=_env_float("AI_TEMPERATURE", 0.65),
-        top_n=_env_int("NEWS_TOP_N", 10),
-        candidate_pool=_env_int("NEWS_CANDIDATE_POOL", 36),
+        top_n=_env_int("NEWS_TOP_N", 5),
+        candidate_pool=_env_int("NEWS_CANDIDATE_POOL", 30),
         max_age_hours=_env_float("NEWS_MAX_AGE_HOURS", 48.0),
         embed_images=_env_bool("NEWS_EMBED_IMAGES", True),
         image_max_bytes=_env_int("NEWS_IMAGE_MAX_BYTES", 1_500_000),
+        deai_pass=_env_bool("NEWS_DEAI_PASS", True),
         youtube_enabled=_env_bool("YOUTUBE_ENABLED", True),
         youtube_transcript=_env_bool("YOUTUBE_TRANSCRIPT", True),
         youtube_transcript_limit=_env_int("YOUTUBE_TRANSCRIPT_LIMIT", 4),

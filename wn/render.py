@@ -192,7 +192,7 @@ def build_html(article: dict, date_str: str, settings) -> str:
 
   <section style="background:{INK};padding:38px 26px 30px;">
     <p style="margin:0 0 22px;font-family:{MONO};font-size:11px;letter-spacing:2.5px;color:{ACCENT};">
-      {date_label} / {weekday} / 10 STORIES
+      {date_label} / {weekday} / {len(article.get('items', []))} STORIES
     </p>
     <h1 style="margin:0;font-size:28px;line-height:1.4;font-weight:700;color:#fbf8f2;letter-spacing:0.5px;">{esc(title)}</h1>
     <p style="margin:16px 0 0;font-size:12px;letter-spacing:2px;color:#8b8f96;">{esc(article.get('cover_tag') or '')}</p>
@@ -262,6 +262,6 @@ def build_index(entries: list[dict]) -> str:
 <body style="margin:0;padding:32px 16px;background:#f0eee9;font-family:{FONT};">
 <div style="max-width:677px;margin:0 auto;">
   <h1 style="margin:0 0 6px;font-size:24px;color:#16181d;">技术早八 · 往期归档</h1>
-  <p style="margin:0 0 24px;font-size:13px;color:#8b8479;">每天 {datetime.now().strftime('%Y')} 年，10 条值得看的技术新闻</p>
+  <p style="margin:0 0 24px;font-size:13px;color:#8b8479;">每天挑出最值得看的技术新闻</p>
   {''.join(rows)}
 </div></body></html>"""

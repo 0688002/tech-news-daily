@@ -1,4 +1,4 @@
-"""调用任意 OpenAI 兼容接口，挑选 10 条并写成公众号稿件。"""
+"""调用任意 OpenAI 兼容接口，精选 5 条并写成公众号稿件。"""
 from __future__ import annotations
 
 import json
@@ -11,20 +11,24 @@ import requests
 from .common import log, truncate, weekday_cn
 from .config import Settings
 from .sources import CATEGORIES
+from . import style as style_guide
 
 SYSTEM_PROMPT = """你是一家科技公众号的主编。读者画像：25-40 岁的技术宅，平时写代码（Java/后端居多）、爱折腾电脑和系统、关注 AI 与开源、会为了一个 U 盘装系统折腾到半夜。
 
-你的工作：从给定候选新闻里挑出 10 条，写成一篇中文公众号稿件。
+你的工作：从给定候选里挑出当天最有价值的 {top_n} 条，写成一篇中文公众号稿件。宁可少写一条，也不凑数。
 
 硬性规则：
 1. 只使用候选资料里的信息。不要编造版本号、数字、公司动作、人物发言；资料里没有的细节就不写。
-2. 每条 130-200 字，结构是：发生了什么 → 关键信息 → 对读者意味着什么。短句为主，不用"赋能""闭环""抓手"这类空话。
+2. 每条 160-220 字，结构是：发生了什么 → 关键信息 → 对读者意味着什么。短句为主，不用"赋能""闭环""抓手"这类空话。
 3. 标题 16-30 字，具体、有信息量，可用数字和对比；不堆感叹号，不夸大。
-4. 组合要均衡，同主题不重复，建议配比：AI 2-3 条、开源/编程 2-3 条、软件/效率 2 条、数码/硬件或系统/装机 1-2 条、其余 1 条。优先新鲜、信息量大、与读者日常强相关的条目。
-   候选里带 GitHub= 的项目至少选 1 条（读者喜欢看开源项目，文章也需要一张项目卡片图）。
-5. 全文简体中文，英文术语保留原文（如 Agent、LLM、JVM、Docker）。
-6. 每条再写一句 20-35 字的点评，说清值不值得看、适合谁。
-7. 语气：懂行的朋友聊天，不端着，不吹不黑。
+4. 价值优先：看影响面（多少开发者会受影响）、新鲜度、可操作性（读者今天能不能用上）。营销稿、通稿、纯标题党、重复报道直接跳过。
+5. 组合：AI 1-2 条、开源/编程 1-2 条、软件/效率或数码硬件 1-2 条，同主题不重复。
+   候选里来源为「GitHub·AI 工具」或「AI 工具更新」的，是 AI skill / MCP / 工具类推荐，优先安排 1 条，并写清它能干什么、适合谁、怎么上手；带 GitHub= 的项目至少保留 1 条。
+6. 全文简体中文，英文术语保留原文（如 Agent、LLM、JVM、Docker、MCP）。
+7. 每条再写一句 20-35 字的点评，说清值不值得看、适合谁。
+8. 语气：懂行的朋友聊天，不端着，不吹不黑。
+
+{brief_rules}
 
 只输出一个 JSON 对象，不要 Markdown 代码块，不要任何解释文字。"""
 
@@ -54,7 +58,7 @@ USER_TEMPLATE = """日期：{date}（{weekday}）
 }}
 
 category 只能取这 8 个值之一：{categories}
-items 必须正好 10 条，ref 必须来自上面的候选编号，且不能重复。"""
+items 必须正好 {top_n} 条，ref 必须来自上面的候选编号，且不能重复。"""
 
 
 def _candidate_block(candidates: list[dict]) -> str:
@@ -219,8 +223,8 @@ def fallback_article(candidates: list[dict], settings: Settings, date_str: str) 
             }
         )
     return {
-        "title": f"{date_str} 技术速览：今天值得看的 10 条",
-        "digest": "AI 摘要暂时不可用，这里是按热度与相关度自动挑选的十条技术新闻。",
+        "title": f"{date_str} 技术速览：今天值得看的 {settings.top_n} 条",
+        "digest": "AI 摘要暂时不可用，这里是按热度、时效与相关度自动挑选的几条技术新闻。",
         "intro": "这一期由规则引擎自动生成：按热度、时效和你的关注方向（Java、AI、开源、装机折腾）打分排序。",
         "cover_tag": "自动速览",
         "items": items,
@@ -228,6 +232,89 @@ def fallback_article(candidates: list[dict], settings: Settings, date_str: str) 
         "editor_note": "本文由程序自动抓取公开信息并按规则摘录，未经人工精编，细节请以原文为准。",
         "degraded": True,
     }
+
+
+POLISH_HEAD = """你是中文公众号的文字编辑。任务：给一篇已经写好的技术稿件去掉"AI 味"，让它读起来像真人写的。
+
+硬性要求：
+1. 只改表达，不改事实：数字、版本号、公司名、项目名、链接、结论都原样保留。
+2. 信息量不能少也不能多：每段长度控制在原文 ±20%。
+3. 保留原作者视角和语气，不要改成"小编"腔，不要加感叹号。
+4. 按下面这份《去 AI 味》规范逐条检查并改写。
+"""
+
+POLISH_TAIL = """只输出 JSON：{"title":"","digest":"","intro":"","closing":"","items":[{"i":1,"headline":"","summary":"","insight":""}]}
+只给需要改写的字段，没改的省略；items 里的 i 是条目序号（从 1 开始）。不要输出任何解释文字。"""
+
+
+def _polish_prompt(skill: str) -> str:
+    # 不用 str.format，避免 SKILL.md 里出现花括号时报错
+    return POLISH_HEAD + "\n" + skill.strip() + "\n\n" + POLISH_TAIL
+
+
+def _swap(original: str, new, limit: int) -> str:
+    """长度明显异常就保留原文，避免模型把段落改短/改膨胀。"""
+    if not isinstance(new, str) or not new.strip():
+        return original
+    candidate = truncate(new.strip(), limit)
+    if 0.5 * len(original) <= len(candidate) <= 2.0 * len(original) + 30:
+        return candidate
+    return original
+
+
+def _polish(settings: Settings, article: dict) -> dict:
+    skill = style_guide.load_skill()
+    if not skill:
+        return article
+    payload = {
+        "title": article.get("title", ""),
+        "digest": article.get("digest", ""),
+        "intro": article.get("intro", ""),
+        "closing": article.get("closing", ""),
+        "items": [
+            {
+                "i": idx,
+                "headline": item.get("headline", ""),
+                "summary": item.get("summary", ""),
+                "insight": item.get("insight", ""),
+            }
+            for idx, item in enumerate(article.get("items", []), 1)
+        ],
+    }
+    messages = [
+        {"role": "system", "content": _polish_prompt(skill)},
+        {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
+    ]
+
+    log("  去 AI 味润色 ...")
+    for attempt in (1, 2):
+        try:
+            raw = _extract_json(_post(settings, messages, use_json_mode=True))
+        except Exception as exc:
+            log(f"  [润色失败] {type(exc).__name__}: {exc}")
+            continue
+
+        article["title"] = _swap(article.get("title", ""), raw.get("title"), 60)
+        article["digest"] = _swap(article.get("digest", ""), raw.get("digest"), 140)
+        article["intro"] = _swap(article.get("intro", ""), raw.get("intro"), 400)
+        article["closing"] = _swap(article.get("closing", ""), raw.get("closing"), 300)
+
+        edits = {}
+        for entry in raw.get("items") or []:
+            try:
+                edits[int(entry.get("i"))] = entry
+            except (TypeError, ValueError):
+                continue
+        for idx, item in enumerate(article.get("items", []), 1):
+            entry = edits.get(idx)
+            if not entry:
+                continue
+            item["headline"] = _swap(item.get("headline", ""), entry.get("headline"), 60)
+            item["summary"] = _swap(item.get("summary", ""), entry.get("summary"), 600)
+            item["insight"] = _swap(item.get("insight", ""), entry.get("insight"), 120)
+        log("  润色完成")
+        return article
+    return article
 
 
 def write_article(settings: Settings, candidates: list[dict], date_str: str) -> dict:
@@ -241,9 +328,13 @@ def write_article(settings: Settings, candidates: list[dict], date_str: str) -> 
         weekday=weekday_cn(date_str),
         candidates=_candidate_block(candidates),
         categories="、".join(CATEGORIES),
+        top_n=settings.top_n,
     )
     messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
+        {
+            "role": "system",
+            "content": SYSTEM_PROMPT.format(top_n=settings.top_n, brief_rules=style_guide.BRIEF_RULES),
+        },
         {"role": "user", "content": user_prompt},
     ]
 
@@ -258,6 +349,8 @@ def write_article(settings: Settings, candidates: list[dict], date_str: str) -> 
             if len(article["items"]) < settings.top_n:
                 raise ValueError("条目数量不足")
             log(f"  模型返回正常：{article['title']}")
+            if settings.deai_pass and style_guide.has_skill():
+                article = _polish(settings, article)
             return article
         except Exception as exc:
             last_error = f"{type(exc).__name__}: {exc}"
