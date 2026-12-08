@@ -4,13 +4,12 @@ from __future__ import annotations
 import json
 import re
 import time
-from collections import Counter
 from typing import Any
 
 import requests
 
 from .aiskills import SOURCE_RELEASE, SOURCE_SKILL
-from .common import log, truncate, weekday_cn
+from .common import log, truncate
 from .config import Settings
 from .sources import CATEGORIES
 from . import style as style_guide
@@ -19,40 +18,38 @@ SKILL_SOURCES = (SOURCE_SKILL, SOURCE_RELEASE)
 
 SYSTEM_PROMPT = """你是一家科技公众号的主编。读者画像：25-40 岁的技术宅，平时写代码（Java/后端居多）、爱折腾电脑和系统、关注 AI 与开源、会为了一个 U 盘装系统折腾到半夜。
 
-你的工作：从给定候选里挑出当天最有价值的 {top_n} 条，写成一篇中文公众号稿件。宁可少写一条，也不凑数。
+你的工作：从给定候选里挑出最值得读的 {top_n} 条，写成一篇中文公众号稿件。宁可少写一条，也不凑数。
 
 硬性规则：
 1. 只使用候选资料里的信息。不要编造版本号、数字、公司动作、人物发言；资料里没有的细节就不写。举例只能用候选里出现过的产品名、模型名、版本号，不要自行补充型号（比如不要凭印象写 Qwen4、GPT-6 这类没出现过的名字）。
 2. 每条 160-220 字，结构是：发生了什么 → 关键信息 → 对读者意味着什么。短句为主，不用"赋能""闭环""抓手"这类空话。
-3. 标题 16-30 字，具体、有信息量，可用数字和对比；不堆感叹号，不夸大。
-4. 价值优先：看影响面（多少开发者会受影响）、新鲜度、可操作性（读者今天能不能用上）。营销稿、通稿、纯标题党、重复报道直接跳过。
-5. 组合：AI 1-2 条、开源/编程 1-2 条、软件/效率或数码硬件 1-2 条，同主题不重复。
-   候选里来源为「GitHub·AI 工具」或「AI 工具更新」的，是 AI skill / MCP / 工具类推荐，优先安排 1 条，并写清它能干什么、适合谁、怎么上手；带 GitHub= 的项目至少保留 1 条。
+3. 标题 16-30 字，具体、有信息量，可用数字和对比；不堆感叹号，不夸大。标题不要带日期、"今日""早报"这类时间标记。
+4. 选什么完全由你按价值判断：影响面（多少开发者会受影响）、信息量、可操作性（读者看完能不能用上）。不要求覆盖哪些分类，也不必凑分类，同主题重复的少写。营销稿、通稿、纯标题党、重复报道直接跳过。
+5. 候选里来源标着「GitHub·AI 工具」「AI 工具更新」的是工具或项目推荐类，觉得值得写就用，写清它能干什么、适合谁、怎么上手；不合适就别硬塞。
 6. 全文简体中文，英文术语保留原文（如 Agent、LLM、JVM、Docker、MCP）。
 7. 每条再写一句 20-35 字的点评，说清值不值得看、适合谁。
 8. 语气：懂行的朋友聊天，不端着，不吹不黑。
+9. 整篇读起来不分早晚：导语、结尾、点评里都不要写"早上好""晚上好""今天""昨日""本周"这类时间标记，也不要写具体日期和星期。读者可能是几天后才点开。
 
 {brief_rules}
 
 只输出一个 JSON 对象，不要 Markdown 代码块，不要任何解释文字。"""
 
-USER_TEMPLATE = """日期：{date}（{weekday}）
-
-候选新闻（编号仅用于回填链接，最终稿件里不要出现编号）：
+USER_TEMPLATE = """候选新闻（编号仅用于回填链接，最终稿件里不要出现编号）：
 {candidates}
 
 请输出如下 JSON：
 {{
-  "title": "公众号标题，≤30字，当天主线",
+  "title": "公众号标题，≤30字，说清这篇的主线，不带日期",
   "digest": "摘要，≤110字，用于公众号摘要栏",
-  "intro": "导语 80-120 字，点出今天最值得注意的趋势",
+  "intro": "导语 80-120 字，点出这批消息的共同趋势，不写日期、星期、早晚问候",
   "cover_tag": "封面短句，≤12字",
   "items": [
     {{
       "ref": 3,
       "category": "AI",
       "headline": "条目标题，≤28字",
-      "summary": "130-200字中文总结",
+      "summary": "160-220字中文总结",
       "insight": "20-35字点评",
       "tags": ["标签1", "标签2"]
     }}
@@ -183,7 +180,7 @@ def _normalize(raw: dict, candidates: list[dict], settings: Settings) -> dict:
         log(f"  [提示] 模型条目不足，已从候选补齐到 {len(items)} 条")
 
     article = {
-        "title": truncate(raw.get("title") or "今日技术精选", 60),
+        "title": truncate(raw.get("title") or "技术精选", 60),
         "digest": truncate(raw.get("digest") or raw.get("intro") or "", 140),
         "intro": truncate(raw.get("intro") or "", 400),
         "cover_tag": truncate(raw.get("cover_tag") or "技术早八", 24),
@@ -196,7 +193,7 @@ def _normalize(raw: dict, candidates: list[dict], settings: Settings) -> dict:
         ),
     }
     if not article["intro"]:
-        article["intro"] = article["digest"] or "今天的技术圈依旧热闹，挑出十条值得花时间的新闻。"
+        article["intro"] = article["digest"] or "技术圈最近这几条消息，挑出值得花时间看的。"
     return article
 
 
@@ -232,7 +229,7 @@ def fallback_article(candidates: list[dict], settings: Settings, date_str: str) 
             }
         )
     return {
-        "title": f"{date_str} 技术速览：今天值得看的 {settings.top_n} 条",
+        "title": f"技术速览：值得看的 {settings.top_n} 条",
         "digest": "AI 摘要暂时不可用，这里是按热度、时效与相关度自动挑选的几条技术新闻。",
         "intro": "这一期由规则引擎自动生成：按热度、时效和你的关注方向（Java、AI、开源、装机折腾）打分排序。",
         "cover_tag": "自动速览",
@@ -250,6 +247,7 @@ POLISH_HEAD = """你是中文公众号的文字编辑。任务：给一篇已经
 2. 信息量不能少也不能多：每段长度控制在原文 ±20%。
 3. 保留原作者视角和语气，不要改成"小编"腔，不要加感叹号。
 4. 导语和摘要必须和正文条目对得上：如果提到正文里没有的新闻，删掉那句或改写成覆盖现有条目的说法。
+5. 标题、导语、点评、结尾都不要出现日期、星期、"今天""昨日""本周""早上好"这类时间标记。
 5. 句子里出现"闭环""赋能""抓手""颗粒度""底层逻辑"这类词，整句重写，别只换词。
 6. 按下面这份《去 AI 味》规范逐条检查并改写。
 """
@@ -328,67 +326,6 @@ def _polish(settings: Settings, article: dict) -> dict:
     return article
 
 
-ONE_WRITE_SYSTEM = """你是科技公众号的编辑。下面是一条候选资料，请按指定角度写一条正文。
-
-读者：写代码、爱折腾电脑、想提高效率的技术宅。
-
-写作角度：{angle}
-
-规则：
-1. 只用手上的资料。数字、版本、star、价格、功能都以资料为准，资料里没写的不补。
-2. 正文 160-220 字，讲清：是什么 → 解决什么问题 → 怎么用上/该看什么 → 适合谁。短句，别堆形容词。
-3. 标题 ≤28 字，中文，带具体信息，别只写英文名。
-4. 点评 20-35 字，说清值不值得看、适合谁，别用"值得关注""不容错过"这种空话。
-5. 不写"革命性""颠覆""神器"，不用感叹号。
-6. 不要提资料里没有的产品名、型号、版本号。
-
-{brief_rules}
-
-只输出 JSON：{{"headline":"","category":"","summary":"","insight":"","tags":["",""]}}"""
-
-
-def _write_one(settings: Settings, candidate: dict, angle: str) -> dict:
-    info = candidate.get("extra") or {}
-    detail = (
-        f"标题={candidate['title']}\n"
-        f"来源={candidate.get('source')}\n"
-        f"分类={candidate.get('category')}\n"
-        f"资料={candidate.get('summary', '')}\n"
-        f"star={info.get('stars', 0)}，语言={info.get('language') or '未知'}，"
-        f"推送={candidate.get('published', '')[:10]}\n"
-        f"链接={candidate['url']}"
-    )
-    messages = [
-        {
-            "role": "system",
-            "content": ONE_WRITE_SYSTEM.format(angle=angle, brief_rules=style_guide.BRIEF_RULES),
-        },
-        {"role": "user", "content": detail},
-    ]
-    try:
-        raw = _extract_json(_post(settings, messages, use_json_mode=True))
-        entry = _clean_item(raw, candidate, 0)
-        if not entry["insight"]:
-            entry["insight"] = "这条可以点开原文看细节。"
-        if len(entry["summary"]) >= 100:
-            return entry
-        log("  [补位] 生成内容过短，改用资料摘录")
-    except Exception as exc:
-        log(f"  [补位失败] {type(exc).__name__}: {exc}")
-
-    return _clean_item(
-        {
-            "headline": candidate["title"],
-            "category": candidate["category"],
-            "summary": truncate(candidate.get("summary") or candidate["title"], 500),
-            "insight": "原文摘要自动摘录，点开链接确认细节。",
-            "tags": [candidate.get("source") or ""],
-        },
-        candidate,
-        0,
-    )
-
-
 BANNED_WORDS = (
     "赋能", "抓手", "闭环", "颗粒度", "底层逻辑", "顶层设计", "护城河", "降维打击",
     "未来已来", "让我们一起", "共勉", "不难发现", "众所周知", "值得一提",
@@ -402,76 +339,6 @@ def _report_banned(article: dict) -> None:
         log(f"  [提示] 定稿里还有 AI 味词：{'、'.join(hits)}")
 
 
-def _ensure_skill_slot(settings: Settings, article: dict, candidates: list[dict]) -> dict:
-    """保证每天至少有一条 AI 工具 / skill 推荐：模型没选就替掉价值最低的一条。"""
-    items = article.get("items") or []
-    if any(item.get("source") in SKILL_SOURCES for item in items):
-        return article
-
-    used = {item.get("url") for item in items}
-    pool = sorted(
-        (c for c in candidates if c.get("source") in SKILL_SOURCES and c["url"] not in used),
-        key=lambda c: c.get("_score") or 0,
-        reverse=True,
-    )
-    if not pool:
-        return article
-
-    scores = {c["url"]: c.get("_score") or 0 for c in candidates}
-    slot = min(range(len(items)), key=lambda i: scores.get(items[i].get("url"), 0))
-    pick = pool[0]
-    log(f"  [补位] 模型没选 AI 工具，用 {pick['title'][:32]} 替换第 {slot + 1} 条")
-    items[slot] = _write_one(settings, pick, "AI 工具推荐（MCP / Agent Skill / 框架），说清能干什么、怎么接入、适合谁")
-    return article
-
-
-BALANCE_CATEGORIES = ("软件/效率", "数码/硬件", "系统/装机")
-
-
-def _balance(settings: Settings, article: dict, candidates: list[dict]) -> dict:
-    """5 条很容易被 AI 和 GitHub 项目吃满，缺软件/数码/装机时补一条。"""
-    items = article.get("items") or []
-    if len(items) < 4:
-        return article
-
-    counts = Counter(item.get("category") for item in items)
-    if any(counts.get(c) for c in BALANCE_CATEGORIES):
-        return article
-
-    used = {item.get("url") for item in items}
-    options = sorted(
-        (
-            c
-            for c in candidates
-            if c.get("category") in BALANCE_CATEGORIES
-            and c["url"] not in used
-            and c.get("source") not in SKILL_SOURCES
-        ),
-        key=lambda c: c.get("_score") or 0,
-        reverse=True,
-    )
-    if not options:
-        return article
-
-    scores = {c["url"]: c.get("_score") or 0 for c in candidates}
-    slot = None
-    for idx, item in enumerate(items):
-        if item.get("source") in SKILL_SOURCES:
-            continue
-        if counts[item.get("category")] < 2:  # 不换掉该类目唯一一条
-            continue
-        if slot is None or scores.get(item.get("url"), 0) < scores.get(items[slot]["url"], 0):
-            slot = idx
-    if slot is None:
-        return article
-
-    pick = options[0]
-    log(f"  [平衡] 缺{pick['category']}内容，用 {pick['title'][:30]} 替换第 {slot + 1} 条")
-    items[slot] = _write_one(settings, pick, f"{pick['category']}方向，说清解决什么问题、怎么用上、适合谁")
-    article["items"] = items
-    return article
-
-
 def write_article(settings: Settings, candidates: list[dict], date_str: str) -> dict:
     if settings.mock or not settings.ai_ready:
         reason = "mock 模式" if settings.mock else f"缺少 {', '.join(settings.missing_ai_fields)}"
@@ -479,8 +346,6 @@ def write_article(settings: Settings, candidates: list[dict], date_str: str) -> 
         return fallback_article(candidates, settings, date_str)
 
     user_prompt = USER_TEMPLATE.format(
-        date=date_str,
-        weekday=weekday_cn(date_str),
         candidates=_candidate_block(candidates),
         categories="、".join(CATEGORIES),
         top_n=settings.top_n,
@@ -504,8 +369,6 @@ def write_article(settings: Settings, candidates: list[dict], date_str: str) -> 
             if len(article["items"]) < settings.top_n:
                 raise ValueError("条目数量不足")
             log(f"  模型返回正常：{article['title']}")
-            article = _ensure_skill_slot(settings, article, candidates)
-            article = _balance(settings, article, candidates)
             if settings.deai_pass and style_guide.has_skill():
                 article = _polish(settings, article)
             _report_banned(article)

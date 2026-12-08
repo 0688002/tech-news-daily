@@ -4,7 +4,7 @@ from __future__ import annotations
 import html
 from datetime import datetime
 
-from .common import truncate, weekday_cn
+from .common import truncate
 from .sources import CATEGORY_COLORS
 
 PAGE_BG = "#f0eee9"
@@ -156,9 +156,7 @@ def _toc(article: dict) -> str:
 
 
 def build_html(article: dict, date_str: str, settings) -> str:
-    date_label = date_str.replace("-", ".")
-    weekday = weekday_cn(date_str)
-    title = article.get("title", "今日技术精选")
+    title = article.get("title", "技术精选")
     intro = article.get("intro") or article.get("digest") or ""
     items_html = "\n".join(_item_block(item, idx) for idx, item in enumerate(article.get("items", []), 1))
 
@@ -192,7 +190,7 @@ def build_html(article: dict, date_str: str, settings) -> str:
 
   <section style="background:{INK};padding:38px 26px 30px;">
     <p style="margin:0 0 22px;font-family:{MONO};font-size:11px;letter-spacing:2.5px;color:{ACCENT};">
-      {date_label} / {weekday} / {len(article.get('items', []))} STORIES
+      TECH NOTES / {len(article.get('items', []))} STORIES
     </p>
     <h1 style="margin:0;font-size:28px;line-height:1.4;font-weight:700;color:#fbf8f2;letter-spacing:0.5px;">{esc(title)}</h1>
     <p style="margin:16px 0 0;font-size:12px;letter-spacing:2px;color:#8b8f96;">{esc(article.get('cover_tag') or '')}</p>
