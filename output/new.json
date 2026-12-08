@@ -1,8 +1,8 @@
 {
   "kind": "article",
-  "date": "2026-12-08",
-  "cover": "2026-12-08-cover.png",
-  "generated_at": "2026-12-08T15:53:52",
+  "date": "2026-12-09",
+  "cover": "2026-12-09-cover.png",
+  "generated_at": "2026-12-08T16:26:50",
   "degraded": false,
   "sources": {
     "量子位": 10,
@@ -24,40 +24,97 @@
     "Hacker News": 45,
     "GitHub Trending": 21,
     "AI 工具源": 31,
-    "YouTube": 24
+    "YouTube": 25
   },
   "article": {
-    "title": "本地跑大模型与Agent工程化的新路径",
-    "digest": "从6G显存跑通35B模型到Agent代码审查工具，本期精选5条技术动态。涵盖本地推理优化、AI安全防御及智能体工程化实践，适合关注AI落地与硬件折腾的技术读者。",
-    "intro": "本地跑模型不再依赖高端显卡，Agent工具链也在向工程化演进。本期挑选了5条与日常开发、硬件折腾及AI应用相关的消息，涵盖从底层推理引擎到上层Agent管理的链路，梳理当前技术落地的真实情况。",
-    "cover_tag": "技术落地速览",
+    "title": "本地跑大模型、Chrome 变 CLI、安全漏洞预警：5 个技术更新",
+    "digest": "magnitude 让普通电脑跑大模型；OpenCLI 把网站变成命令行；HashiCorp 发安全预警；卡巴斯基揭露 AI 仿冒攻击；Strata 更新本地推理工具。",
+    "intro": "最近的消息集中在本地工具链和安全预警。从普通硬件跑 LLM 到浏览器自动化交给 Agent，再加上大厂安全补丁和恶意软件趋势，这几个环节都值得看。",
+    "cover_tag": "本地开发与安全",
     "items": [
       {
-        "headline": "Rust引擎让普通电脑跑大模型",
+        "headline": "开源引擎 magnitude 让普通 PC 跑通 LLM 推理",
         "category": "AI",
-        "summary": "magnitudedev/magnitude 是一个用 Rust 编写的开源推理引擎。它不局限于显卡算力，而是将模型权重分散到 GPU、内存和 SSD 中协同工作。没有独立显卡的 Apple Silicon 设备、NVIDIA 入门卡，甚至只有 CPU 的老机器，也能运行大语言模型。仓库目前累计 12680 star，今日增长 1416，社区认可其降低硬件门槛的能力。对于想在办公电脑或轻薄本上本地运行 AI 应用的开发者，这个工具提供了比传统量化方案更灵活的部署选项，适合受限于显存大小但仍需本地推理的场景。",
-        "insight": "适合无独显设备，想本地部署LLM的开发者",
+        "summary": "magnitudedev 发布了开源 Rust 项目 magnitude，这是一个推理引擎，能调度 GPU、RAM 和 SSD 来处理模型。它兼容 Apple Silicon、NVIDIA、AMD、Intel 以及纯 CPU 环境，让大模型能在日常 Mac 和 PC 上运行。仓库当前 1.2 万 star，单日增长 1400+。对于不想租云主机、想用现有硬件验证模型效果的开发者，这个方案省去了不少环境配置麻烦。",
+        "insight": "适合想低成本本地验证模型的开发者，硬件门槛大幅降低。",
         "tags": [
-          "推理引擎",
-          "本地部署"
+          "magnitude",
+          "本地推理",
+          "Rust"
         ],
         "source": "GitHub Trending",
         "url": "https://github.com/magnitudedev/magnitude",
         "repo": "magnitudedev/magnitude",
-        "stars": 12680,
+        "stars": 12721,
         "language": "Rust",
         "today_stars": 1416,
         "title_original": "magnitudedev/magnitude Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
-        "image_path": "../images/2026-12-08/01-magnitudedev-magnitude.png"
+        "image_path": "../images/2026-12-09/01-magnitudedev-magnitude.png"
       },
       {
-        "headline": "Strata 0.2.29 仅需 6G 显存",
-        "category": "软件/效率",
-        "summary": "Strata 0.2.29 版本更新，重点降低本地运行大模型的硬件门槛。根据开发者配置方案，只需 6GB 显存即可在普通电脑上运行 Qwen4-35B-A3B 模型。此前 Strata 在 0.2.26 版本中加入了对该模型的支持，此次更新进一步优化了资源占用。对于拥有中端显卡或希望利用集成显卡资源的技术人员来说，这是低成本体验大模型能力的直接路径。无需购买昂贵的高端 GPU，通过合理的模型切片与内存管理，就能在现有设备上跑通复杂的推理任务，降低了 AI 实验的成本。",
-        "insight": "中端显卡用户福音，低成本体验大模型",
+        "headline": "OpenCLI 把网站变 CLI，支持 170+ 站点适配器",
+        "category": "AI",
+        "summary": "jackwener 开源了 OpenCLI，一个 JavaScript 工具，能让 AI Agent（如 Claude Code, Cursor, MCP）自动操作已登录的 Chrome 浏览器。它内置了 170 个网站适配器，并提供通用浏览器原语，让开发者能把任意网站变成命令行工具。仓库累计 3.2 万 star。这个工具解决了 Agent 处理需要登录态网页任务时的麻烦，让自动化测试和数据抓取更贴近人工操作习惯。",
+        "insight": "对写自动化脚本的人有用，省去了处理 Cookie 和 JS 渲染的麻烦。",
         "tags": [
+          "OpenCLI",
+          "MCP",
+          "浏览器自动化"
+        ],
+        "source": "GitHub Trending",
+        "url": "https://github.com/jackwener/OpenCLI",
+        "repo": "jackwener/OpenCLI",
+        "stars": 32639,
+        "language": "JavaScript",
+        "today_stars": 576,
+        "title_original": "jackwener/OpenCLI Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives.",
+        "image_path": "../images/2026-12-09/02-jackwener-opencli.png"
+      },
+      {
+        "headline": "HashiCorp 发布 CI 系统安全更新，建议立即检查",
+        "category": "安全",
+        "summary": "HashiCorp 发布了关于其 CI 系统的安全更新，在 Hacker News 引发 212 条讨论。作为 DevOps 基础设施的核心，HashiCorp 的产品（如 Terraform）被大量使用。对于使用其云产品或管理私有集群的团队，安全更新意味着潜在的攻击面变化。开发者需要关注官方公告，检查是否存在相关的依赖项或配置风险，防止供应链漏洞被利用。",
+        "insight": "用 HashiCorp 服务或工具的团队必须看，避免中招。",
+        "tags": [
+          "HashiCorp",
+          "CI/CD",
+          "安全更新"
+        ],
+        "source": "Hacker News",
+        "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "Security Update Regarding HashiCorp CI Systems"
+      },
+      {
+        "headline": "卡巴斯基：AI 仿冒恶意软件数量增长 3 倍",
+        "category": "安全",
+        "summary": "卡巴斯基发布的《2026 年安全公告》显示，平均而言新发现 52.2 万个恶意文件，同比增长 4.4%。更值得注意的是，伪装成热门 AI 工具的恶意软件检测量增长了 3 倍。攻击者正利用 ChatGPT、Claude、DeepSeek 等品牌的影响力，诱导用户下载恶意应用。技术用户在使用第三方 AI 插件或下载模型时，需警惕非官方渠道，避免被仿冒包注入后门。",
+        "insight": "下载 AI 工具要看清来源，别为了省事点陌生链接。",
+        "tags": [
+          "卡巴斯基",
+          "恶意软件",
+          "AI 安全"
+        ],
+        "source": "IT之家",
+        "url": "https://www.ithome.com/1/038/940.htm",
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "卡巴斯基：2026 年平均而言新发现 52.2 万个恶意文件，AI 仿冒攻击增长 3 倍"
+      },
+      {
+        "headline": "Strata 0.2.29 更新，6G 显存跑通 Qwen4-35B",
+        "category": "AI",
+        "summary": "本地大模型工具 Strata 更新到 0.2.29 版本。新版本支持在普通电脑上运行本地模型，针对 Qwen4-35B-A3B 提供了 6GB 显存的配置方案。这对于没有高端 GPU 的用户来说是个好消息，意味着用核显或入门级独显也能跑起百亿参数级的模型。工具持续降低门槛，让“本地部署”不再只是土豪的专利，适合想在家折腾私有模型的场景。",
+        "insight": "显卡不够用的人有福了，小显存也能跑大模型。",
+        "tags": [
+          "Strata",
           "本地模型",
-          "硬件优化"
+          "Qwen"
         ],
         "source": "小众软件",
         "url": "https://www.appinn.com/strata-0-2-29",
@@ -66,62 +123,10 @@
         "language": null,
         "today_stars": null,
         "title_original": "Strata 0.2.29 发布，只需 6G 显存，本地跑 Qwen4-35B-A3B 模型"
-      },
-      {
-        "headline": "Agent 代码审查与破坏性指令防护",
-        "category": "AI",
-        "summary": "garrytan/gstack 是一个针对 Coding Agent 的工程化工具，累计 142903 star。它解决 AI 生成代码的信任问题：提供代码审查、QA 测试，以及破坏性命令防护机制。当 Agent 尝试执行可能删除文件或破坏系统状态的指令时，该工具会介入拦截。生成的 PR 会自动附带证据链，方便人类开发者验证 AI 的工作成果。它适配 Claude Code 及其他主流编程 Agent，将原本黑盒的 AI 编程过程转化为可审计的工程流程。对于已经使用 AI 辅助编码的团队，这是补齐安全短板和质量管理的重要组件。",
-        "insight": "用AI写代码必看，补齐安全与质量短板",
-        "tags": [
-          "Agent工具",
-          "代码安全"
-        ],
-        "source": "GitHub·AI 工具",
-        "url": "https://github.com/garrytan/gstack",
-        "repo": "garrytan/gstack",
-        "stars": 142903,
-        "language": "TypeScript",
-        "today_stars": 0,
-        "title_original": "garrytan/gstack：Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
-        "image_path": "../images/2026-12-08/03-garrytan-gstack.png"
-      },
-      {
-        "headline": "AI 工具成恶意软件新伪装目标",
-        "category": "安全",
-        "summary": "卡巴斯基发布的《2026 年安全公告》显示，攻击者开始大规模利用热门 AI 产品的品牌影响力进行欺诈。平均每天新发现的恶意文件数量达到 52.2 万个，同比增长 4.4%。伪装成 ChatGPT、Claude、DeepSeek、Gemini 等工具的恶意软件及 PUP 检测数量同比增长了 3 倍。攻击者诱导用户下载看似合法的 AI 应用，实则植入后门。对于习惯从非官方渠道下载 AI 客户端或插件的用户，这构成了直接的安全威胁。务必确认软件来源的正规性，检查数字签名，避免在 GitHub 之外随意安装声称是“增强版”的 AI 工具。",
-        "insight": "警惕非官方AI工具下载源，检查数字签名",
-        "tags": [
-          "AI安全",
-          "恶意软件"
-        ],
-        "source": "IT之家",
-        "url": "https://www.ithome.com/1/038/940.htm",
-        "repo": null,
-        "stars": null,
-        "language": null,
-        "today_stars": null,
-        "title_original": "卡巴斯基：2026 年平均每天新发现 52.2 万个恶意文件，AI 仿冒攻击增长 3 倍"
-      },
-      {
-        "headline": "HashiCorp 遭遇安全入侵",
-        "category": "安全",
-        "summary": "HashiCorp 确认其 CI 系统遭受安全入侵。在 Hacker News 上，该话题热度高达 524 分，引发了 195 条深入讨论。作为 Terraform 等基础设施即代码工具的主导者，HashiCorp 的安全状况直接影响着大量依赖其平台进行部署的企业和个人开发者。虽然目前尚无公开细节表明其核心云服务数据泄露，但 CI 系统的入侵意味着构建管道可能已被篡改。使用 HashiCorp 相关工具链的开发者，应立即检查本地缓存的镜像、插件及依赖项，验证其完整性，并关注官方后续的安全公告。供应链安全是 2026 年基础设施安全的重大变量。",
-        "insight": "Terraform用户需尽快验证本地构建缓存",
-        "tags": [
-          "供应链安全",
-          "HashiCorp"
-        ],
-        "source": "Hacker News",
-        "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
-        "repo": null,
-        "stars": null,
-        "language": null,
-        "today_stars": null,
-        "title_original": "HashiCorp Has Been Breached"
       }
     ],
-    "closing": "工具在变，安全底线不能变。无论是本地跑模型还是使用Agent，都要留意安全细节。哪条最让你关注，欢迎留言交流。",
-    "editor_note": "本文信息来自公开报道与开源社区，由 AI 辅助整理，细节以原文为准。",
-    "date": "2026-12-08"
+    "closing": "本地工具好用了，但供应链风险也在增加。最近有遇到 AI 工具报错或安全问题的，可以聊聊。",
+    "editor_note": "本文信息来自 GitHub、Hacker News、IT之家等公开渠道，由 AI 辅助整理，具体版本号和配置请以原文档为准。",
+    "date": "2026-12-09"
   }
 }
