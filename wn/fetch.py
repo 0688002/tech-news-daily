@@ -249,7 +249,7 @@ def fetch_github_trending(max_age_hours: float) -> list[dict]:
         ) else 0
 
         hot = today * 9 + math.log1p(stars) * 6
-        summary = f"{desc}（仓库 {repo}，{language or '未知语言'}，累计 {stars} star，今日 +{today}）"
+        summary = f"{desc}（仓库 {repo}，{language or '未知语言'}，累计 {stars} star，新增 +{today}）"
         item = _make(
             f"{repo} {desc}".strip(),
             f"https://github.com/{repo}",
@@ -350,7 +350,7 @@ def fetch_reddit(max_age_hours: float) -> list[dict]:
                 data.get("url_overridden_by_dest") or data.get("url") or "",
                 "Reddit r/programming",
                 "开源/编程",
-                data.get("selftext", "") or f"r/programming 今日 {data.get('ups', 0)} 赞、{data.get('num_comments', 0)} 条评论。",
+                data.get("selftext", "") or f"r/programming {data.get('ups', 0)} 赞、{data.get('num_comments', 0)} 条评论。",
                 hot=float(data.get("ups", 0)) * 1.4,
                 published=published,
                 extra={

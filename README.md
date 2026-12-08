@@ -1,4 +1,4 @@
-# 技术早八 · 每日技术新闻 → 公众号文章
+# 柠萌博客 · 技术新闻 → 公众号文章
 
 每天自动从 GitHub Trending、Hacker News、Reddit、YouTube、AI skill/工具源和十几个中文科技源抓新闻，
 用大模型挑出当天最有价值的 5 条、写成中文总结，输出一篇**全内联样式、可直接粘贴进微信公众号编辑器**的 HTML。
@@ -14,7 +14,7 @@
 3. **写**：把候选喂给任意 OpenAI 兼容接口，要求输出严格 JSON：标题、摘要、导语、5 条正文（160–220 字）、每条一句点评、结尾互动。选哪 5 条完全交给模型按价值判断，不规定分类配比，也不做程序替换；提示词只约束"不编造、不堆黑话、不写日期和早晚问候"。
 4. **润色**：成稿后再走一遍 `SKILL.md` 里的「去 AI 味」规范，只改表达、不动事实和链接，删掉二元句式、废话开场、黑话大词、假深刻结尾这类东西。
 5. **配图**：GitHub 项目用官方 OG 卡片图，YouTube 用官方缩略图，下载到本地并内联为 base64（复制粘贴不丢图）。
-6. **封面与排版**：每期自动生成编辑风格封面 PNG；HTML 正文将封面以内联图片嵌入，所有样式 inline，不依赖 `<style>`、class、JS。Markdown 引用对应封面文件。
+6. **封面与排版**：封面优先调用图像模型生成底图，再把标题压到左侧留白上；接口不可用时自动回退程序绘制（六套浅色配色 × 三种版式，按标题哈希稳定选取，不用暗色底）。HTML 正文将封面以内联图片嵌入，所有样式 inline，不依赖 `<style>`、class、JS。Markdown 引用对应封面文件。
 7. **兜底**：模型挂了 / 没配 Key → 输出规则摘录稿，并在 JSON 里标记 `degraded`，绝不断更。
 
 ## 快速开始（本机）
@@ -96,6 +96,10 @@ python main.py --top 8 --pool 40     # 8 条正文 / 候选池 40 条
 | `AI_BASE_URL` / `AI_API_KEY` / `AI_MODEL` | — | 必填（缺了会走兜底稿） |
 | `AI_TEMPERATURE` | 0.65 | 写稿温度 |
 | `AI_MAX_TOKENS` | 4096 | 单次输出上限 |
+| `IMAGE_BASE_URL` | `https://apihub.agnes-ai.com/v1` | 封面图接口 |
+| `IMAGE_API_KEY` | 同 `AI_API_KEY` | 单独指定图像 Key（可选） |
+| `IMAGE_MODEL` | `agnes-image-2.5-flash` | 封面图模型 |
+| `IMAGE_TIMEOUT` | 120 | 出图超时（秒） |
 | `NEWS_TOP_N` | 5 | 正文条数 |
 | `NEWS_CANDIDATE_POOL` | 30 | 送给模型的候选数 |
 | `NEWS_MAX_AGE_HOURS` | 48 | 只收最近这些小时的新闻 |
@@ -104,7 +108,7 @@ python main.py --top 8 --pool 40     # 8 条正文 / 候选池 40 条
 | `YOUTUBE_ENABLED` | 1 | 是否抓 YouTube |
 | `YOUTUBE_TRANSCRIPT` | 1 | 是否尝试解析字幕 |
 | `YOUTUBE_TRANSCRIPT_LIMIT` | 4 | 最多给几条视频取字幕 |
-| `WX_ACCOUNT_NAME` | 技术早八 | 公众号名（提示词里用） |
+| `WX_ACCOUNT_NAME` | 柠萌博客 | 公众号名（提示词里用） |
 
 ## 去 AI 味
 
@@ -142,7 +146,7 @@ wn/
   ai.py                  提示词、模型调用、JSON 校验、去 AI 味润色
   style.py               去 AI 味规范加载
   images.py              新闻 OG 图 / 缩略图下载与内联
-  cover.py               每期独立封面图生成
+  cover.py               封面图：AI 出底图 + 程序绘制兜底
   render.py              公众号 HTML / Markdown / 归档页
   common.py              HTTP、清洗、URL 规范化
 SKILL.md                 去 AI 味技能（可直接编辑）

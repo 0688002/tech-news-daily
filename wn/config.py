@@ -60,6 +60,11 @@ class Settings:
     ai_timeout: int = 180
     ai_max_tokens: int = 4096
     ai_temperature: float = 0.65
+    # 封面图（OpenAI 兼容 images/generations）
+    image_base_url: str = "https://apihub.agnes-ai.com/v1"
+    image_api_key: str = ""
+    image_model: str = "agnes-image-2.5-flash"
+    image_timeout: int = 120
     # 稿件
     top_n: int = 5
     candidate_pool: int = 30
@@ -84,6 +89,10 @@ class Settings:
         return bool(self.ai_base_url and self.ai_api_key and self.ai_model)
 
     @property
+    def image_ready(self) -> bool:
+        return bool(self.image_base_url and (self.image_api_key or self.ai_api_key) and self.image_model)
+
+    @property
     def missing_ai_fields(self) -> list[str]:
         missing = []
         if not self.ai_base_url:
@@ -104,6 +113,10 @@ def load_settings() -> Settings:
         ai_timeout=_env_int("AI_TIMEOUT", 180),
         ai_max_tokens=_env_int("AI_MAX_TOKENS", 4096),
         ai_temperature=_env_float("AI_TEMPERATURE", 0.65),
+        image_base_url=_env("IMAGE_BASE_URL", "https://apihub.agnes-ai.com/v1"),
+        image_api_key=_env("IMAGE_API_KEY") or _env("AI_API_KEY"),
+        image_model=_env("IMAGE_MODEL", "agnes-image-2.5-flash"),
+        image_timeout=_env_int("IMAGE_TIMEOUT", 120),
         top_n=_env_int("NEWS_TOP_N", 5),
         candidate_pool=_env_int("NEWS_CANDIDATE_POOL", 30),
         max_age_hours=_env_float("NEWS_MAX_AGE_HOURS", 48.0),
@@ -114,7 +127,7 @@ def load_settings() -> Settings:
         youtube_transcript=_env_bool("YOUTUBE_TRANSCRIPT", True),
         youtube_transcript_limit=_env_int("YOUTUBE_TRANSCRIPT_LIMIT", 4),
         youtube_max_items=_env_int("YOUTUBE_MAX_ITEMS", 14),
-        account_name=_env("WX_ACCOUNT_NAME", "技术早八"),
+        account_name=_env("WX_ACCOUNT_NAME", "柠萌博客"),
     )
 
 

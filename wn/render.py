@@ -75,7 +75,7 @@ def _meta_line(item: dict) -> str:
         if stars:
             bits.append(f"★ {stars}")
         if info.get("today_stars"):
-            bits.append(f"今日 +{info['today_stars']}")
+            bits.append(f"新增 +{info['today_stars']}")
         if item.get("language"):
             bits.append(str(item["language"]))
     elif info.get("video_id"):
@@ -255,7 +255,6 @@ def build_markdown(article: dict, date_str: str, cover_path: str = "") -> str:
         lines.extend(["", f"原文：[查看来源]({item.get('url', '')})", "", "---", ""])
     if article.get("closing"):
         lines.extend(["## 写在最后", "", article["closing"], ""])
-    lines.append(f"<!-- {date_str} -->")
     return "\n".join(lines)
 
 
@@ -272,10 +271,10 @@ def build_index(entries: list[dict]) -> str:
     return f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>技术早八 · 往期归档</title></head>
+<title>柠萌博客 · 往期归档</title></head>
 <body style="margin:0;padding:32px 16px;background:#f0eee9;font-family:{FONT};">
 <div style="max-width:677px;margin:0 auto;">
-  <h1 style="margin:0 0 6px;font-size:24px;color:#16181d;">技术早八 · 往期归档</h1>
-  <p style="margin:0 0 24px;font-size:13px;color:#8b8479;">每天挑出最值得看的技术新闻</p>
+  <h1 style="margin:0 0 6px;font-size:24px;color:#16181d;">柠萌博客 · 往期归档</h1>
+  <p style="margin:0 0 24px;font-size:13px;color:#8b8479;">挑出最值得看的技术新闻</p>
   {''.join(rows)}
 </div></body></html>"""

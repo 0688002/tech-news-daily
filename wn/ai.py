@@ -23,13 +23,13 @@ SYSTEM_PROMPT = """你是一家科技公众号的主编。读者画像：25-40 �
 硬性规则：
 1. 只使用候选资料里的信息。不要编造版本号、数字、公司动作、人物发言；资料里没有的细节就不写。举例只能用候选里出现过的产品名、模型名、版本号，不要自行补充型号（比如不要凭印象写 Qwen4、GPT-6 这类没出现过的名字）。
 2. 每条 160-220 字，结构是：发生了什么 → 关键信息 → 对读者意味着什么。短句为主，不用"赋能""闭环""抓手"这类空话。
-3. 标题 16-30 字，具体、有信息量，可用数字和对比；不堆感叹号，不夸大。标题不要带日期、"今日""早报"这类时间标记。
+3. 标题 16-30 字，具体、有信息量，可用数字和对比；不堆感叹号，不夸大。标题不要带日期、"今日""早报""每日""每天"这类时间标记。
 4. 选什么完全由你按价值判断：影响面（多少开发者会受影响）、信息量、可操作性（读者看完能不能用上）。不要求覆盖哪些分类，也不必凑分类，同主题重复的少写。营销稿、通稿、纯标题党、重复报道直接跳过。
 5. 候选里来源标着「GitHub·AI 工具」「AI 工具更新」的是工具或项目推荐类，觉得值得写就用，写清它能干什么、适合谁、怎么上手；不合适就别硬塞。
 6. 全文简体中文，英文术语保留原文（如 Agent、LLM、JVM、Docker、MCP）。
 7. 每条再写一句 20-35 字的点评，说清值不值得看、适合谁。
 8. 语气：懂行的朋友聊天，不端着，不吹不黑。
-9. 整篇读起来不分早晚：导语、结尾、点评里都不要写"早上好""晚上好""今天""昨日""本周"这类时间标记，也不要写具体日期和星期。读者可能是几天后才点开。
+9. 整篇读起来不分早晚：导语、结尾、点评里都不要写"早上好""晚上好""今天""今日""每天""每日""昨日""本周"这类时间标记，也不要写具体日期和星期。读者可能是几天后才点开。
 
 {brief_rules}
 
@@ -72,7 +72,7 @@ def _candidate_block(candidates: list[dict]) -> str:
         if info.get("repo"):
             extra += f" | GitHub={info['repo']}（{info.get('stars', 0)} stars，{info.get('language') or '未知语言'}"
             if info.get("today_stars"):
-                extra += f"，今日+{info['today_stars']}"
+                extra += f"，新增 +{info['today_stars']}"
             extra += "）"
         elif info.get("comments"):
             extra += f" | 评论={info['comments']}"
@@ -183,9 +183,9 @@ def _normalize(raw: dict, candidates: list[dict], settings: Settings) -> dict:
         "title": truncate(raw.get("title") or "技术精选", 60),
         "digest": truncate(raw.get("digest") or raw.get("intro") or "", 140),
         "intro": truncate(raw.get("intro") or "", 400),
-        "cover_tag": truncate(raw.get("cover_tag") or "技术早八", 24),
+        "cover_tag": truncate(raw.get("cover_tag") or "柠萌博客", 24),
         "items": items,
-        "closing": truncate(raw.get("closing") or "今天就聊到这里，评论区说说你最关心哪一条。", 300),
+        "closing": truncate(raw.get("closing") or "就聊到这里，评论区说说你最关心哪一条。", 300),
         "editor_note": truncate(
             raw.get("editor_note")
             or "本文信息来自公开报道与开源社区，由 AI 辅助整理，细节请以原文为准。",
@@ -228,16 +228,16 @@ def fallback_article(candidates: list[dict], settings: Settings, date_str: str) 
                 "title_original": source_item["title"],
             }
         )
-    return {
+    return _scrub_article({
         "title": f"技术速览：值得看的 {settings.top_n} 条",
         "digest": "AI 摘要暂时不可用，这里是按热度、时效与相关度自动挑选的几条技术新闻。",
         "intro": "这一期由规则引擎自动生成：按热度、时效和你的关注方向（Java、AI、开源、装机折腾）打分排序。",
         "cover_tag": "自动速览",
         "items": items,
-        "closing": "AI 接口恢复后会自动切回精编模式。今天哪条对你有用？评论区聊聊。",
+        "closing": "AI 接口恢复后会自动切回精编模式。哪条对你有用？评论区聊聊。",
         "editor_note": "本文由程序自动抓取公开信息并按规则摘录，未经人工精编，细节请以原文为准。",
         "degraded": True,
-    }
+    })
 
 
 POLISH_HEAD = """你是中文公众号的文字编辑。任务：给一篇已经写好的技术稿件去掉"AI 味"，让它读起来像真人写的。
@@ -247,7 +247,7 @@ POLISH_HEAD = """你是中文公众号的文字编辑。任务：给一篇已经
 2. 信息量不能少也不能多：每段长度控制在原文 ±20%。
 3. 保留原作者视角和语气，不要改成"小编"腔，不要加感叹号。
 4. 导语和摘要必须和正文条目对得上：如果提到正文里没有的新闻，删掉那句或改写成覆盖现有条目的说法。
-5. 标题、导语、点评、结尾都不要出现日期、星期、"今天""昨日""本周""早上好"这类时间标记。
+5. 标题、导语、点评、结尾都不要出现日期、星期、"今天""今日""每日""每天""昨日""本周""早上好"这类时间标记。
 5. 句子里出现"闭环""赋能""抓手""颗粒度""底层逻辑"这类词，整句重写，别只换词。
 6. 按下面这份《去 AI 味》规范逐条检查并改写。
 """
@@ -326,9 +326,90 @@ def _polish(settings: Settings, article: dict) -> dict:
     return article
 
 
+PROTECTED_BRANDS = ("每日经济新闻", "每日人物", "每日邮报", "每日新报", "每日财报")
+DATE_PATTERNS = (
+    (r"\d{4}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日", "近期"),
+    (r"\d{4}[-/]\d{1,2}[-/]\d{1,2}", "近期"),
+    (r"星期[一二三四五六日天]", "近期"),
+)
+TIME_REPLACEMENTS = (
+    ("平均每天", "平均而言"),
+    ("今天", "近期"),
+    ("今日", "近期"),
+    ("昨天", "此前"),
+    ("昨日", "此前"),
+    ("本周", "近期"),
+    ("上周", "此前"),
+    ("下周", "之后"),
+    ("明天", "后续"),
+    ("后天", "后续"),
+    ("每日", "日常"),
+    ("每天", "日常"),
+    ("早上好", ""),
+    ("晚上好", ""),
+    ("早安", ""),
+    ("晚安", ""),
+)
+
+
+def _scrub_text(text: str) -> tuple[str, int]:
+    if not text:
+        return text, 0
+    guarded = {}
+    for idx, brand in enumerate(PROTECTED_BRANDS):
+        if brand in text:
+            key = f"\x00{idx}\x00"
+            guarded[key] = brand
+            text = text.replace(brand, key)
+
+    changed = 0
+    for pattern, repl in DATE_PATTERNS:
+        text, hits = re.subn(pattern, repl, text)
+        changed += hits
+    for old, new in TIME_REPLACEMENTS:
+        if old in text:
+            changed += text.count(old)
+            text = text.replace(old, new)
+
+    for key, brand in guarded.items():
+        text = text.replace(key, brand)
+    if not changed:
+        return text, 0
+
+    text = re.sub(r"[，、；]{2,}", "，", text)
+    text = re.sub(r"[，、；](\s*[。！？])", r"\1", text)
+    text = re.sub(r"^[，、；。\s]+", "", text)
+    text = re.sub(r"(?<=[\u4e00-\u9fff])\s+(?=近期|此前|之后|日常)", "", text)
+    text = re.sub(r"(近期|此前|之后|日常)\s+(?=[\u4e00-\u9fff，。、；：！？])", r"\1", text)
+    text = re.sub(r"\s{2,}", " ", text)
+    return text.strip(), changed
+
+
+def _scrub_article(article: dict) -> dict:
+    total = 0
+    for field in ("title", "digest", "intro", "closing", "editor_note"):
+        if article.get(field):
+            article[field], hits = _scrub_text(str(article[field]))
+            total += hits
+    for item in article.get("items") or []:
+        for field in ("headline", "summary", "insight", "title_original"):
+            if item.get(field):
+                item[field], hits = _scrub_text(str(item[field]))
+                total += hits
+    if total:
+        log(f"  [时间标记] 已改写 {total} 处时间词或日期")
+    return article
+
+
 BANNED_WORDS = (
     "赋能", "抓手", "闭环", "颗粒度", "底层逻辑", "顶层设计", "护城河", "降维打击",
     "未来已来", "让我们一起", "共勉", "不难发现", "众所周知", "值得一提",
+)
+
+
+TIME_MARKERS = (
+    "今天", "今日", "昨天", "昨日", "明天", "本周", "上周", "下周",
+    "早上好", "晚上好", "早安", "晚安", "每日", "每天", "星期",
 )
 
 
@@ -337,6 +418,9 @@ def _report_banned(article: dict) -> None:
     hits = [w for w in BANNED_WORDS if w in text]
     if hits:
         log(f"  [提示] 定稿里还有 AI 味词：{'、'.join(hits)}")
+    marks = [w for w in TIME_MARKERS if w in text]
+    if marks:
+        log(f"  [提示] 定稿里出现时间标记：{'、'.join(marks)}")
 
 
 def write_article(settings: Settings, candidates: list[dict], date_str: str) -> dict:
@@ -371,6 +455,7 @@ def write_article(settings: Settings, candidates: list[dict], date_str: str) -> 
             log(f"  模型返回正常：{article['title']}")
             if settings.deai_pass and style_guide.has_skill():
                 article = _polish(settings, article)
+            article = _scrub_article(article)
             _report_banned(article)
             return article
         except Exception as exc:

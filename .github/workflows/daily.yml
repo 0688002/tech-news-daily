@@ -48,10 +48,11 @@ jobs:
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
           AI_MODEL: ${{ secrets.AI_MODEL }}
           AI_TIMEOUT: "180"
+          IMAGE_TIMEOUT: "150"
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           YOUTUBE_ENABLED: "1"
           YOUTUBE_TRANSCRIPT: "1"
-          WX_ACCOUNT_NAME: "技术早八"
+          WX_ACCOUNT_NAME: "柠萌博客"
         run: |
           DATE="${{ github.event.inputs.date }}"
           if [ -z "$DATE" ]; then DATE=$(TZ=Asia/Shanghai date +%F); fi

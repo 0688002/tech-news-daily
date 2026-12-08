@@ -18,7 +18,7 @@ from pathlib import Path
 from wn import ai, fetch, images, rank, render, youtube
 from wn.common import log, today_cst
 from wn.config import IMAGE_DIR, OUTPUT_DIR, load_settings
-from wn.cover import create_cover
+from wn.cover import create_ai_cover, create_cover
 
 
 def parse_args() -> argparse.Namespace:
@@ -132,13 +132,24 @@ def main() -> int:
     json_path = OUTPUT_DIR / f"{settings.date}.json"
     cover_name = f"{settings.date}-cover.png"
     cover_html_src = ""
+    cover_path = OUTPUT_DIR / cover_name
+    made = False
+    if settings.image_ready:
+        try:
+            create_ai_cover(article, cover_path, settings)
+            made = True
+            log(f"封面图: AI 生成 {settings.image_model}（{cover_path.stat().st_size / 1024:.0f} KB）")
+        except Exception as exc:
+            log(f"[提示] AI 封面失败，回退程序封面: {type(exc).__name__}: {exc}")
     try:
-        create_cover(article, OUTPUT_DIR / cover_name)
-        (OUTPUT_DIR / "new-cover.png").write_bytes((OUTPUT_DIR / cover_name).read_bytes())
+        if not made:
+            create_cover(article, cover_path)
+            made = True
+            log(f"封面图: 程序生成（{cover_path.stat().st_size / 1024:.0f} KB）")
+        (OUTPUT_DIR / "new-cover.png").write_bytes(cover_path.read_bytes())
         cover_html_src = "data:image/png;base64," + base64.b64encode(
-            (OUTPUT_DIR / cover_name).read_bytes()
+            cover_path.read_bytes()
         ).decode("ascii")
-        log(f"封面图: {OUTPUT_DIR / cover_name}（{(OUTPUT_DIR / cover_name).stat().st_size / 1024:.0f} KB）")
     except Exception as exc:
         cover_name = ""
         cover_html_src = ""
