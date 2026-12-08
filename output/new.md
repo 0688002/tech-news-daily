@@ -1,59 +1,85 @@
-# 本地跑大模型门槛降低，Agent 开始管代码与设计
+![技术精选封面](new-cover.png)
 
-> 开源社区把 AI 能力拆得更细。这几条更新让日常电脑也能运行大模型，AI 助手介入代码审查与设计校验。
+# 本地推理、浏览器自动化与 Agent 工作流新进展
 
-AI 工具正从“聊天”转向“干活”。一批开源项目降低了本地推理门槛，另一些把 Agent 能力拆解为具体技能，如设计架构、审查代码。内容覆盖从底层算力到上层工作流，适合动手型开发者。
+> Magnitude 让低配置电脑跑大模型，OpenCLI 把网站变成命令行工具，Impeccable 拦截 AI 生成的劣质 UI。
 
-## 01 Rust 引擎让普通电脑能跑大模型
+---
 
-*开源/编程 · GitHub Trending*
+这批开源项目把 AI 能力从云端搬回本地。无论是显存不足 8G 的笔记本，还是让 Agent 直接操作浏览器登录态，再到用 Rust 写的技能包拦截劣质 UI，工具链的重心正从提示词工程转向工程化落地。
 
-Magnitudedev 发布开源推理引擎 Magnitude，用 Rust 编写。核心思路是把模型拆块，分散存放在 GPU、内存和硬盘里。这意味着没有高端显卡，普通 Mac 或 PC 也能运行大模型。支持 Apple Silicon、NVIDIA、AMD、Intel 及纯 CPU 环境。目前累计 1.25 万 Star，今日增长 1416。对受限于硬件、想本地部署模型的后端开发者，这是降低门槛的实用工具。
+## 本期速览
 
-> 点评：硬件受限者的实用选择
+01　Magnitude 跨 GPU、RAM、SSD 运行大模型
+02　OpenCLI：把网站变成 Agent 命令行接口
+03　Impeccable：约束 Coding Agent 的设计输出
+04　HashiCorp 确认 CI 系统遭入侵
+05　Strata 0.2.29 支持 6G 显存运行 Qwen4
 
-原文：https://github.com/magnitudedev/magnitude
+---
 
-## 02 本地训练 LLM 支持更多模型格式
+## 01　Magnitude 跨 GPU、RAM、SSD 运行大模型
 
-*AI · GitHub Trending*
+`AI`　·　GitHub Trending
 
-Unsloth 更新其本地 UI，支持运行和训练 LLM 及扩散模型。新增支持 GGUF、MLX 格式，以及 Qwen4、DeepSeek-V4.1、MiniMax-H3、Gemma 4、FLUX 等模型。仓库累计 8.2 万 Star。该工具主要解决本地微调资源消耗大的问题，让开发者在本地机器上就能对模型进行轻量化训练。适合喜欢折腾本地 AI 环境、希望减少云成本的技术人员。
+Rust 开源推理引擎 Magnitude 登上 GitHub 热榜。它把模型拆分到 GPU、内存和固态硬盘运行，解决显存不足的问题，支持 Apple Silicon、NVIDIA、AMD 及纯 CPU 环境。没有高端显卡的用户也能在本地运行较大的语言模型或扩散模型，为经常折腾本地部署的开发者提供了绕开显存焦虑的新路径。
 
-> 点评：本地微调门槛降低
+> **点评**　适合硬件配置一般但想在本地跑模型的开发者。
 
-原文：https://github.com/unslothai/unsloth
+原文：[查看来源](https://github.com/magnitudedev/magnitude)
 
-## 03 用文件夹结构定义 Agent 架构
+---
 
-*开源/编程 · GitHub Trending*
+## 02　OpenCLI：把网站变成 Agent 命令行接口
 
-RinDig 发布 icm-architect，一个 Python 编写的 Agent 技能工具。它允许用户将任何流程、想法或问题设计成 ICM 工作区，即用文件夹结构作为 Agent 的架构。也可以重构现有文件夹为这种结构。今日新增 1704 Star，累计近 1 万。这种把文件目录映射为逻辑架构的做法，适合正在探索 Agent 工程化的开发者，提供了直观的可视化设计方式。
+`开源/编程`　·　GitHub Trending
 
-> 点评：Agent 设计的直观方法
+JavaScript 项目 OpenCLI 允许开发者将任意网站封装为 CLI 命令，并自动化已登录的 Chrome 会话。内置 170 多个网站适配器，Claude Code、Cursor 等 Agent 可直接调用，无需重写复杂的浏览器自动化脚本。这对后端转全栈的程序员很友好，降低了操作 Web 应用的门槛，让 Agent 像执行 Shell 命令一样与网站交互。
 
-原文：https://github.com/RinDig/icm-architect
+> **点评**　适合想给 Agent 接入 Web 自动化能力的工程师。
 
-## 04 为 AI 代码审查加一道安全闸
+原文：[查看来源](https://github.com/jackwener/OpenCLI)
 
-*AI · GitHub·AI 工具*
+---
 
-garrytan 发布 gstack，一个 TypeScript 编写的 Agent Skill。它专门用于审查和测试 AI 生成的代码，包括 QA 测试、破坏性命令拦截，以及为 PR 附带证据。目标是让开发者能信任 AI 写的代码。该仓库累计 14 万 Star。对于使用 Claude Code 等编码 Agent 的团队，这是解决“AI 代码可信度”问题的实用插件，能减少人工复查负担。
+## 03　Impeccable：约束 Coding Agent 的设计输出
 
-> 点评：编码 Agent 的安全护栏
+`AI`　·　GitHub·AI 工具
 
-原文：https://github.com/garrytan/gstack
+Rust 项目 Impeccable 作为“设计词汇表”指导 Coding Agent。它提供 polish、bolder、critique 等指令，在代码审查阶段拦截 AI 生成的平庸前端代码。它不生成代码，而是作为过滤机制，确保 Agent 产出的 UI 符合设计标准。对于负责前端质量的后端开发，这能减少返工，让 AI 写出的界面更接近人类设计师水平。
 
-## 05 AMD 高管谈本地 AI 算力分担
+> **点评**　适合被 AI 生成 UI 质量困扰的前后端开发者。
 
-*科技/商业 · IT之家*
+原文：[查看来源](https://github.com/pbakaus/impeccable)
 
-AMD 客户端业务高级副总裁 Rahul Tikoo 接受采访，讨论端云协同。他指出，随着智能体 AI 兴起，Token 消耗量大增，但单 Token 成本在降。目前很多场景（如 Claude Code、Cursor）仍依赖云端，但本地算力可分担约四成的 Token 计算。本地运行大模型不仅看带宽，还看整体架构。这对计划部署混合式 AI 基础设施的企业有参考价值。
+---
 
-> 点评：端云协同数据参考
+## 04　HashiCorp 确认 CI 系统遭入侵
 
-原文：https://www.ithome.com/1/038/899.htm
+`安全`　·　Hacker News
 
-AI 工具的粒度正在变细。你更关注哪一环：让本地机器跑起来，还是让 AI 写的代码更靠谱？欢迎在评论区聊聊。
+HashiCorp 发布安全公告（HCSEC-2026-64），确认其持续集成系统遭入侵，主要影响内部 CI 流程。虽然尚未披露具体被窃取数据或受影响版本，但作为 Terraform、Vault 等基础设施工具开发方，其安全性直接关系下游供应链信任。技术团队需关注官方更新，检查本地构建环境是否依赖了该时期的 CI 产物，防范潜在风险。
+
+> **点评**　所有使用 Terraform 或 Vault 的 DevOps 团队需警惕。
+
+原文：[查看来源](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844)
+
+---
+
+## 05　Strata 0.2.29 支持 6G 显存运行 Qwen4
+
+`软件/效率`　·　小众软件
+
+本地大模型工具 Strata 更新至 0.2.29 版本，重点优化 Qwen4-35B-A3B 运行配置。开发者表示只需 6GB 显存即可流畅运行，对拥有 RTX 3060 或类似中端显卡的用户是利好，无需换硬件即可体验更强本地推理。Strata 持续降低本地部署门槛，适合喜欢折腾家用 PC 的用户。
+
+> **点评**　适合显存有限但想体验最新 Qwen 模型的用户。
+
+原文：[查看来源](https://www.appinn.com/strata-0-2-29)
+
+---
+
+## 写在最后
+
+工具在变，核心逻辑没变：把复杂功能拆解到本地，把控制权交还给开发者。你最近在本地跑了什么模型？
 
 <!-- 2026-12-08 -->
