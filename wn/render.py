@@ -132,7 +132,7 @@ def _item_block(item: dict, idx: int) -> str:
   {insight_html}
   {tag_html}
   <p style="margin:0;font-size:12px;color:#a9a29a;line-height:1.8;">
-    来源：<a href="{esc(item.get('url', ''))}" style="color:#a9a29a;text-decoration:none;border-bottom:1px dotted #c9c3b8;">{esc(item.get('source', ''))}</a>
+    来源：{esc(item.get('source', ''))}
   </p>
 </section>"""
 
