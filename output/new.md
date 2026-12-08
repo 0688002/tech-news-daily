@@ -1,83 +1,83 @@
 ![技术精选封面](new-cover.png)
 
-# 6G 显存跑 35B 模型，Agent 工具链在变化
+# 开源新工具：Agent 自动化与本地大模型推理
 
-> 本地 LLM 门槛降低，6G 显存即可运行 Qwen4-35B。OpenCLI 等开源工具让浏览器变成 CLI，Agent 可直接操作网页。卡巴斯基报告称 AI 仿冒攻击激增 3 倍，开发者需注意供应链安全。
+> GitHub 趋势榜上的 5 个新工具，覆盖浏览器自动化、本地训练 UI、Agent 工作流、逆向工程和跨平台推理引擎。
 
 ---
 
-本地化和 Agent 化正在改变技术栈。硬件上，显存不再是运行大模型的硬性瓶颈；软件上，Agent 工具开始接管浏览器交互；安全上，AI 品牌成了恶意软件的伪装外衣。工具链变碎片化，对开发者既是机会也是挑战。
+开源社区最近出现了一批实用工具，共同特点是把 AI 能力从云端拉回本地，降低开发门槛。无论是让 Agent 操控 Chrome 浏览器，还是在普通 PC 上运行大模型，这些项目都让开发者能直接用现有硬件和网页资源搭建智能工作流。
 
 ## 本期速览
 
-01　Magnitude：开源引擎让大模型在普通 PC 上跑起来
-02　OpenCLI：让任意网站变成 CLI，给 Agent 装浏览器手
-03　Strata 0.2.29：6G 显存本地跑 Qwen4-35B-A3B
-04　卡巴斯基：AI 仿冒攻击增 3 倍，别乱装
-05　Chrome DevTools MCP：给 Coding Agent 配检查镜
+01　OpenCLI 把任意网站变成 CLI，自动化 Chrome 交互
+02　Unsloth 本地 UI 支持训练 Qwen4 等主流模型
+03　Magnitude 引擎让大模型跑在 Mac 和普通 PC 上
+04　ICM Architect 将文件夹结构转化为 Agent 架构
+05　Rea MCP 服务器支持逆向工程应用与原生二进制
 
 ---
 
-## 01　Magnitude：开源引擎让大模型在普通 PC 上跑起来
-
-`AI`　·　GitHub Trending
-
-Rust 编写的开源推理引擎 Magnitude 将模型分散到 GPU、RAM 和 SSD，支持 Apple Silicon、NVIDIA、AMD 等日常设备运行大模型。它不依赖特定厂商硬件，纯 CPU 也能工作。开发者不必为跑通某个模型再买新显卡。想在公司笔记本或旧 Mac 上部署 LLM 的场景，这是一个现成方案，省去了自己写显存分片逻辑的麻烦。上手简单，适合想快速验证本地推理可行性的团队。
-
-> **点评**　适合不想被硬件锁死的开发者，直接省一笔显卡钱。
-
-原文：[查看来源](https://github.com/magnitudedev/magnitude)
-
----
-
-## 02　OpenCLI：让任意网站变成 CLI，给 Agent 装浏览器手
+## 01　OpenCLI 把任意网站变成 CLI，自动化 Chrome 交互
 
 `开源/编程`　·　GitHub Trending
 
-JavaScript 项目 OpenCLI 提供 170 多个内置站点适配器，让 Claude Code、Cursor 等 AI Agent 能直接操作已登录的 Chrome 浏览器。它把网页交互变成命令行动作，Agent 不再需要模拟点击或解析 DOM，而是通过通用浏览器原语执行任务。这对需要自动化内部系统、SaaS 后台的用户很实用，尤其是那些没有开放 API 的场景。配合 MCP 使用，能把现有 Web 应用快速变成 Agent 可用的工具集，降低集成成本。
+OpenCLI 允许 AI Agent 直接操控已登录的 Chrome 浏览器，把任意网站变成命令行工具。它支持 Claude Code、Cursor 和 MCP，内置 170 多个站点适配器。对于需要处理复杂网页交互的场景，它能绕过 API 限制，利用现有登录态执行任务。目前该仓库已获 3.2 万 Star，上手门槛低，直接配置即可扩展自动化流程。
 
-> **点评**　适合需要让 Agent 操作网页但无 API 可用的场景。
+> **点评**　适合需要让 Agent 操作受保护网页资源的开发者
 
 原文：[查看来源](https://github.com/jackwener/OpenCLI)
 
 ---
 
-## 03　Strata 0.2.29：6G 显存本地跑 Qwen4-35B-A3B
+## 02　Unsloth 本地 UI 支持训练 Qwen4 等主流模型
 
-`软件/效率`　·　小众软件
+`AI`　·　GitHub Trending
 
-Strata 更新到 0.2.29 版本，新增对 Qwen4-35B-A3B 的支持。按开发者配置，6GB 显存即可在普通电脑上运行该模型。这让中端显卡甚至集成显卡用户也能体验 35B 级别的大模型推理。对于习惯本地部署、不想数据上云的开发者，这是一步到位的方案。无需额外编写量化或分片逻辑，GUI 界面直接加载 GGUF 或 MLX 格式权重，降低试错成本，适合想快速验证模型效果的工程师。
+Unsloth 提供了本地 UI，让用户在普通电脑上运行和训练 LLM 及扩散模型。它支持 GGUF、MLX 格式，兼容 Qwen4、DeepSeek-V4.1、MiniMax-H3、Gemma 4 及 FLUX 等多种模型。该工具降低了本地微调的技术壁垒，无需昂贵集群即可验证模型效果。累计 8.2 万 Star，适合希望在自有硬件上部署定制化 AI 能力、不依赖云端 API 的技术用户。
 
-> **点评**　显存受限用户的福音，不用攒钱升级硬件。
+> **点评**　本地微调首选，降低硬件门槛
 
-原文：[查看来源](https://www.appinn.com/strata-0-2-29)
-
----
-
-## 04　卡巴斯基：AI 仿冒攻击增 3 倍，别乱装
-
-`安全`　·　IT之家
-
-卡巴斯基《2026 年安全公告》显示，全球伪装成热门 AI 工具的恶意软件检测量同比增长 3 倍，ChatGPT、Claude、DeepSeek 等产品常被冒充。攻击者利用 AI 品牌影响力诱导用户下载恶意应用。对开发者而言，这意味着从非官方渠道下载“AI 插件”或“CLI 工具”的风险大增。务必核实来源，检查软件签名，避免在 CI/CD 或生产环境引入未审计的依赖。AI 工具链本身成了新的攻击面。
-
-> **点评**　警惕来路不明的 AI 工具，别把后门引进仓库。
-
-原文：[查看来源](https://www.ithome.com/1/038/940.htm)
+原文：[查看来源](https://github.com/unslothai/unsloth)
 
 ---
 
-## 05　Chrome DevTools MCP：给 Coding Agent 配检查镜
+## 03　Magnitude 引擎让大模型跑在 Mac 和普通 PC 上
 
 `开源/编程`　·　GitHub Trending
 
-Chrome 官方推出 chrome-devtools-mcp，让编码 Agent 能直接调用 Chrome DevTools 能力。它暴露 DevTools 协议，使 Agent 可以查询网络请求、分析性能、调试 DOM。对前端开发 Agent 来说，这消除了“盲操作”的局限，能基于真实渲染数据做决策。TypeScript 实现，6.2 万星，生态成熟。接入 MCP 后，Cursor 或 Claude Code 能在写代码时同步调试，减少人工介入，提升端到端开发效率。
+Magnitude 是一款开源推理引擎，核心机制是将模型分散加载到 GPU、RAM 和 SSD 中，使大模型能在日常消费级设备上运行。它支持 Apple Silicon、NVIDIA、AMD、Intel 乃至纯 CPU 环境，突破了显存限制。这对于没有高性能显卡但希望本地运行 LLM 的开发者极具吸引力。1.2 万 Star 显示其社区活跃，适合关注端侧 AI 落地、希望最大化利用现有混合内存架构进行推理优化的工程师。
 
-> **点评**　前端 Agent 开发者的必备工具，调试不再靠猜。
+> **点评**　解决显存不足，端侧推理利器
 
-原文：[查看来源](https://github.com/ChromeDevTools/chrome-devtools-mcp)
+原文：[查看来源](https://github.com/magnitudedev/magnitude)
+
+---
+
+## 04　ICM Architect 将文件夹结构转化为 Agent 架构
+
+`AI`　·　GitHub Trending
+
+icm-architect 是一个 Python 编写的 Agent 技能工具，用于将任意流程、想法或问题设计成 ICM 工作区，其核心是以文件夹结构作为 Agent 的架构蓝图。它还能将现有文件夹重构为标准的 Agent 工作空间。这种以文件系统定义逻辑结构的方法，为复杂的 Agent 系统提供了可视化的管理方式。新增 1704 Star 显示其快速上升，适合正在构建多步 Agent 工作流、需要理清任务依赖关系与目录结构的开发者。
+
+> **点评**　规范 Agent 设计，目录即架构
+
+原文：[查看来源](https://github.com/RinDig/icm-architect)
+
+---
+
+## 05　Rea MCP 服务器支持逆向工程应用与原生二进制
+
+`安全`　·　GitHub·AI 工具
+
+Rea 是一款 TypeScript 编写的 MCP 服务器，定位为“反向工程一切”。它能从应用行为深入到原生二进制层面进行逆向分析，帮助理解软件内部逻辑。作为 AI 工具，它支持 Claude Code 等 Agent 接入，为安全研究和代码分析提供自动化能力。虽然 Star 数高达 49 万，但需警惕其高风险特性，仅建议在隔离环境中用于合法的安全审计或竞品分析。适合具备逆向工程基础、希望利用 LLM 辅助分析二进制或协议的技术人员。
+
+> **点评**　高阶逆向工具，仅限合法安全审计场景
+
+原文：[查看来源](https://github.com/morluto/rea)
 
 ---
 
 ## 写在最后
 
-工具迭代快，硬件门槛低，安全边界模糊。你在使用本地推理或集成 Agent 工具时遇到过什么坑？
+这批工具的共同点是标准化接口和本地化部署。你是更看重本地算力，还是 Agent 对复杂系统的控制？欢迎在评论区聊聊你的实践经验。
