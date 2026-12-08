@@ -35,6 +35,8 @@ def parse_args() -> argparse.Namespace:
 def build_index() -> None:
     entries = []
     for path in sorted(OUTPUT_DIR.glob("*.json"), reverse=True):
+        if path.stem == "new":
+            continue
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
         except Exception:
@@ -127,8 +129,8 @@ def main() -> int:
     md_path = OUTPUT_DIR / f"{settings.date}.md"
     json_path = OUTPUT_DIR / f"{settings.date}.json"
 
-    html_path.write_text(render.build_html(article, settings.date, settings), encoding="utf-8")
-    md_path.write_text(render.build_markdown(article, settings.date), encoding="utf-8")
+    html_text = render.build_html(article, settings.date, settings)
+    md_text = render.build_markdown(article, settings.date)
 
     # 侧车 JSON 不存 base64，避免归档膨胀
     slim = {
@@ -145,7 +147,13 @@ def main() -> int:
             ],
         },
     }
-    json_path.write_text(json.dumps(slim, ensure_ascii=False, indent=2), encoding="utf-8")
+    json_text = json.dumps(slim, ensure_ascii=False, indent=2)
+
+    for path, text in ((html_path, html_text), (md_path, md_text), (json_path, json_text)):
+        path.write_text(text, encoding="utf-8")
+    # 最新一期再落一份 new.*，每次生成都覆盖
+    for suffix, text in ((".html", html_text), (".md", md_text), (".json", json_text)):
+        (OUTPUT_DIR / f"new{suffix}").write_text(text, encoding="utf-8")
     build_index()
 
     size_kb = html_path.stat().st_size / 1024
