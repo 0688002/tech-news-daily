@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import re
 import time
+from collections import Counter
 from typing import Any
 
 import requests
@@ -322,42 +323,47 @@ def _polish(settings: Settings, article: dict) -> dict:
     return article
 
 
-SKILL_WRITE_SYSTEM = """你是科技公众号的编辑，负责每天推荐一个 AI 工具、MCP 服务器、Agent Skill 或框架。
+ONE_WRITE_SYSTEM = """你是科技公众号的编辑。下面是一条候选资料，请按指定角度写一条正文。
 
 读者：写代码、爱折腾电脑、想提高效率的技术宅。
 
+写作角度：{angle}
+
 规则：
-1. 只用手上的资料。star 数、语言、版本、功能都以资料为准，资料里没写的能力不要补。
-2. 正文 160-220 字：这是什么 → 解决什么问题 → 怎么开始用（资料里有安装/接入方式才写）→ 适合谁。短句，别堆形容词。
-3. 标题 ≤28 字，中文，说清工具名和用途，别只写英文仓库名。
-4. 点评 20-35 字，说清值不值得试、适合谁。
+1. 只用手上的资料。数字、版本、star、价格、功能都以资料为准，资料里没写的不补。
+2. 正文 160-220 字，讲清：是什么 → 解决什么问题 → 怎么用上/该看什么 → 适合谁。短句，别堆形容词。
+3. 标题 ≤28 字，中文，带具体信息，别只写英文名。
+4. 点评 20-35 字，说清值不值得看、适合谁。
 5. 不写"革命性""颠覆""神器"，不用感叹号。
 
 {brief_rules}
 
-只输出 JSON：{{"headline":"","category":"AI","summary":"","insight":"","tags":["",""]}}"""
+只输出 JSON：{{"headline":"","category":"","summary":"","insight":"","tags":["",""]}}"""
 
 
-def _write_skill(settings: Settings, candidate: dict) -> dict:
+def _write_one(settings: Settings, candidate: dict, angle: str) -> dict:
     info = candidate.get("extra") or {}
     detail = (
-        f"名称={info.get('repo') or candidate['title']}\n"
-        f"类型={info.get('kind') or 'AI 工具'}\n"
+        f"标题={candidate['title']}\n"
+        f"来源={candidate.get('source')}\n"
+        f"分类={candidate.get('category')}\n"
         f"资料={candidate.get('summary', '')}\n"
         f"star={info.get('stars', 0)}，语言={info.get('language') or '未知'}，"
-        f"最近推送={candidate.get('published', '')[:10]}，"
-        f"topics={', '.join(info.get('topics') or []) or '—'}\n"
+        f"推送={candidate.get('published', '')[:10]}\n"
         f"链接={candidate['url']}"
     )
     messages = [
-        {"role": "system", "content": SKILL_WRITE_SYSTEM.format(brief_rules=style_guide.BRIEF_RULES)},
+        {
+            "role": "system",
+            "content": ONE_WRITE_SYSTEM.format(angle=angle, brief_rules=style_guide.BRIEF_RULES),
+        },
         {"role": "user", "content": detail},
     ]
     try:
         raw = _extract_json(_post(settings, messages, use_json_mode=True))
         entry = _clean_item(raw, candidate, 0)
         if not entry["insight"]:
-            entry["insight"] = "想找现成工具的话，值得点进去看看 README。"
+            entry["insight"] = "这条可以点开原文看细节。"
         if len(entry["summary"]) >= 100:
             return entry
         log("  [补位] 生成内容过短，改用资料摘录")
@@ -367,10 +373,10 @@ def _write_skill(settings: Settings, candidate: dict) -> dict:
     return _clean_item(
         {
             "headline": candidate["title"],
-            "category": "AI",
+            "category": candidate["category"],
             "summary": truncate(candidate.get("summary") or candidate["title"], 500),
-            "insight": "想找现成工具的话，值得点进去看看 README。",
-            "tags": [info.get("kind") or "AI 工具"],
+            "insight": "原文摘要自动摘录，点开链接确认细节。",
+            "tags": [candidate.get("source") or ""],
         },
         candidate,
         0,
@@ -396,7 +402,54 @@ def _ensure_skill_slot(settings: Settings, article: dict, candidates: list[dict]
     slot = min(range(len(items)), key=lambda i: scores.get(items[i].get("url"), 0))
     pick = pool[0]
     log(f"  [补位] 模型没选 AI 工具，用 {pick['title'][:32]} 替换第 {slot + 1} 条")
-    items[slot] = _write_skill(settings, pick)
+    items[slot] = _write_one(settings, pick, "AI 工具推荐（MCP / Agent Skill / 框架），说清能干什么、怎么接入、适合谁")
+    return article
+
+
+BALANCE_CATEGORIES = ("软件/效率", "数码/硬件", "系统/装机")
+
+
+def _balance(settings: Settings, article: dict, candidates: list[dict]) -> dict:
+    """5 条很容易被 AI 和 GitHub 项目吃满，缺软件/数码/装机时补一条。"""
+    items = article.get("items") or []
+    if len(items) < 4:
+        return article
+
+    counts = Counter(item.get("category") for item in items)
+    if any(counts.get(c) for c in BALANCE_CATEGORIES):
+        return article
+
+    used = {item.get("url") for item in items}
+    options = sorted(
+        (
+            c
+            for c in candidates
+            if c.get("category") in BALANCE_CATEGORIES
+            and c["url"] not in used
+            and c.get("source") not in SKILL_SOURCES
+        ),
+        key=lambda c: c.get("_score") or 0,
+        reverse=True,
+    )
+    if not options:
+        return article
+
+    scores = {c["url"]: c.get("_score") or 0 for c in candidates}
+    slot = None
+    for idx, item in enumerate(items):
+        if item.get("source") in SKILL_SOURCES:
+            continue
+        if counts[item.get("category")] < 2:  # 不换掉该类目唯一一条
+            continue
+        if slot is None or scores.get(item.get("url"), 0) < scores.get(items[slot]["url"], 0):
+            slot = idx
+    if slot is None:
+        return article
+
+    pick = options[0]
+    log(f"  [平衡] 缺{pick['category']}内容，用 {pick['title'][:30]} 替换第 {slot + 1} 条")
+    items[slot] = _write_one(settings, pick, f"{pick['category']}方向，说清解决什么问题、怎么用上、适合谁")
+    article["items"] = items
     return article
 
 
@@ -433,6 +486,7 @@ def write_article(settings: Settings, candidates: list[dict], date_str: str) -> 
                 raise ValueError("条目数量不足")
             log(f"  模型返回正常：{article['title']}")
             article = _ensure_skill_slot(settings, article, candidates)
+            article = _balance(settings, article, candidates)
             if settings.deai_pass and style_guide.has_skill():
                 article = _polish(settings, article)
             return article
