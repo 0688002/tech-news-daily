@@ -73,7 +73,10 @@ def _candidate_block(candidates: list[dict]) -> str:
         if item["source"] in SKILL_SOURCES:
             extra = f" | 【AI 工具推荐】类型={info.get('kind') or '工具'}"
         if info.get("repo"):
-            extra += f" | GitHub={info['repo']}（{info.get('stars', 0)} stars，{info.get('language') or '未知语言'}，今日+{info.get('today_stars', 0)}）"
+            extra += f" | GitHub={info['repo']}（{info.get('stars', 0)} stars，{info.get('language') or '未知语言'}"
+            if info.get("today_stars"):
+                extra += f"，今日+{info['today_stars']}"
+            extra += "）"
         elif info.get("comments"):
             extra += f" | 评论={info['comments']}"
         lines.append(
