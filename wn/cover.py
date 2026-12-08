@@ -281,7 +281,8 @@ def _build_prompt(article: dict) -> str:
         f"Theme: {theme} "
         "Flat vector style, geometric abstract composition, soft light background, "
         "fresh pastel color palette, clean simple shapes, generous negative space on the left side, "
-        "no text, no letters, no numbers, no watermark, no logo, no people faces."
+        "absolutely no text, no words, no letters, no typography, no captions, no labels, "
+        "no watermark, no logo, no people faces."
     )
 
 
@@ -361,7 +362,7 @@ def create_ai_cover(article: dict, path: Path, settings) -> None:
     image = _fit_cover(raw).convert("RGBA")
     overlay = Image.new("RGBA", image.size, (0, 0, 0, 0))
     odraw = ImageDraw.Draw(overlay)
-    odraw.rounded_rectangle((44, 44, 640, 586), radius=26, fill=(*pal["panel"], 226))
+    odraw.rounded_rectangle((44, 44, 640, 586), radius=26, fill=(*pal["panel"], 244))
     odraw.rectangle((44, 44, 56, 586), fill=(*pal["accent"], 255))
     image = Image.alpha_composite(image, overlay)
     draw = ImageDraw.Draw(image)
