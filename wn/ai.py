@@ -8,10 +8,13 @@ from typing import Any
 
 import requests
 
+from .aiskills import SOURCE_RELEASE, SOURCE_SKILL
 from .common import log, truncate, weekday_cn
 from .config import Settings
 from .sources import CATEGORIES
 from . import style as style_guide
+
+SKILL_SOURCES = (SOURCE_SKILL, SOURCE_RELEASE)
 
 SYSTEM_PROMPT = """你是一家科技公众号的主编。读者画像：25-40 岁的技术宅，平时写代码（Java/后端居多）、爱折腾电脑和系统、关注 AI 与开源、会为了一个 U 盘装系统折腾到半夜。
 
@@ -66,10 +69,12 @@ def _candidate_block(candidates: list[dict]) -> str:
     for idx, item in enumerate(candidates, 1):
         extra = ""
         info = item.get("extra") or {}
+        if item["source"] in SKILL_SOURCES:
+            extra = f" | 【AI 工具推荐】类型={info.get('kind') or '工具'}"
         if info.get("repo"):
-            extra = f" | GitHub={info['repo']}（{info.get('stars', 0)} stars，{info.get('language') or '未知语言'}，今日+{info.get('today_stars', 0)}）"
+            extra += f" | GitHub={info['repo']}（{info.get('stars', 0)} stars，{info.get('language') or '未知语言'}，今日+{info.get('today_stars', 0)}）"
         elif info.get("comments"):
-            extra = f" | 评论={info['comments']}"
+            extra += f" | 评论={info['comments']}"
         lines.append(
             f"[{idx}] 来源={item['source']} | 分类={item['category']}{extra} | "
             f"标题={item['title']} | 摘要={truncate(item.get('summary', ''), 240)} | 链接={item['url']}"
@@ -317,6 +322,84 @@ def _polish(settings: Settings, article: dict) -> dict:
     return article
 
 
+SKILL_WRITE_SYSTEM = """你是科技公众号的编辑，负责每天推荐一个 AI 工具、MCP 服务器、Agent Skill 或框架。
+
+读者：写代码、爱折腾电脑、想提高效率的技术宅。
+
+规则：
+1. 只用手上的资料。star 数、语言、版本、功能都以资料为准，资料里没写的能力不要补。
+2. 正文 160-220 字：这是什么 → 解决什么问题 → 怎么开始用（资料里有安装/接入方式才写）→ 适合谁。短句，别堆形容词。
+3. 标题 ≤28 字，中文，说清工具名和用途，别只写英文仓库名。
+4. 点评 20-35 字，说清值不值得试、适合谁。
+5. 不写"革命性""颠覆""神器"，不用感叹号。
+
+{brief_rules}
+
+只输出 JSON：{{"headline":"","category":"AI","summary":"","insight":"","tags":["",""]}}"""
+
+
+def _write_skill(settings: Settings, candidate: dict) -> dict:
+    info = candidate.get("extra") or {}
+    detail = (
+        f"名称={info.get('repo') or candidate['title']}\n"
+        f"类型={info.get('kind') or 'AI 工具'}\n"
+        f"资料={candidate.get('summary', '')}\n"
+        f"star={info.get('stars', 0)}，语言={info.get('language') or '未知'}，"
+        f"最近推送={candidate.get('published', '')[:10]}，"
+        f"topics={', '.join(info.get('topics') or []) or '—'}\n"
+        f"链接={candidate['url']}"
+    )
+    messages = [
+        {"role": "system", "content": SKILL_WRITE_SYSTEM.format(brief_rules=style_guide.BRIEF_RULES)},
+        {"role": "user", "content": detail},
+    ]
+    try:
+        raw = _extract_json(_post(settings, messages, use_json_mode=True))
+        entry = _clean_item(raw, candidate, 0)
+        if not entry["insight"]:
+            entry["insight"] = "想找现成工具的话，值得点进去看看 README。"
+        if len(entry["summary"]) >= 100:
+            return entry
+        log("  [补位] 生成内容过短，改用资料摘录")
+    except Exception as exc:
+        log(f"  [补位失败] {type(exc).__name__}: {exc}")
+
+    return _clean_item(
+        {
+            "headline": candidate["title"],
+            "category": "AI",
+            "summary": truncate(candidate.get("summary") or candidate["title"], 500),
+            "insight": "想找现成工具的话，值得点进去看看 README。",
+            "tags": [info.get("kind") or "AI 工具"],
+        },
+        candidate,
+        0,
+    )
+
+
+def _ensure_skill_slot(settings: Settings, article: dict, candidates: list[dict]) -> dict:
+    """保证每天至少有一条 AI 工具 / skill 推荐：模型没选就替掉价值最低的一条。"""
+    items = article.get("items") or []
+    if any(item.get("source") in SKILL_SOURCES for item in items):
+        return article
+
+    used = {item.get("url") for item in items}
+    pool = sorted(
+        (c for c in candidates if c.get("source") in SKILL_SOURCES and c["url"] not in used),
+        key=lambda c: c.get("_score") or 0,
+        reverse=True,
+    )
+    if not pool:
+        return article
+
+    scores = {c["url"]: c.get("_score") or 0 for c in candidates}
+    slot = min(range(len(items)), key=lambda i: scores.get(items[i].get("url"), 0))
+    pick = pool[0]
+    log(f"  [补位] 模型没选 AI 工具，用 {pick['title'][:32]} 替换第 {slot + 1} 条")
+    items[slot] = _write_skill(settings, pick)
+    return article
+
+
 def write_article(settings: Settings, candidates: list[dict], date_str: str) -> dict:
     if settings.mock or not settings.ai_ready:
         reason = "mock 模式" if settings.mock else f"缺少 {', '.join(settings.missing_ai_fields)}"
@@ -349,6 +432,7 @@ def write_article(settings: Settings, candidates: list[dict], date_str: str) -> 
             if len(article["items"]) < settings.top_n:
                 raise ValueError("条目数量不足")
             log(f"  模型返回正常：{article['title']}")
+            article = _ensure_skill_slot(settings, article, candidates)
             if settings.deai_pass and style_guide.has_skill():
                 article = _polish(settings, article)
             return article
