@@ -22,7 +22,7 @@ SYSTEM_PROMPT = """你是一家科技公众号的主编。读者画像：25-40 �
 你的工作：从给定候选里挑出当天最有价值的 {top_n} 条，写成一篇中文公众号稿件。宁可少写一条，也不凑数。
 
 硬性规则：
-1. 只使用候选资料里的信息。不要编造版本号、数字、公司动作、人物发言；资料里没有的细节就不写。
+1. 只使用候选资料里的信息。不要编造版本号、数字、公司动作、人物发言；资料里没有的细节就不写。举例只能用候选里出现过的产品名、模型名、版本号，不要自行补充型号（比如不要凭印象写 Qwen4、GPT-6 这类没出现过的名字）。
 2. 每条 160-220 字，结构是：发生了什么 → 关键信息 → 对读者意味着什么。短句为主，不用"赋能""闭环""抓手"这类空话。
 3. 标题 16-30 字，具体、有信息量，可用数字和对比；不堆感叹号，不夸大。
 4. 价值优先：看影响面（多少开发者会受影响）、新鲜度、可操作性（读者今天能不能用上）。营销稿、通稿、纯标题党、重复报道直接跳过。
@@ -246,7 +246,9 @@ POLISH_HEAD = """你是中文公众号的文字编辑。任务：给一篇已经
 1. 只改表达，不改事实：数字、版本号、公司名、项目名、链接、结论都原样保留。
 2. 信息量不能少也不能多：每段长度控制在原文 ±20%。
 3. 保留原作者视角和语气，不要改成"小编"腔，不要加感叹号。
-4. 按下面这份《去 AI 味》规范逐条检查并改写。
+4. 导语和摘要必须和正文条目对得上：如果提到正文里没有的新闻，删掉那句或改写成覆盖现有条目的说法。
+5. 句子里出现"闭环""赋能""抓手""颗粒度""底层逻辑"这类词，整句重写，别只换词。
+6. 按下面这份《去 AI 味》规范逐条检查并改写。
 """
 
 POLISH_TAIL = """只输出 JSON：{"title":"","digest":"","intro":"","closing":"","items":[{"i":1,"headline":"","summary":"","insight":""}]}
@@ -333,8 +335,9 @@ ONE_WRITE_SYSTEM = """你是科技公众号的编辑。下面是一条候选资�
 1. 只用手上的资料。数字、版本、star、价格、功能都以资料为准，资料里没写的不补。
 2. 正文 160-220 字，讲清：是什么 → 解决什么问题 → 怎么用上/该看什么 → 适合谁。短句，别堆形容词。
 3. 标题 ≤28 字，中文，带具体信息，别只写英文名。
-4. 点评 20-35 字，说清值不值得看、适合谁。
+4. 点评 20-35 字，说清值不值得看、适合谁，别用"值得关注""不容错过"这种空话。
 5. 不写"革命性""颠覆""神器"，不用感叹号。
+6. 不要提资料里没有的产品名、型号、版本号。
 
 {brief_rules}
 
@@ -381,6 +384,19 @@ def _write_one(settings: Settings, candidate: dict, angle: str) -> dict:
         candidate,
         0,
     )
+
+
+BANNED_WORDS = (
+    "赋能", "抓手", "闭环", "颗粒度", "底层逻辑", "顶层设计", "护城河", "降维打击",
+    "未来已来", "让我们一起", "共勉", "不难发现", "众所周知", "值得一提",
+)
+
+
+def _report_banned(article: dict) -> None:
+    text = json.dumps(article, ensure_ascii=False)
+    hits = [w for w in BANNED_WORDS if w in text]
+    if hits:
+        log(f"  [提示] 定稿里还有 AI 味词：{'、'.join(hits)}")
 
 
 def _ensure_skill_slot(settings: Settings, article: dict, candidates: list[dict]) -> dict:
@@ -489,6 +505,7 @@ def write_article(settings: Settings, candidates: list[dict], date_str: str) -> 
             article = _balance(settings, article, candidates)
             if settings.deai_pass and style_guide.has_skill():
                 article = _polish(settings, article)
+            _report_banned(article)
             return article
         except Exception as exc:
             last_error = f"{type(exc).__name__}: {exc}"
