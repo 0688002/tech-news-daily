@@ -1,0 +1,16 @@
+# 账号密码、API Key 一律不进仓库
+.env
+账号.txt
+ai.txt
+tokens.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 本地调试产物
+probe*.py
+*.log
+.state/

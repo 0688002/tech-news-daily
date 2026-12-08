@@ -1,0 +1,82 @@
+name: daily-wechat-news
+
+on:
+  schedule:
+    # 22:45 UTC = 北京时间 06:45，留 45 分钟给 GitHub 的排队延迟，保证 7:30 前出稿
+    - cron: "45 22 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "出稿日期 YYYY-MM-DD（留空 = 北京时间今天）"
+        required: false
+        default: ""
+      mock:
+        description: "只验证抓取与排版，不调用模型"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-wechat-news
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+
+      - name: 生成稿件
+        env:
+          AI_BASE_URL: ${{ secrets.AI_BASE_URL }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_MODEL: ${{ secrets.AI_MODEL }}
+          AI_TIMEOUT: "180"
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          YOUTUBE_ENABLED: "1"
+          YOUTUBE_TRANSCRIPT: "1"
+          WX_ACCOUNT_NAME: "技术早八"
+        run: |
+          DATE="${{ github.event.inputs.date }}"
+          if [ -z "$DATE" ]; then DATE=$(TZ=Asia/Shanghai date +%F); fi
+          FLAGS=""
+          if [ "${{ github.event.inputs.mock }}" = "true" ]; then FLAGS="--mock"; fi
+          echo "生成 $DATE"
+          python main.py --date "$DATE" $FLAGS
+
+      - name: 提交产物
+        if: success()
+        run: |
+          git config user.name "tech-news-bot"
+          git config user.email "tech-news-bot@users.noreply.github.com"
+          git add output images
+          if git diff --cached --quiet; then
+            echo "没有新内容"
+          else
+            git commit -m "news: $(TZ=Asia/Shanghai date +%F)"
+            git push
+          fi
+
+      - name: 上传产物
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-news-${{ github.run_id }}
+          path: |
+            output
+            images
+          retention-days: 14

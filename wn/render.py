@@ -1,0 +1,267 @@
+"""渲染微信公众号可直接粘贴的 HTML（全内联样式）。"""
+from __future__ import annotations
+
+import html
+from datetime import datetime
+
+from .common import truncate, weekday_cn
+from .sources import CATEGORY_COLORS
+
+PAGE_BG = "#f0eee9"
+PAPER = "#fffdf8"
+INK = "#16181d"
+BODY = "#3d3d3d"
+MUTED = "#8b8479"
+ACCENT = "#d9541e"
+HAIR = "#e9e4da"
+
+FONT = (
+    "-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB',"
+    "'Microsoft YaHei','Helvetica Neue',Arial,sans-serif"
+)
+MONO = "'SF Mono',Menlo,Consolas,'Courier New',monospace"
+
+
+def esc(text: str | None) -> str:
+    return html.escape(str(text or ""), quote=True)
+
+
+def _cat_color(category: str) -> str:
+    return CATEGORY_COLORS.get(category, "#5b6470")
+
+
+def _stars(n) -> str:
+    try:
+        value = int(n)
+    except (TypeError, ValueError):
+        return ""
+    if value >= 10000:
+        return f"{value / 1000:.1f}k"
+    if value >= 1000:
+        return f"{value / 1000:.1f}k"
+    return str(value)
+
+
+def _image_tag(item: dict) -> str:
+    src = ""
+    if item.get("image_b64"):
+        src = f"data:{item.get('image_mime', 'image/png')};base64,{item['image_b64']}"
+    elif item.get("image_path"):
+        src = item["image_path"]
+    if not src:
+        return ""
+    caption = ""
+    if item.get("repo"):
+        caption = f"GitHub · {esc(item['repo'])}"
+    elif (item.get("extra") or {}).get("video_id"):
+        caption = "截图来自 YouTube 官方缩略图"
+    caption_html = (
+        f"<p style=\"margin:8px 0 0;font-size:11px;color:{MUTED};letter-spacing:0.5px;\">{caption}</p>"
+        if caption
+        else ""
+    )
+    return (
+        f"<p style=\"margin:0 0 {0 if caption_html else 16}px;\"><img src=\"{esc(src)}\" "
+        f"style=\"width:100%;max-width:100%;display:block;border-radius:3px;\" alt=\"\"></p>"
+        f"{caption_html}"
+    )
+
+
+def _meta_line(item: dict) -> str:
+    info = item.get("extra") or {}
+    bits = []
+    if item.get("repo"):
+        stars = _stars(item.get("stars"))
+        if stars:
+            bits.append(f"★ {stars}")
+        if info.get("today_stars"):
+            bits.append(f"今日 +{info['today_stars']}")
+        if item.get("language"):
+            bits.append(str(item["language"]))
+    elif info.get("video_id"):
+        if info.get("channel"):
+            bits.append(str(info["channel"]))
+        if info.get("duration"):
+            bits.append(str(info["duration"]))
+        if info.get("views"):
+            bits.append(f"{int(info['views']):,} 次观看")
+    return " · ".join(b for b in bits if b)
+
+
+def _item_block(item: dict, idx: int) -> str:
+    color = _cat_color(item.get("category", ""))
+    number = f"{idx:02d}"
+    meta = _meta_line(item)
+    tags = [t for t in (item.get("tags") or []) if t][:3]
+    tag_html = ""
+    if tags:
+        chips = "".join(
+            f"<span style=\"display:inline-block;margin:0 6px 6px 0;padding:2px 8px;"
+            f"font-size:11px;color:{MUTED};border:1px solid {HAIR};border-radius:2px;\">{esc(t)}</span>"
+            for t in tags
+        )
+        tag_html = f"<p style=\"margin:0 0 6px;line-height:1.9;\">{chips}</p>"
+
+    meta_html = ""
+    if meta:
+        meta_html = (
+            f"<p style=\"margin:0 0 7px;font-size:12px;color:{MUTED};font-family:{MONO};"
+            f"letter-spacing:0.2px;\">{esc(meta)}</p>"
+        )
+
+    insight = item.get("insight") or ""
+    insight_html = ""
+    if insight:
+        insight_html = (
+            f"<div style=\"margin:0 0 14px;padding:12px 14px;background:#f7f3ea;"
+            f"border-left:2px solid {ACCENT};\">"
+            f"<p style=\"margin:0;font-size:14px;line-height:1.8;color:#6b6253;\">"
+            f"<span style=\"color:{ACCENT};font-weight:700;margin-right:6px;\">点评</span>{esc(insight)}</p></div>"
+        )
+
+    return f"""
+<section style="padding:30px 26px 0;">
+  <p style="margin:0 0 12px;line-height:1;">
+    <span style="font-family:{MONO};font-size:12px;font-weight:700;color:{PAPER};background:{INK};padding:4px 7px;letter-spacing:1px;">{number}</span>
+    <span style="display:inline-block;margin-left:10px;font-size:12px;color:{color};letter-spacing:1px;font-weight:600;">{esc(item.get('category', ''))}</span>
+  </p>
+  <h2 style="margin:0 0 16px;font-size:20px;line-height:1.5;font-weight:700;color:{INK};letter-spacing:0.2px;">{esc(item.get('headline', ''))}</h2>
+  {_image_tag(item)}
+  {meta_html}
+  <p style="margin:0 0 14px;font-size:16px;line-height:1.9;color:{BODY};text-align:justify;letter-spacing:0.3px;">{esc(item.get('summary', ''))}</p>
+  {insight_html}
+  {tag_html}
+  <p style="margin:0;font-size:12px;color:#a9a29a;line-height:1.8;">
+    来源：<a href="{esc(item.get('url', ''))}" style="color:#a9a29a;text-decoration:none;border-bottom:1px dotted #c9c3b8;">{esc(item.get('source', ''))}</a>
+  </p>
+</section>"""
+
+
+def _toc(article: dict) -> str:
+    rows = []
+    for idx, item in enumerate(article.get("items", []), 1):
+        headline = truncate(item.get("headline", ""), 26)
+        rows.append(
+            f"<p style=\"margin:0 0 9px;font-size:14px;line-height:1.65;color:#4b463d;\">"
+            f"<span style=\"font-family:{MONO};font-size:12px;color:{ACCENT};margin-right:9px;\">{idx:02d}</span>"
+            f"{esc(headline)}</p>"
+        )
+    if not rows:
+        return ""
+    return f"""
+<section style="margin:26px 26px 0;padding:18px 18px 10px;background:#f7f3ea;">
+  <p style="margin:0 0 12px;font-size:11px;letter-spacing:3px;color:{MUTED};font-weight:600;">今 日 速 览</p>
+  {''.join(rows)}
+</section>"""
+
+
+def build_html(article: dict, date_str: str, settings) -> str:
+    date_label = date_str.replace("-", ".")
+    weekday = weekday_cn(date_str)
+    title = article.get("title", "今日技术精选")
+    intro = article.get("intro") or article.get("digest") or ""
+    items_html = "\n".join(_item_block(item, idx) for idx, item in enumerate(article.get("items", []), 1))
+
+    closing = article.get("closing") or ""
+    closing_html = ""
+    if closing:
+        closing_html = f"""
+  <div style="margin:0 0 18px;padding:18px 18px 16px;border:1px solid {HAIR};">
+    <p style="margin:0 0 10px;font-size:11px;letter-spacing:3px;color:{MUTED};font-weight:600;">写 在 最 后</p>
+    <p style="margin:0;font-size:15px;line-height:1.9;color:#4b463d;">{esc(closing)}</p>
+  </div>"""
+
+    digest_html = ""
+    if article.get("digest"):
+        digest_html = (
+            f"<p style=\"margin:22px 26px 0;font-size:13px;line-height:1.85;color:#a9a29a;"
+            f"letter-spacing:0.3px;\">摘要：{esc(article['digest'])}</p>"
+        )
+
+    return f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>{esc(title)}</title>
+</head>
+<body style="margin:0;padding:0;background:{PAGE_BG};">
+<!-- 微信公众号正文：全选复制下面这一整块，粘贴到公众号编辑器即可 -->
+<div id="wx-article" style="max-width:677px;margin:0 auto;background:{PAPER};font-family:{FONT};color:{BODY};-webkit-font-smoothing:antialiased;">
+
+  <section style="background:{INK};padding:38px 26px 30px;">
+    <p style="margin:0 0 22px;font-family:{MONO};font-size:11px;letter-spacing:2.5px;color:{ACCENT};">
+      {date_label} / {weekday} / 10 STORIES
+    </p>
+    <h1 style="margin:0;font-size:28px;line-height:1.4;font-weight:700;color:#fbf8f2;letter-spacing:0.5px;">{esc(title)}</h1>
+    <p style="margin:16px 0 0;font-size:12px;letter-spacing:2px;color:#8b8f96;">{esc(article.get('cover_tag') or '')}</p>
+    <div style="margin:24px 0 0;width:46px;height:2px;background:{ACCENT};"></div>
+  </section>
+
+  <section style="padding:26px 26px 0;">
+    <p style="margin:0;font-size:16px;line-height:1.9;color:#4b463d;text-align:justify;letter-spacing:0.3px;">{esc(intro)}</p>
+  </section>
+  {_toc(article)}
+
+  {items_html}
+
+  <section style="padding:34px 26px 40px;">
+    <div style="height:1px;background:{HAIR};margin:0 0 24px;"></div>
+    {closing_html}
+    <p style="margin:0;font-size:12px;line-height:1.9;color:#b3aca3;">
+      {esc(article.get('editor_note') or '')}
+    </p>
+    <p style="margin:14px 0 0;font-size:12px;line-height:1.9;color:#b3aca3;">
+      喜欢的话点个「赞」和「在看」，明天同一时间继续。
+    </p>
+  </section>
+
+  {digest_html}
+  <div style="height:18px;"></div>
+</div>
+</body>
+</html>
+"""
+
+
+def build_markdown(article: dict, date_str: str) -> str:
+    lines = [f"# {article.get('title', '')}", "", f"> {article.get('digest', '')}", "", article.get("intro", ""), ""]
+    for idx, item in enumerate(article.get("items", []), 1):
+        lines.append(f"## {idx:02d} {item.get('headline', '')}")
+        lines.append("")
+        lines.append(f"*{item.get('category', '')} · {item.get('source', '')}*")
+        lines.append("")
+        lines.append(item.get("summary", ""))
+        if item.get("insight"):
+            lines.append("")
+            lines.append(f"> 点评：{item['insight']}")
+        lines.append("")
+        lines.append(f"原文：{item.get('url', '')}")
+        lines.append("")
+    lines.append(article.get("closing", ""))
+    lines.append("")
+    lines.append(f"<!-- {date_str} -->")
+    return "\n".join(lines)
+
+
+def build_index(entries: list[dict]) -> str:
+    rows = []
+    for entry in entries:
+        rows.append(
+            f"""<a href="{esc(entry['file'])}" style="display:block;text-decoration:none;padding:18px 20px;margin:0 0 12px;background:#fffdf8;border:1px solid #e9e4da;">
+  <p style="margin:0 0 6px;font-size:12px;color:#8b8479;font-family:Menlo,Consolas,monospace;">{esc(entry['date'])}</p>
+  <p style="margin:0 0 6px;font-size:17px;font-weight:700;color:#16181d;line-height:1.5;">{esc(entry['title'])}</p>
+  <p style="margin:0;font-size:13px;color:#6b6253;line-height:1.7;">{esc(truncate(entry.get('digest', ''), 70))}</p>
+</a>"""
+        )
+    return f"""<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>技术早八 · 往期归档</title></head>
+<body style="margin:0;padding:32px 16px;background:#f0eee9;font-family:{FONT};">
+<div style="max-width:677px;margin:0 auto;">
+  <h1 style="margin:0 0 6px;font-size:24px;color:#16181d;">技术早八 · 往期归档</h1>
+  <p style="margin:0 0 24px;font-size:13px;color:#8b8479;">每天 {datetime.now().strftime('%Y')} 年，10 条值得看的技术新闻</p>
+  {''.join(rows)}
+</div></body></html>"""
