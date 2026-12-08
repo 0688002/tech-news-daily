@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import sys
 import time
@@ -17,6 +18,7 @@ from pathlib import Path
 from wn import ai, fetch, images, rank, render, youtube
 from wn.common import log, today_cst
 from wn.config import IMAGE_DIR, OUTPUT_DIR, load_settings
+from wn.cover import create_cover
 
 
 def parse_args() -> argparse.Namespace:
@@ -128,14 +130,29 @@ def main() -> int:
     html_path = OUTPUT_DIR / f"{settings.date}.html"
     md_path = OUTPUT_DIR / f"{settings.date}.md"
     json_path = OUTPUT_DIR / f"{settings.date}.json"
+    cover_name = f"{settings.date}-cover.png"
+    cover_html_src = ""
+    try:
+        create_cover(article, OUTPUT_DIR / cover_name)
+        (OUTPUT_DIR / "new-cover.png").write_bytes((OUTPUT_DIR / cover_name).read_bytes())
+        cover_html_src = "data:image/png;base64," + base64.b64encode(
+            (OUTPUT_DIR / cover_name).read_bytes()
+        ).decode("ascii")
+        log(f"封面图: {OUTPUT_DIR / cover_name}（{(OUTPUT_DIR / cover_name).stat().st_size / 1024:.0f} KB）")
+    except Exception as exc:
+        cover_name = ""
+        cover_html_src = ""
+        log(f"[提示] 封面图生成失败，继续输出文章: {type(exc).__name__}: {exc}")
 
-    html_text = render.build_html(article, settings.date, settings)
-    md_text = render.build_markdown(article, settings.date)
+    html_text = render.build_html(article, settings.date, settings, cover_src=cover_html_src)
+    md_text = render.build_markdown(article, settings.date, cover_path=cover_name)
+    new_md_text = render.build_markdown(article, settings.date, cover_path="new-cover.png" if cover_name else "")
 
     # 侧车 JSON 不存 base64，避免归档膨胀
     slim = {
         "kind": "article",
         "date": settings.date,
+        "cover": cover_name,
         "generated_at": datetime.now().isoformat(timespec="seconds"),
         "degraded": bool(article.get("degraded")),
         "sources": stats,
@@ -152,7 +169,7 @@ def main() -> int:
     for path, text in ((html_path, html_text), (md_path, md_text), (json_path, json_text)):
         path.write_text(text, encoding="utf-8")
     # 最新一期再落一份 new.*，每次生成都覆盖
-    for suffix, text in ((".html", html_text), (".md", md_text), (".json", json_text)):
+    for suffix, text in ((".html", html_text), (".md", new_md_text), (".json", json_text)):
         (OUTPUT_DIR / f"new{suffix}").write_text(text, encoding="utf-8")
     build_index()
 

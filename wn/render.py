@@ -96,8 +96,8 @@ def _item_block(item: dict, idx: int) -> str:
     tag_html = ""
     if tags:
         chips = "".join(
-            f"<span style=\"display:inline-block;margin:0 6px 6px 0;padding:2px 8px;"
-            f"font-size:11px;color:{MUTED};border:1px solid {HAIR};border-radius:2px;\">{esc(t)}</span>"
+            f"<span style=\"display:inline-block;margin:0 6px 6px 0;padding:4px 9px;"
+            f"font-size:11px;color:{MUTED};background:#f5f2ec;border-radius:3px;\">{esc(t)}</span>"
             for t in tags
         )
         tag_html = f"<p style=\"margin:0 0 6px;line-height:1.9;\">{chips}</p>"
@@ -113,25 +113,25 @@ def _item_block(item: dict, idx: int) -> str:
     insight_html = ""
     if insight:
         insight_html = (
-            f"<div style=\"margin:0 0 14px;padding:12px 14px;background:#f7f3ea;"
-            f"border-left:2px solid {ACCENT};\">"
-            f"<p style=\"margin:0;font-size:14px;line-height:1.8;color:#6b6253;\">"
-            f"<span style=\"color:{ACCENT};font-weight:700;margin-right:6px;\">点评</span>{esc(insight)}</p></div>"
+            f"<div style=\"margin:0 0 16px;padding:12px 14px;background:#f7f3ea;"
+            f"border-left:3px solid {ACCENT};border-radius:0 4px 4px 0;\">"
+            f"<p style=\"margin:0;font-size:14px;line-height:1.8;color:#5c554c;\">"
+            f"<span style=\"color:{ACCENT};font-weight:600;margin-right:7px;\">点评</span>{esc(insight)}</p></div>"
         )
 
     return f"""
-<section style="padding:30px 26px 0;">
+<section style="margin:24px 18px 0;padding:22px 20px 20px;background:{PAPER};border:1px solid {HAIR};border-radius:10px;">
   <p style="margin:0 0 12px;line-height:1;">
-    <span style="font-family:{MONO};font-size:12px;font-weight:700;color:{PAPER};background:{INK};padding:4px 7px;letter-spacing:1px;">{number}</span>
-    <span style="display:inline-block;margin-left:10px;font-size:12px;color:{color};letter-spacing:1px;font-weight:600;">{esc(item.get('category', ''))}</span>
+    <span style="display:inline-block;min-width:28px;padding:5px 7px;text-align:center;font-family:{MONO};font-size:12px;font-weight:600;color:{PAPER};background:{INK};border-radius:3px;">{number}</span>
+    <span style="display:inline-block;margin-left:9px;font-size:12px;color:{color};font-weight:600;">{esc(item.get('category', ''))}</span>
   </p>
-  <h2 style="margin:0 0 16px;font-size:20px;line-height:1.5;font-weight:700;color:{INK};letter-spacing:0.2px;">{esc(item.get('headline', ''))}</h2>
+  <h2 style="margin:0 0 14px;font-size:21px;line-height:1.45;font-weight:650;color:{INK};">{esc(item.get('headline', ''))}</h2>
   {_image_tag(item)}
   {meta_html}
-  <p style="margin:0 0 14px;font-size:16px;line-height:1.9;color:{BODY};text-align:justify;letter-spacing:0.3px;">{esc(item.get('summary', ''))}</p>
+  <p style="margin:0 0 14px;font-size:16px;line-height:1.9;color:{BODY};text-align:justify;">{esc(item.get('summary', ''))}</p>
   {insight_html}
   {tag_html}
-  <p style="margin:0;font-size:12px;color:#a9a29a;line-height:1.8;">
+  <p style="margin:0;padding-top:10px;border-top:1px solid {HAIR};font-size:12px;color:#938d84;line-height:1.8;">
     来源：{esc(item.get('source', ''))}
   </p>
 </section>"""
@@ -142,21 +142,28 @@ def _toc(article: dict) -> str:
     for idx, item in enumerate(article.get("items", []), 1):
         headline = truncate(item.get("headline", ""), 26)
         rows.append(
-            f"<p style=\"margin:0 0 9px;font-size:14px;line-height:1.65;color:#4b463d;\">"
-            f"<span style=\"font-family:{MONO};font-size:12px;color:{ACCENT};margin-right:9px;\">{idx:02d}</span>"
-            f"{esc(headline)}</p>"
+            f"<tr>"
+            f"<td style=\"width:34px;padding:0 0 10px;vertical-align:top;font-family:{MONO};font-size:12px;color:{ACCENT};\">{idx:02d}</td>"
+            f"<td style=\"padding:0 0 10px;font-size:14px;line-height:1.65;color:#4b463d;\">{esc(headline)}</td>"
+            f"</tr>"
         )
     if not rows:
         return ""
     return f"""
-<section style="margin:26px 26px 0;padding:18px 18px 10px;background:#f7f3ea;">
-  <p style="margin:0 0 12px;font-size:11px;letter-spacing:3px;color:{MUTED};font-weight:600;">今 日 速 览</p>
-  {''.join(rows)}
+<section style="margin:24px 18px 0;padding:20px 20px 10px;background:#f4f1eb;border-radius:10px;">
+  <p style="margin:0 0 14px;font-size:13px;color:{MUTED};font-weight:600;">本期速览</p>
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;"><tbody>{''.join(rows)}</tbody></table>
 </section>"""
 
 
-def build_html(article: dict, date_str: str, settings) -> str:
+def build_html(article: dict, date_str: str, settings, cover_src: str = "") -> str:
     title = article.get("title", "技术精选")
+    cover_html = ""
+    if cover_src:
+        cover_html = (
+            f'<p style="margin:0;"><img src="{esc(cover_src)}" '
+            f'style="display:block;width:100%;height:auto;" alt="技术精选封面"></p>'
+        )
     intro = article.get("intro") or article.get("digest") or ""
     items_html = "\n".join(_item_block(item, idx) for idx, item in enumerate(article.get("items", []), 1))
 
@@ -172,8 +179,8 @@ def build_html(article: dict, date_str: str, settings) -> str:
     digest_html = ""
     if article.get("digest"):
         digest_html = (
-            f"<p style=\"margin:22px 26px 0;font-size:13px;line-height:1.85;color:#a9a29a;"
-            f"letter-spacing:0.3px;\">摘要：{esc(article['digest'])}</p>"
+            f"<p style=\"margin:16px 0 0;padding:0;font-size:13px;line-height:1.8;"
+            f"color:#938d84;\">摘要：{esc(article['digest'])}</p>"
         )
 
     return f"""<!DOCTYPE html>
@@ -187,18 +194,19 @@ def build_html(article: dict, date_str: str, settings) -> str:
 <body style="margin:0;padding:0;background:{PAGE_BG};">
 <!-- 微信公众号正文：全选复制下面这一整块，粘贴到公众号编辑器即可 -->
 <div id="wx-article" style="max-width:677px;margin:0 auto;background:{PAPER};font-family:{FONT};color:{BODY};-webkit-font-smoothing:antialiased;">
-
-  <section style="background:{INK};padding:38px 26px 30px;">
-    <p style="margin:0 0 22px;font-family:{MONO};font-size:11px;letter-spacing:2.5px;color:{ACCENT};">
+  {cover_html}
+  <section style="background:{INK};padding:38px 26px 32px;border-bottom:4px solid {ACCENT};">
+    <p style="margin:0 0 20px;font-family:{MONO};font-size:11px;letter-spacing:1.6px;color:{ACCENT};">
       TECH NOTES / {len(article.get('items', []))} STORIES
     </p>
-    <h1 style="margin:0;font-size:28px;line-height:1.4;font-weight:700;color:#fbf8f2;letter-spacing:0.5px;">{esc(title)}</h1>
+    <h1 style="margin:0;font-size:27px;line-height:1.42;font-weight:700;color:#fbf8f2;letter-spacing:0.3px;">{esc(title)}</h1>
     <p style="margin:16px 0 0;font-size:12px;letter-spacing:2px;color:#8b8f96;">{esc(article.get('cover_tag') or '')}</p>
     <div style="margin:24px 0 0;width:46px;height:2px;background:{ACCENT};"></div>
   </section>
 
-  <section style="padding:26px 26px 0;">
-    <p style="margin:0;font-size:16px;line-height:1.9;color:#4b463d;text-align:justify;letter-spacing:0.3px;">{esc(intro)}</p>
+  <section style="padding:28px 26px 0;">
+    <p style="margin:0;font-size:16px;line-height:1.9;color:#4b463d;text-align:justify;">{esc(intro)}</p>
+    {digest_html}
   </section>
   {_toc(article)}
 
@@ -210,12 +218,8 @@ def build_html(article: dict, date_str: str, settings) -> str:
     <p style="margin:0;font-size:12px;line-height:1.9;color:#b3aca3;">
       {esc(article.get('editor_note') or '')}
     </p>
-    <p style="margin:14px 0 0;font-size:12px;line-height:1.9;color:#b3aca3;">
-      喜欢的话点个「赞」和「在看」，明天同一时间继续。
-    </p>
   </section>
 
-  {digest_html}
   <div style="height:18px;"></div>
 </div>
 </body>
@@ -223,22 +227,36 @@ def build_html(article: dict, date_str: str, settings) -> str:
 """
 
 
-def build_markdown(article: dict, date_str: str) -> str:
-    lines = [f"# {article.get('title', '')}", "", f"> {article.get('digest', '')}", "", article.get("intro", ""), ""]
+def build_markdown(article: dict, date_str: str, cover_path: str = "") -> str:
+    lines = []
+    if cover_path:
+        lines.extend([f"![技术精选封面]({cover_path})", ""])
+    lines.extend([
+        f"# {article.get('title', '技术精选')}",
+        "",
+        f"> {article.get('digest', '')}",
+        "",
+        "---",
+        "",
+        article.get("intro", ""),
+        "",
+        "## 本期速览",
+        "",
+    ])
     for idx, item in enumerate(article.get("items", []), 1):
-        lines.append(f"## {idx:02d} {item.get('headline', '')}")
+        lines.append(f"{idx:02d}　{item.get('headline', '')}")
+    lines.extend(["", "---", ""])
+    for idx, item in enumerate(article.get("items", []), 1):
+        lines.append(f"## {idx:02d}　{item.get('headline', '')}")
         lines.append("")
-        lines.append(f"*{item.get('category', '')} · {item.get('source', '')}*")
+        lines.append(f"`{item.get('category', '')}`　·　{item.get('source', '')}")
         lines.append("")
         lines.append(item.get("summary", ""))
         if item.get("insight"):
-            lines.append("")
-            lines.append(f"> 点评：{item['insight']}")
-        lines.append("")
-        lines.append(f"原文：{item.get('url', '')}")
-        lines.append("")
-    lines.append(article.get("closing", ""))
-    lines.append("")
+            lines.extend(["", f"> **点评**　{item['insight']}"])
+        lines.extend(["", f"原文：[查看来源]({item.get('url', '')})", "", "---", ""])
+    if article.get("closing"):
+        lines.extend(["## 写在最后", "", article["closing"], ""])
     lines.append(f"<!-- {date_str} -->")
     return "\n".join(lines)
 

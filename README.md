@@ -3,7 +3,7 @@
 每天自动从 GitHub Trending、Hacker News、Reddit、YouTube、AI skill/工具源和十几个中文科技源抓新闻，
 用大模型挑出当天最有价值的 5 条、写成中文总结，输出一篇**全内联样式、可直接粘贴进微信公众号编辑器**的 HTML。
 
-产物示例：`output/2026-12-08.html`，配图在 `images/2026-12-08/`。
+产物示例：`output/2026-12-08.html`、`output/2026-12-08.md`、`output/2026-12-08.json`，另有封面 `output/2026-12-08-cover.png`。`output/new.*` 和 `output/new-cover.png` 每次生成后覆盖为最新一期。
 
 ---
 
@@ -14,7 +14,7 @@
 3. **写**：把候选喂给任意 OpenAI 兼容接口，要求输出严格 JSON：标题、摘要、导语、5 条正文（160–220 字）、每条一句点评、结尾互动。选哪 5 条完全交给模型按价值判断，不规定分类配比，也不做程序替换；提示词只约束"不编造、不堆黑话、不写日期和早晚问候"。
 4. **润色**：成稿后再走一遍 `SKILL.md` 里的「去 AI 味」规范，只改表达、不动事实和链接，删掉二元句式、废话开场、黑话大词、假深刻结尾这类东西。
 5. **配图**：GitHub 项目用官方 OG 卡片图，YouTube 用官方缩略图，下载到本地并内联为 base64（复制粘贴不丢图）。
-6. **排版**：纸感底色 + 墨黑封面 + 单一橙色强调色，全部 inline style，不依赖 `<style>`、class、JS，兼容公众号编辑器。
+6. **封面与排版**：每期自动生成编辑风格封面 PNG；HTML 正文将封面以内联图片嵌入，所有样式 inline，不依赖 `<style>`、class、JS。Markdown 引用对应封面文件。
 7. **兜底**：模型挂了 / 没配 Key → 输出规则摘录稿，并在 JSON 里标记 `degraded`，绝不断更。
 
 ## 快速开始（本机）
@@ -141,12 +141,13 @@ wn/
   rank.py                去重、打分、分类配额
   ai.py                  提示词、模型调用、JSON 校验、去 AI 味润色
   style.py               去 AI 味规范加载
-  images.py              OG 图 / 缩略图下载与内联
+  images.py              新闻 OG 图 / 缩略图下载与内联
+  cover.py               每期独立封面图生成
   render.py              公众号 HTML / Markdown / 归档页
   common.py              HTTP、清洗、URL 规范化
 SKILL.md                 去 AI 味技能（可直接编辑）
-output/                  每天的文章（html / md / json）与 index.html
-images/                  当天配图
+output/                  每天文章、new.* 最新副本、封面图与归档页
+images/                  当天新闻配图
 .github/workflows/daily.yml
 ```
 
