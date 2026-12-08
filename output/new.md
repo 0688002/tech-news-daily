@@ -1,83 +1,83 @@
 ![技术精选封面](new-cover.png)
 
-# 本地跑大模型、Chrome 变 CLI、安全漏洞预警：5 个技术更新
+# 6G 显存跑 35B 模型，Agent 工具链在变化
 
-> magnitude 让普通电脑跑大模型；OpenCLI 把网站变成命令行；HashiCorp 发安全预警；卡巴斯基揭露 AI 仿冒攻击；Strata 更新本地推理工具。
+> 本地 LLM 门槛降低，6G 显存即可运行 Qwen4-35B。OpenCLI 等开源工具让浏览器变成 CLI，Agent 可直接操作网页。卡巴斯基报告称 AI 仿冒攻击激增 3 倍，开发者需注意供应链安全。
 
 ---
 
-最近的消息集中在本地工具链和安全预警。从普通硬件跑 LLM 到浏览器自动化交给 Agent，再加上大厂安全补丁和恶意软件趋势，这几个环节都值得看。
+本地化和 Agent 化正在改变技术栈。硬件上，显存不再是运行大模型的硬性瓶颈；软件上，Agent 工具开始接管浏览器交互；安全上，AI 品牌成了恶意软件的伪装外衣。工具链变碎片化，对开发者既是机会也是挑战。
 
 ## 本期速览
 
-01　开源引擎 magnitude 让普通 PC 跑通 LLM 推理
-02　OpenCLI 把网站变 CLI，支持 170+ 站点适配器
-03　HashiCorp 发布 CI 系统安全更新，建议立即检查
-04　卡巴斯基：AI 仿冒恶意软件数量增长 3 倍
-05　Strata 0.2.29 更新，6G 显存跑通 Qwen4-35B
+01　Magnitude：开源引擎让大模型在普通 PC 上跑起来
+02　OpenCLI：让任意网站变成 CLI，给 Agent 装浏览器手
+03　Strata 0.2.29：6G 显存本地跑 Qwen4-35B-A3B
+04　卡巴斯基：AI 仿冒攻击增 3 倍，别乱装
+05　Chrome DevTools MCP：给 Coding Agent 配检查镜
 
 ---
 
-## 01　开源引擎 magnitude 让普通 PC 跑通 LLM 推理
+## 01　Magnitude：开源引擎让大模型在普通 PC 上跑起来
 
 `AI`　·　GitHub Trending
 
-magnitudedev 发布了开源 Rust 项目 magnitude，这是一个推理引擎，能调度 GPU、RAM 和 SSD 来处理模型。它兼容 Apple Silicon、NVIDIA、AMD、Intel 以及纯 CPU 环境，让大模型能在日常 Mac 和 PC 上运行。仓库当前 1.2 万 star，单日增长 1400+。对于不想租云主机、想用现有硬件验证模型效果的开发者，这个方案省去了不少环境配置麻烦。
+Rust 编写的开源推理引擎 Magnitude 将模型分散到 GPU、RAM 和 SSD，支持 Apple Silicon、NVIDIA、AMD 等日常设备运行大模型。它不依赖特定厂商硬件，纯 CPU 也能工作。开发者不必为跑通某个模型再买新显卡。想在公司笔记本或旧 Mac 上部署 LLM 的场景，这是一个现成方案，省去了自己写显存分片逻辑的麻烦。上手简单，适合想快速验证本地推理可行性的团队。
 
-> **点评**　适合想低成本本地验证模型的开发者，硬件门槛大幅降低。
+> **点评**　适合不想被硬件锁死的开发者，直接省一笔显卡钱。
 
 原文：[查看来源](https://github.com/magnitudedev/magnitude)
 
 ---
 
-## 02　OpenCLI 把网站变 CLI，支持 170+ 站点适配器
+## 02　OpenCLI：让任意网站变成 CLI，给 Agent 装浏览器手
 
-`AI`　·　GitHub Trending
+`开源/编程`　·　GitHub Trending
 
-jackwener 开源了 OpenCLI，一个 JavaScript 工具，能让 AI Agent（如 Claude Code, Cursor, MCP）自动操作已登录的 Chrome 浏览器。它内置了 170 个网站适配器，并提供通用浏览器原语，让开发者能把任意网站变成命令行工具。仓库累计 3.2 万 star。这个工具解决了 Agent 处理需要登录态网页任务时的麻烦，让自动化测试和数据抓取更贴近人工操作习惯。
+JavaScript 项目 OpenCLI 提供 170 多个内置站点适配器，让 Claude Code、Cursor 等 AI Agent 能直接操作已登录的 Chrome 浏览器。它把网页交互变成命令行动作，Agent 不再需要模拟点击或解析 DOM，而是通过通用浏览器原语执行任务。这对需要自动化内部系统、SaaS 后台的用户很实用，尤其是那些没有开放 API 的场景。配合 MCP 使用，能把现有 Web 应用快速变成 Agent 可用的工具集，降低集成成本。
 
-> **点评**　对写自动化脚本的人有用，省去了处理 Cookie 和 JS 渲染的麻烦。
+> **点评**　适合需要让 Agent 操作网页但无 API 可用的场景。
 
 原文：[查看来源](https://github.com/jackwener/OpenCLI)
 
 ---
 
-## 03　HashiCorp 发布 CI 系统安全更新，建议立即检查
+## 03　Strata 0.2.29：6G 显存本地跑 Qwen4-35B-A3B
 
-`安全`　·　Hacker News
+`软件/效率`　·　小众软件
 
-HashiCorp 发布了关于其 CI 系统的安全更新，在 Hacker News 引发 212 条讨论。作为 DevOps 基础设施的核心，HashiCorp 的产品（如 Terraform）被大量使用。对于使用其云产品或管理私有集群的团队，安全更新意味着潜在的攻击面变化。开发者需要关注官方公告，检查是否存在相关的依赖项或配置风险，防止供应链漏洞被利用。
+Strata 更新到 0.2.29 版本，新增对 Qwen4-35B-A3B 的支持。按开发者配置，6GB 显存即可在普通电脑上运行该模型。这让中端显卡甚至集成显卡用户也能体验 35B 级别的大模型推理。对于习惯本地部署、不想数据上云的开发者，这是一步到位的方案。无需额外编写量化或分片逻辑，GUI 界面直接加载 GGUF 或 MLX 格式权重，降低试错成本，适合想快速验证模型效果的工程师。
 
-> **点评**　用 HashiCorp 服务或工具的团队必须看，避免中招。
-
-原文：[查看来源](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844)
-
----
-
-## 04　卡巴斯基：AI 仿冒恶意软件数量增长 3 倍
-
-`安全`　·　IT之家
-
-卡巴斯基发布的《2026 年安全公告》显示，平均而言新发现 52.2 万个恶意文件，同比增长 4.4%。更值得注意的是，伪装成热门 AI 工具的恶意软件检测量增长了 3 倍。攻击者正利用 ChatGPT、Claude、DeepSeek 等品牌的影响力，诱导用户下载恶意应用。技术用户在使用第三方 AI 插件或下载模型时，需警惕非官方渠道，避免被仿冒包注入后门。
-
-> **点评**　下载 AI 工具要看清来源，别为了省事点陌生链接。
-
-原文：[查看来源](https://www.ithome.com/1/038/940.htm)
-
----
-
-## 05　Strata 0.2.29 更新，6G 显存跑通 Qwen4-35B
-
-`AI`　·　小众软件
-
-本地大模型工具 Strata 更新到 0.2.29 版本。新版本支持在普通电脑上运行本地模型，针对 Qwen4-35B-A3B 提供了 6GB 显存的配置方案。这对于没有高端 GPU 的用户来说是个好消息，意味着用核显或入门级独显也能跑起百亿参数级的模型。工具持续降低门槛，让“本地部署”不再只是土豪的专利，适合想在家折腾私有模型的场景。
-
-> **点评**　显卡不够用的人有福了，小显存也能跑大模型。
+> **点评**　显存受限用户的福音，不用攒钱升级硬件。
 
 原文：[查看来源](https://www.appinn.com/strata-0-2-29)
 
 ---
 
+## 04　卡巴斯基：AI 仿冒攻击增 3 倍，别乱装
+
+`安全`　·　IT之家
+
+卡巴斯基《2026 年安全公告》显示，全球伪装成热门 AI 工具的恶意软件检测量同比增长 3 倍，ChatGPT、Claude、DeepSeek 等产品常被冒充。攻击者利用 AI 品牌影响力诱导用户下载恶意应用。对开发者而言，这意味着从非官方渠道下载“AI 插件”或“CLI 工具”的风险大增。务必核实来源，检查软件签名，避免在 CI/CD 或生产环境引入未审计的依赖。AI 工具链本身成了新的攻击面。
+
+> **点评**　警惕来路不明的 AI 工具，别把后门引进仓库。
+
+原文：[查看来源](https://www.ithome.com/1/038/940.htm)
+
+---
+
+## 05　Chrome DevTools MCP：给 Coding Agent 配检查镜
+
+`开源/编程`　·　GitHub Trending
+
+Chrome 官方推出 chrome-devtools-mcp，让编码 Agent 能直接调用 Chrome DevTools 能力。它暴露 DevTools 协议，使 Agent 可以查询网络请求、分析性能、调试 DOM。对前端开发 Agent 来说，这消除了“盲操作”的局限，能基于真实渲染数据做决策。TypeScript 实现，6.2 万星，生态成熟。接入 MCP 后，Cursor 或 Claude Code 能在写代码时同步调试，减少人工介入，提升端到端开发效率。
+
+> **点评**　前端 Agent 开发者的必备工具，调试不再靠猜。
+
+原文：[查看来源](https://github.com/ChromeDevTools/chrome-devtools-mcp)
+
+---
+
 ## 写在最后
 
-本地工具好用了，但供应链风险也在增加。最近有遇到 AI 工具报错或安全问题的，可以聊聊。
+工具迭代快，硬件门槛低，安全边界模糊。你在使用本地推理或集成 Agent 工具时遇到过什么坑？
