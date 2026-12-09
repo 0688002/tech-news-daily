@@ -1,89 +1,79 @@
 ![技术精选封面](new-cover.png)
 
-# 美团开源1.6万亿参数模型，Cloudflare CLI 1.0 上线
+# 美团开源万亿参数模型，Cloudflare CLI 1.0 上线
 
 > 栏目：开源项目
 
 ---
 
-这批消息里，大模型走出了聊天框。美团将1.6万亿参数多模态模型开源，蚂蚁针对Agent决策发布了专用小模型。基础设施层也在适配，Cloudflare CLI同时服务人类和代码智能体。这是从“用AI”转向“造AI工作流”的阶段。
+国产大模型开源提供万亿参数选项，开发工具链开始适配 AI Agent。从本地环境到云端命令，都在调整以配合人机协作的新流程。
 
 ## 本期速览
 
-美团LongCat-2.5开源，主打多模态智能体；Cloudflare CLI 1.0 兼容Agent；蚂蚁推出决策模型；Knuth谈Claude；LangBot多平台接入。
+美团 LongCat-2.5 开源，蚂蚁推出决策模型，Cloudflare CLI 1.0 适配 Agent，LangBot 多平台机器人，本地 AI 工作室发布。
 
 ---
 
-## 01　美团发布LongCat-2.5：1.6万亿参数原生多模态模型
+## 01　美团 LongCat-2.5 开源，支持商用二次训练
 
-`AI`　·　美团技术团队
+`开源/编程`　·　美团技术团队
 
-美团发布LongCat-2.5，总参数1.6万亿，每token激活约480亿。基于LongCat-2.0增强，重点在原生视觉理解与智能体编程，面向长程任务。对后端开发者，处理多步骤、需视觉反馈的Agent任务时，多了个国产基座选项。结构偏MoE，激活比例低，推理成本可控。
+美团开源 LongCat-2.5，采用 MIT 协议，允许商用推理部署与二次训练，无需额外授权。相比前代，强化了原生视觉理解与智能体编程能力，针对长程智能体任务优化。对需私有化部署的团队，MIT 协议法律风险低，可直接集成到后端服务。激活参数适中，适合高端 GPU 集群运行，无需依赖昂贵专用硬件。
 
-> **点评**　长程Agent任务基座，适合有视觉需求的生产环境。
-
-> 国内可访问，开源版预计支持商用部署。
-
-原文：[查看来源](https://tech.meituan.com/2026/11/02/Meituan-LongCat-2.5.html)
-
----
-
-## 02　美团LongCat-2.5正式开源，MIT协议免费商用
-
-`AI`　·　美团技术团队
-
-美团开源LongCat-2.5，采用MIT协议。开发者可免费用于商用推理和二次训练，无需额外授权。对搭建企业级Agent系统的团队，MIT协议去除了法律顾虑。相比闭源，开源权重允许本地或私有云部署，数据不出域。这是国内大厂在开源策略上的明确动作，意在建立生态。
-
-> **点评**　MIT协议无门槛，适合企业直接集成到生产环境。
-
-> 开源权重国内可下载，无网络访问壁垒。
+> **点评**　MIT 协议降低商用门槛，适合有算力条件的团队自研。
 
 原文：[查看来源](https://tech.meituan.com/2026/11/10/Meituan-LongCat-2.5-Open-Source.html)
 
 ---
 
-## 03　蚂蚁LingDT-Decision-Fast：不逐token生成的决策模型
+## 02　Cloudflare CLI 1.0 发布，专为编码 Agent 设计
 
-`AI`　·　开源中国
+`开源/编程`　·　开源中国
 
-蚂蚁数科发布LingDT-Decision-Fast-1.0，针对Agent任务中高频判断动作，如选工具、走分支、抽取订单号。传统LLM逐token生成延迟高，该模型基于百灵Ling系列，用非自回归方式一次性输出决策。适合对延迟敏感、调用次数多的Agent中间件。单次任务简单，但累积耗时是瓶颈，该模型解决此问题。
+Cloudflare CLI 工具 cf 1.0 正式 GA，定为所有项目的默认 CLI。核心定位：“One CLI for all of Cloudflare, built for humans and coding agents”。命令接口经过优化，方便 LLM 调用。工具包含 2900 多条命令，覆盖计算、网络、存储全栈服务。对习惯手动操作的用户，1.0 提升了兼容性；对使用 AI 辅助编程的开发者，标准化接口让 Agent 更稳定地管理云资源，减少版本不一致导致的错误。
 
-> **点评**　专攻高频判断场景，降低Agent响应延迟。
-
-> 蚂蚁发布，国内API或开源渠道预计可用。
-
-原文：[查看来源](https://www.oschina.net/news/504162)
-
----
-
-## 04　Cloudflare CLI 1.0 GA，2900条命令支持Agent
-
-`软件/效率`　·　开源中国
-
-Cloudflare CLI 1.0正式可用，官方定位“给人和编码Agent都适用”。含2900多条命令，覆盖所有项目。设计允许LLM直接调用CLI管理边缘配置、部署项目。对使用Cloudflare的开发者，可通过Agent用自然语言管理基础设施，无需手拼命令。它是Agent与DevOps工具链结合的关键环节。
-
-> **点评**　DevOps入口Agent化，适合管理Cloudflare资源。
-
-> 海外服务，国内访问需代理，CLI工具本身开源。
+> **点评**　对 AI 友好的 CLI 接口，提升 Agent 运维稳定性。
 
 原文：[查看来源](https://www.oschina.net/news/504159/cloudflarecli-1-0-general-availability)
 
 ---
 
-## 05　Knuth谈Claude与计算机编程艺术，HN热议943分
+## 03　LangBot：支持企业微信和飞书的生产级 Agent 平台
 
-`科技/商业`　·　Hacker News
+`开源/编程`　·　GitHub Trending
 
-Donald Knuth就“Claude与计算机编程艺术”发表观点，在Hacker News获943分、602条讨论。作为计算机科学泰斗，他对LLM编程的看法具风向标意义。文章探讨AI是否改变“编程艺术”本质。对资深开发者，这关乎未来技能树规划：学提示工程还是坚持底层算法？Knuth的回答值得一读。
+LangBot 是生产级多平台智能机器人开发平台，基于 Python 构建，Star 数突破 2 万。支持 Discord、Telegram 等海外平台，深度适配国内企业微信、飞书、钉钉和 QQ。内置 Agent、知识库编排和插件系统，无需从零搭建后端即可生成 IM 机器人。后端开发者可易二次开发；运维团队可直接搭建内部客服或通知系统。无需 Docker，单机运行，降低部署复杂度，适合快速验证 AI 聊天场景。
 
-> **点评**　泰斗视角看AI编程，适合资深架构师阅读。
+> **点评**　开箱即用的国内 IM 平台支持，省去适配工作。
 
-> 海外社区讨论，中文圈已有大量译文传播。
+原文：[查看来源](https://github.com/langbot-app/LangBot)
 
-原文：[查看来源](https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end)
+---
+
+## 04　蚂蚁发布 LingDT-Decision-Fast-1.0，决策与信息抽取模型
+
+`AI`　·　开源中国
+
+蚂蚁数科发布 LingDT-Decision-Fast-1.0，针对 Agent 运行中高频简单判断任务优化。传统 LLM 逐 token 生成答案，速度慢且算力浪费大。LingDT 基于百灵 Ling 系列架构，专门优化工具选择、分支判断、订单号抽取等动作，在决策速度和准确率上做专项训练。适合高并发处理简单逻辑判断的金融或电商后端系统，能降低推理成本，提升 Agent 响应速度，避免简单任务调用复杂大模型。
+
+> **点评**　小模型专用化适合高频简单任务，降低推理成本。
+
+原文：[查看来源](https://www.oschina.net/news/504162)
+
+---
+
+## 05　locally-uncensored：免 Docker 的本地一站式 AI 工作室
+
+`软件/效率`　·　GitHub Trending
+
+GitHub 项目 locally-uncensored 提供桌面端本地 AI 工作室，支持聊天、图像生成、视频生成及代码 Agent。特点是无 Docker、无终端、无云端依赖，Windows 和 Linux 可直接运行。简化本地部署流程，使用 TypeScript 开发，代码透明可二次定制。作为新兴项目，稳定性需实测。适合在离线环境体验多模态 AI 能力，或对云厂商隐私政策敏感、网络环境受限的开发者。
+
+> **点评**　开箱即用的本地方案，省去环境配置麻烦。
+
+原文：[查看来源](https://github.com/PurpleDoubleD/locally-uncensored)
 
 ---
 
 ## 写在最后
 
-开源模型的MIT协议和专用决策模型出现，Agent基础设施在成熟。看看现有技术栈，有多少部分是为Agent预留接口的。评论区说说你的实践。
+工具链向 Agent 靠拢，大模型开源提供更多选择。你会用本地模型替换云端 API 吗？分享你的部署经验。
