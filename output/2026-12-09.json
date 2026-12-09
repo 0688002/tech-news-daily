@@ -4,7 +4,7 @@
   "theme": "开源项目",
   "theme_key": "opensource",
   "cover": "2026-12-09-cover.png",
-  "generated_at": "2026-12-09T14:23:06",
+  "generated_at": "2026-12-09T14:44:32",
   "degraded": false,
   "aigc": true,
   "review_flags": [],
@@ -25,7 +25,7 @@
     "蓝点网": 8,
     "钛媒体": 6,
     "极客公园": 8,
-    "掘金": 0,
+    "掘金": 10,
     "博客园": 10,
     "SegmentFault": 1,
     "美团技术团队": 6,
@@ -33,30 +33,30 @@
     "Hacker News": 45,
     "GitHub Trending": 13,
     "AI 工具源": 34,
-    "YouTube": 19
+    "YouTube": 28
   },
   "article": {
-    "title": "美团开源万亿模型，蚂蚁发决策快模型，Agent工具链补齐",
-    "digest": "美团LongCat-2.5开源，蚂蚁LingDT解决Agent决策慢，Cloudflare CLI适配编码Agent。大厂在Agent基础设施上动作密集，开发者可关注这些国产模型与工具。",
-    "intro": "近期大厂在Agent基础设施上动作密集。美团将1.6万亿参数模型开源，蚂蚁发布解决决策卡顿的专用模型，Cloudflare CLI也明确支持编码Agent。这批更新指向同一方向：Agent从演示走向生产，配套工具正在快速完善。",
-    "cover_tag": "Agent基建加速",
-    "cover_text": "1.6万亿参数开源",
+    "title": "LongCat 开源、本地 AI 全家桶与 Cloudflare CLI 1.0",
+    "digest": "美团 LongCat-2.5 开源，支持商用与二次训练；LocalAI 工具上新，无 Docker 即可本地运行聊天、生图与代码 Agent；Cloudflare CLI 1.0 发布，面向人类与编码 Agent。",
+    "intro": "这组动态集中在本地化与 Agent 原生工具上。大模型不再只依赖云端，轻量级本地工具降低了私有化部署门槛；同时，基础设施工具开始适配 AI 编码 Agent，从代码生成到环境管理，开发工作流正在被重新组织。",
+    "cover_tag": "开源与Agent原生",
+    "cover_text": "本地化AI基建",
     "cover_lines": [
-      "美团LongCat-2…",
-      "1.6万亿参数开源"
+      "LongCat-2.5 开源",
+      "Cloudflare CLI 1.0"
     ],
     "items": [
       {
         "ref": 19,
-        "headline": "美团LongCat-2.5正式开源，MIT协议免费商用",
+        "headline": "美团 LongCat-2.5 正式开源，MIT 协议",
         "category": "AI",
-        "summary": "美团开源面向长程智能体任务的原生多模态模型LongCat-2.5，采用MIT协议，支持商用部署与二次训练。开发者可直接拉取权重进行微调或部署，适用于处理复杂视觉与逻辑推理的场景，国内团队无需额外授权即可集成。",
-        "insight": "MIT协议降低使用门槛，适合有Agent落地需求的团队直接调用。",
-        "cn_impact": "MIT协议支持商用，国内开发者可自由获取权重进行微调与部署。",
+        "summary": "美团开源 LongCat-2.5，该模型面向长程智能体任务，原生支持多模态。核心在于采用 MIT 协议，明确支持商用推理与二次训练，无需额外授权。对处理复杂多步任务的企业应用是利好，开发者可在掌控数据的前提下灵活调整模型行为。",
+        "insight": "适合 Agent 开发，商用无门槛。",
+        "cn_impact": "MIT 协议对国内企业友好，可直接商用。",
         "tags": [
-          "LLM",
-          "Agent",
-          "开源"
+          "开源",
+          "大模型",
+          "Agent"
         ],
         "source": "美团技术团队",
         "url": "https://tech.meituan.com/2026/11/10/Meituan-LongCat-2.5-Open-Source.html",
@@ -67,41 +67,42 @@
         "today_stars": null,
         "title_original": "美团 LongCat-2.5 正式开源：从看见，到抵达",
         "fact_warnings": [
-          "summary：1.6万、480亿"
+          "summary：LongCat-2.0"
         ]
       },
       {
-        "ref": 26,
-        "headline": "蚂蚁LingDT发布，解决Agent逐token生成卡顿",
-        "category": "AI",
-        "summary": "蚂蚁数科发布LingDT-Decision-Fast-1.0，针对Agent在工具选择和分支判断中因逐token生成导致的延迟问题。该模型基于百灵Ling构建，放弃自回归生成，直接输出决策结果以优化高频短决策场景。在复杂Agent工作流中引入此模型可显著降低链路延迟，避免在简单判断上消耗推理资源，适合对时延敏感的在线服务。",
-        "insight": "针对决策延迟的专用模型，工程实用性强，适合高并发场景。",
-        "cn_impact": "国内大厂出品，接口调用无障碍，可缓解现有Agent推理慢的问题。",
+        "ref": 1,
+        "headline": "本地 AI 全家桶：聊天、生图、代码 Agent",
+        "category": "开源/编程",
+        "summary": "GitHub 新项目 locally-uncensored 提供桌面端 AI 工作站。它整合聊天、图像生成、视频生成和代码 Agent，完全免费开源。最大卖点是零门槛：支持 Windows 和 Linux，无需 Docker、命令行或云端服务。对希望私有化 AI 能力但不想折腾开发环境的开发者，这是一个开箱即用的选择。",
+        "insight": "适合想用本地 AI 但怕折腾环境的人。",
+        "cn_impact": "工具本地运行，暂无国内网络限制。",
         "tags": [
-          "Agent",
-          "模型",
-          "性能"
+          "GitHub",
+          "本地部署",
+          "桌面端"
         ],
-        "source": "开源中国",
-        "url": "https://www.oschina.net/news/504162",
-        "domestic": true,
-        "repo": null,
-        "stars": null,
-        "language": null,
-        "today_stars": null,
-        "title_original": "蚂蚁发布 LingDT-Decision-Fast-1.0，决策与信息抽取模型"
+        "source": "GitHub Trending",
+        "url": "https://github.com/PurpleDoubleD/locally-uncensored",
+        "domestic": false,
+        "repo": "PurpleDoubleD/locally-uncensored",
+        "stars": 5901,
+        "language": "TypeScript",
+        "today_stars": 463,
+        "title_original": "PurpleDoubleD/locally-uncensored The all-in-one local AI studio for your desktop: chat, image and video generation and a coding agent in one free, open source app. Windows and Linux. No Docker, no ter",
+        "image_path": "../images/2026-12-09/02-purpledoubled-locally-uncensored.jpg"
       },
       {
-        "ref": 27,
-        "headline": "Cloudflare CLI 1.0 GA，明确支持编码Agent",
+        "ref": 28,
+        "headline": "Cloudflare CLI 1.0：为 Agent 设计",
         "category": "软件/效率",
-        "summary": "Cloudflare CLI工具cf 1.0正式发布GA版本，定位为所有Cloudflare项目的默认CLI。设计目标明确包含为人类和编码Agent构建，提供超过2900条命令接口。开发者可让Cursor或Cline等编码Agent直接通过CLI操作Cloudflare资源，如配置DNS或部署Workers。对使用Cloudflare基础设施的团队，这是一套标准化的Agent操作接口，能减少手写脚本成本并提升自动化部署稳定性。",
-        "insight": "Agent友好型CLI，简化Cloudflare上的自动化运维流程。",
-        "cn_impact": "使用Cloudflare服务需考虑网络访问限制，国内环境可能需要代理支持。",
+        "summary": "Cloudflare 官方 CLI 工具 cf 1.0 正式 GA。官方将其定为所有 Cloudflare 项目的默认推荐工具。亮点在于重新定位：不仅面向人类开发者，也明确支持编码 Agent。官方介绍中提到“为人类和编码 Agent 打造”，并拥有近 3000 条命令。这意味着 CLI 的交互逻辑与输出格式对 AI 更友好，可直接接入自动化工作流，减少 Agent 操作基础设施时的解析错误。",
+        "insight": "Agent 写代码，工具也得跟上。",
+        "cn_impact": "国内使用 CF 需解决网络问题。",
         "tags": [
           "CLI",
-          "Agent",
-          "DevOps"
+          "Cloudflare",
+          "自动化"
         ],
         "source": "开源中国",
         "url": "https://www.oschina.net/news/504159/cloudflarecli-1-0-general-availability",
@@ -113,56 +114,61 @@
         "title_original": "Cloudflare CLI (cf) 1.0 正式 GA，人类和编码 Agent 都适用的 CLI 工具"
       },
       {
-        "ref": 16,
-        "headline": "美团AIDE实践：数据研发Agent全流程落地",
-        "category": "AI",
-        "summary": "美团技术团队分享AIDE数据研发Agent实践，将跨系统数据研发工作组织为面向Agent的流程。平台整合工具、规范与业务知识，支持需求澄清、方案设计、开发、测试和上线全流程。知识库语义层按业务域组织，帮助Agent理解业务并选择资产，关键决策保留人工确认，权限与安全由平台校验。这套实践展示了如何将企业内部隐性知识结构化，让Agent在真实生产环境中执行复杂任务，对国内大型互联网公司的数据工程团队有参考价值。",
-        "insight": "企业级Agent落地案例，知识工程细节可供借鉴。",
-        "cn_impact": "国内头部大厂实践，架构思路可直接借鉴到内部数据平台改造。",
-        "tags": [
-          "Agent",
-          "数据工程",
-          "企业"
-        ],
-        "source": "美团技术团队",
-        "url": "https://tech.meituan.com/2026/12/03/Agent-AIDE-in-meituan.html",
-        "domestic": true,
-        "repo": null,
-        "stars": null,
-        "language": null,
-        "today_stars": null,
-        "title_original": "从代码生成到可信交付：美团 AIDE 数据研发 Agent 实践"
-      },
-      {
         "ref": 2,
-        "headline": "LangBot开源平台，支持微信钉钉等多端Agent",
+        "headline": "LangBot：生产级多平台 IM 机器人平台",
         "category": "开源/编程",
-        "summary": "开源项目LangBot是生产级多平台智能机器人开发平台，支持Agent、知识库编排和插件系统。覆盖Discord、Slack、Telegram以及国内的微信、飞书、钉钉、QQ等主流IM平台。Python开发，累计Star数超过2万。对于需要快速搭建客服或内部工具机器人的开发者，LangBot提供现成的多通道接入能力，省去针对不同平台协议适配的麻烦，国内开发者可直接用于构建基于LLM的IM机器人。",
-        "insight": "覆盖国产IM平台，省去协议适配工作，适合快速原型开发。",
-        "cn_impact": "支持微信、钉钉、飞书，国内企业微信场景可直接部署。",
+        "summary": "开源项目 LangBot 提供生产级智能体 IM 机器人开发能力。支持 Discord、Slack、Telegram 及国内企业微信、飞书、钉钉、QQ 等平台。架构包含 Agent 编排、知识库与插件系统，允许构建具长期记忆和业务逻辑的机器人。对需跨平台部署客服或内部助手的团队，LangBot 提供一站式方案，减少针对不同平台的适配重复劳动。",
+        "insight": "一套代码通吃国内外 IM 平台。",
+        "cn_impact": "支持国内企微、飞书等，可用性高。",
         "tags": [
-          "Bot",
-          "IM",
-          "开源"
+          "开源",
+          "IM机器人",
+          "多平台"
         ],
         "source": "GitHub Trending",
         "url": "https://github.com/langbot-app/LangBot",
         "domestic": false,
         "repo": "langbot-app/LangBot",
-        "stars": 20358,
+        "stars": 20371,
         "language": "Python",
         "today_stars": 282,
         "title_original": "langbot-app/LangBot Production-grade platform for building agentic IM bots - 生产级多平台智能机器人开发平台/ Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ",
-        "image_path": "../images/2026-12-09/05-langbot-app-langbot.jpg"
+        "image_path": "../images/2026-12-09/04-langbot-app-langbot.jpg"
+      },
+      {
+        "ref": 5,
+        "headline": "unsloth 82k Star：本地 LLM 训练利器",
+        "category": "AI",
+        "summary": "核心功能提供本地 UI，支持 GGUF、MLX 等格式，涵盖 Qwen、DeepSeek、Gemma 等模型。支持从运行到微调的全流程，降低消费级显卡微调门槛。对资源有限、需极致优化的团队，该工具是当前本地私有化部署大模型的首选之一。",
+        "insight": "本地微调门槛低，适合小团队。",
+        "cn_impact": "支持国内热门模型，生态完善。",
+        "tags": [
+          "微调",
+          "本地化",
+          "开源"
+        ],
+        "source": "GitHub Trending",
+        "url": "https://github.com/unslothai/unsloth",
+        "domestic": false,
+        "repo": "unslothai/unsloth",
+        "stars": 82730,
+        "language": "Python",
+        "today_stars": 344,
+        "title_original": "unslothai/unsloth Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
+        "fact_warnings": [
+          "summary：8万"
+        ],
+        "image_path": "../images/2026-12-09/05-unslothai-unsloth.jpg"
       }
     ],
-    "closing": "这批项目覆盖了Agent的执行与决策环节。模型更轻量，工具接口更标准，落地门槛随之降低。如果你的业务遇到决策延迟或多端适配难题，可以参考文中方案调整架构。",
-    "editor_note": "本文信息来自公开报道与开源社区，由 AI 辅助整理，细节以原文为准。",
+    "closing": "工具在变，核心仍是可控。LongCat 的 MIT 协议和 CF CLI 的 Agent 适配，都在解决同一问题：让 AI 真正落到业务流里。你的工作流中，哪一环最该先交给 Agent？",
+    "editor_note": "本文信息基于公开报道与 GitHub 数据，由 Agnes-3.0-flash 整理，细节以官方文档为准。",
     "theme": "开源项目",
     "theme_key": "opensource",
     "aigc": true,
     "fact_warnings": [
-      "第 1 条 summary：1.6万、480亿"
+      "第 1 条 summary：LongCat-2.0",
+      "第 5 条 summary：8万"
     ],
     "compliance_notes": [],
     "review_flags": [],
