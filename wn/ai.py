@@ -467,7 +467,6 @@ def _finish_article(article: dict, candidates: list[dict], settings: Settings) -
     """统一走事实核对、合规替换和标识。"""
     article.setdefault("theme", GENERAL.name)
     article["aigc"] = True
-    article["ai_label"] = compliance.AIGC_LABEL
     article["fact_warnings"] = factcheck.check_article(
         article, candidates, strict=getattr(settings, "strict_facts", True)
     )
