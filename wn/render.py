@@ -120,7 +120,7 @@ def _item_block(item: dict, idx: int) -> str:
         )
 
     return f"""
-<section style="margin:24px 18px 0;padding:22px 20px 20px;background:{PAPER};border:1px solid {HAIR};border-radius:10px;">
+<section style="margin:24px 0 0;padding:22px 20px 20px;background:{PAPER};border:1px solid {HAIR};border-radius:10px;">
   <p style="margin:0 0 12px;line-height:1;">
     <span style="display:inline-block;min-width:28px;padding:5px 7px;text-align:center;font-family:{MONO};font-size:12px;font-weight:600;color:{PAPER};background:{INK};border-radius:3px;">{number}</span>
     <span style="display:inline-block;margin-left:9px;font-size:12px;color:{color};font-weight:600;">{esc(item.get('category', ''))}</span>
