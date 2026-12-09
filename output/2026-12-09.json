@@ -2,18 +2,18 @@
   "kind": "article",
   "date": "2026-12-09",
   "cover": "2026-12-09-cover.png",
-  "generated_at": "2026-12-08T16:38:01",
+  "generated_at": "2026-12-09T07:13:26",
   "degraded": false,
   "sources": {
-    "量子位": 0,
+    "量子位": 10,
     "雷峰网": 8,
     "InfoQ 中文": 10,
     "开源中国": 12,
     "Solidot": 10,
     "阮一峰的网络日志": 0,
     "V2EX": 8,
-    "少数派": 8,
-    "小众软件": 9,
+    "少数派": 7,
+    "小众软件": 8,
     "异次元软件": 1,
     "IT之家": 10,
     "爱范儿": 8,
@@ -23,113 +23,108 @@
     "Reddit": 0,
     "Hacker News": 45,
     "GitHub Trending": 21,
-    "AI 工具源": 31,
-    "YouTube": 25
+    "AI 工具源": 33,
+    "YouTube": 27
   },
   "article": {
-    "title": "开源新工具：Agent 自动化与本地大模型推理",
-    "digest": "GitHub 趋势榜上的 5 个新工具，覆盖浏览器自动化、本地训练 UI、Agent 工作流、逆向工程和跨平台推理引擎。",
-    "intro": "开源社区最近出现了一批实用工具，共同特点是把 AI 能力从云端拉回本地，降低开发门槛。无论是让 Agent 操控 Chrome 浏览器，还是在普通 PC 上运行大模型，这些项目都让开发者能直接用现有硬件和网页资源搭建智能工作流。",
-    "cover_tag": "Agent 与本地算力",
+    "title": "AI 接入 NAS 与硬盘扩容，Linux 内核修了个 9 年老 Bug",
+    "digest": "这期聊 5 件事：TrueNAS 加了 MCP，让 AI 能读你的文件；西数新技让 HDD 原地多装 25% 数据；Linux 修了个 9 年的 TCP 端口漏洞；MiniMax 的 M4 暂缓开源；还有个零依赖的 Windows 日历插件能连 AI。",
+    "intro": "这几条消息里，AI 开始往底层的存储和系统里钻。真NAS 接上 MCP 后，Agent 能直接翻你柜子里的文件；西数的硬盘技术在冷数据归档上有点意思。同时，Linux 修了个潜伏 9 年的端口劫持漏洞，MiniMax 因为安全评估按下了 M4 开源的暂停键。",
+    "cover_tag": "AI 工具与安全",
     "items": [
       {
-        "headline": "OpenCLI 把任意网站变成 CLI，自动化 Chrome 交互",
-        "category": "开源/编程",
-        "summary": "OpenCLI 允许 AI Agent 直接操控已登录的 Chrome 浏览器，把任意网站变成命令行工具。它支持 Claude Code、Cursor 和 MCP，内置 170 多个站点适配器。对于需要处理复杂网页交互的场景，它能绕过 API 限制，利用现有登录态执行任务。目前该仓库已获 3.2 万 Star，上手门槛低，直接配置即可扩展自动化流程。",
-        "insight": "适合需要让 Agent 操作受保护网页资源的开发者",
+        "headline": "TrueNAS 27 带上了 MCP，AI 能直接读文件",
+        "category": "系统/装机",
+        "summary": "TrueNAS 发了 27 正式版。新特性里 S3 兼容和容器支持都挺常规，最实际的是内置了 MCP 服务器。打开这个开关，有权限的 AI Agent 就能访问你存 NAS 里的文件。比如让 Agent 整理文档，或者用自然语言查数据，不用再先下载到本地再喂给大模型。对玩家用服务器的人来说，这就省了一道搬运数据的工序。",
+        "insight": "有 NAS 的读者可以试一下，把 AI 接到私有存储上。",
         "tags": [
+          "NAS",
           "MCP",
-          "浏览器自动化",
-          "开源"
+          "AI"
         ],
-        "source": "GitHub Trending",
-        "url": "https://github.com/jackwener/OpenCLI",
-        "repo": "jackwener/OpenCLI",
-        "stars": 32642,
-        "language": "JavaScript",
-        "today_stars": 576,
-        "title_original": "jackwener/OpenCLI Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives.",
-        "image_path": "../images/2026-12-09/01-jackwener-opencli.png"
+        "source": "蓝点网",
+        "url": "https://www.landian.news/archives/155519.html",
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "开源存储系统TrueNAS 27正式版发布：新增MCP服务器，方便智能体读取数据"
       },
       {
-        "headline": "Unsloth 本地 UI 支持训练 Qwen4 等主流模型",
-        "category": "AI",
-        "summary": "Unsloth 提供了本地 UI，让用户在普通电脑上运行和训练 LLM 及扩散模型。它支持 GGUF、MLX 格式，兼容 Qwen4、DeepSeek-V4.1、MiniMax-H3、Gemma 4 及 FLUX 等多种模型。该工具降低了本地微调的技术壁垒，无需昂贵集群即可验证模型效果。累计 8.2 万 Star，适合希望在自有硬件上部署定制化 AI 能力、不依赖云端 API 的技术用户。",
-        "insight": "本地微调首选，降低硬件门槛",
+        "headline": "西数 TrackFlex：HDD 原地多存 25% 数据",
+        "category": "数码/硬件",
+        "summary": "西部数据出了个叫 TrackFlex 的技术，能让机械硬盘在 CMR 和 UltraSMR 模式间反复切换。切到 UltraSMR 模式，容量最高能多 25%。区别在于，CMR 磁道独立，写起来稳；SMR 靠磁道重叠堆密度，改写的性能会打折扣。西数先把这技术应用在了 ePMR 盘上，后面打算推广到 HAMR。如果你有一大堆冷数据，硬盘又装满了，这招不用换盘就能多存点东西，适合备份和归档。",
+        "insight": "存冷数据、空间不够的值得看看，等于免费扩了容。",
         "tags": [
-          "LLM",
-          "本地部署",
-          "微调"
+          "存储",
+          "HDD",
+          "西部数据"
         ],
-        "source": "GitHub Trending",
-        "url": "https://github.com/unslothai/unsloth",
-        "repo": "unslothai/unsloth",
-        "stars": 82432,
-        "language": "Python",
-        "today_stars": 464,
-        "title_original": "unslothai/unsloth Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
-        "image_path": "../images/2026-12-09/02-unslothai-unsloth.png"
+        "source": "快科技",
+        "url": "https://news.mydrivers.com/1/1172/1172044.htm",
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "不换硬盘原地增加25%容量！西部数据解锁HDD新玩法：CMR、SMR随意切换"
       },
       {
-        "headline": "Magnitude 引擎让大模型跑在 Mac 和普通 PC 上",
-        "category": "开源/编程",
-        "summary": "Magnitude 是一款开源推理引擎，核心机制是将模型分散加载到 GPU、RAM 和 SSD 中，使大模型能在日常消费级设备上运行。它支持 Apple Silicon、NVIDIA、AMD、Intel 乃至纯 CPU 环境，突破了显存限制。这对于没有高性能显卡但希望本地运行 LLM 的开发者极具吸引力。1.2 万 Star 显示其社区活跃，适合关注端侧 AI 落地、希望最大化利用现有混合内存架构进行推理优化的工程师。",
-        "insight": "解决显存不足，端侧推理利器",
-        "tags": [
-          "推理引擎",
-          "Rust",
-          "端侧AI"
-        ],
-        "source": "GitHub Trending",
-        "url": "https://github.com/magnitudedev/magnitude",
-        "repo": "magnitudedev/magnitude",
-        "stars": 12734,
-        "language": "Rust",
-        "today_stars": 1416,
-        "title_original": "magnitudedev/magnitude Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
-        "image_path": "../images/2026-12-09/03-magnitudedev-magnitude.png"
-      },
-      {
-        "headline": "ICM Architect 将文件夹结构转化为 Agent 架构",
-        "category": "AI",
-        "summary": "icm-architect 是一个 Python 编写的 Agent 技能工具，用于将任意流程、想法或问题设计成 ICM 工作区，其核心是以文件夹结构作为 Agent 的架构蓝图。它还能将现有文件夹重构为标准的 Agent 工作空间。这种以文件系统定义逻辑结构的方法，为复杂的 Agent 系统提供了可视化的管理方式。新增 1704 Star 显示其快速上升，适合正在构建多步 Agent 工作流、需要理清任务依赖关系与目录结构的开发者。",
-        "insight": "规范 Agent 设计，目录即架构",
-        "tags": [
-          "Agent",
-          "工作流",
-          "Python"
-        ],
-        "source": "GitHub Trending",
-        "url": "https://github.com/RinDig/icm-architect",
-        "repo": "RinDig/icm-architect",
-        "stars": 9782,
-        "language": "Python",
-        "today_stars": 1704,
-        "title_original": "RinDig/icm-architect Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",
-        "image_path": "../images/2026-12-09/04-rindig-icm-architect.png"
-      },
-      {
-        "headline": "Rea MCP 服务器支持逆向工程应用与原生二进制",
+        "headline": "Linux 内核修了个 9 年漏洞，能劫持 TCP 端口",
         "category": "安全",
-        "summary": "Rea 是一款 TypeScript 编写的 MCP 服务器，定位为“反向工程一切”。它能从应用行为深入到原生二进制层面进行逆向分析，帮助理解软件内部逻辑。作为 AI 工具，它支持 Claude Code 等 Agent 接入，为安全研究和代码分析提供自动化能力。虽然 Star 数高达 49 万，但需警惕其高风险特性，仅建议在隔离环境中用于合法的安全审计或竞品分析。适合具备逆向工程基础、希望利用 LLM 辅助分析二进制或协议的技术人员。",
-        "insight": "高阶逆向工具，仅限合法安全审计场景",
+        "summary": "Linux 内核公布了一个存在 9 年的 TCP 端口劫持漏洞，编号 CVE-2026-143532。简单说，普通用户有机会监听别的服务占着的端口。评级 7.8 分。这玩意儿对单机服务器没啥影响，但在共享虚拟机、网站托管这种多租户环境里，风险就比较大了。不过想利用这个漏洞，前提是你得先拿到本机代码执行权限。修复补丁已经出了。维护生产环境 Linux 的，尤其是多租户的，赶紧查内核版本，把补丁打上。别因为是普通用户权限就忽视它。",
+        "insight": "运维的赶紧更新内核，共享环境更危险。",
         "tags": [
-          "MCP",
-          "逆向工程",
+          "Linux",
+          "CVE",
           "安全"
         ],
-        "source": "GitHub·AI 工具",
-        "url": "https://github.com/morluto/rea",
-        "repo": "morluto/rea",
-        "stars": 493402,
-        "language": "TypeScript",
-        "today_stars": 0,
-        "title_original": "morluto/rea：Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools",
-        "image_path": "../images/2026-12-09/05-morluto-rea.png"
+        "source": "蓝点网",
+        "url": "https://www.landian.news/archives/155521.html",
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "Linux Kernel披露存在约9年的漏洞：普通用户可以劫持其他服务的TCP端口"
+      },
+      {
+        "headline": "MiniMax M4 暂缓开源，限制密码学分析",
+        "category": "AI",
+        "summary": "MiniMax 说 M4 先不开放源了。模型里的密码学分析能力会被限制住，得等安全评估做完再说。他们安全负责人李冠成讲，这类高级能力只给符合条件的研究人员和机构。至于最后开源不，得看内外部独立安全评估的结果。这说明模型能力边界在收紧。依赖开源模型做安全研究的，得盯着后续政策变化。以后用顶级模型，敏感功能的访问门槛可能会更高。",
+        "insight": "做安全合规的注意，开源不代表什么都能用。",
+        "tags": [
+          "MiniMax",
+          "开源",
+          "安全评估"
+        ],
+        "source": "蓝点网",
+        "url": "https://www.landian.news/archives/155409.html",
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "MiniMax推迟最新旗舰模型M4的开源 限制密码学分析能力等待安全评估"
+      },
+      {
+        "headline": "「刻豆」：个零依赖的 Windows 日历，能连 AI",
+        "category": "极客",
+        "summary": "有人在 V2EX 发了个叫“刻豆”的 Windows 任务栏日历工具，免费开源。用 C# 写的，不引任何第三方依赖，不需要管理员权限，也不改系统时间。功能上有农历、节假日调休，还能跟飞书双向同步。最有用的是接了 MCP，Claude 或 Cursor 能直接用它管日程。你对 AI 说“看下之后哪些调休”，它就能调数据。想在 Windows 上折腾点轻量又干净的日程管理，这个工具能用。",
+        "insight": "Windows 桌面折腾党的福音，日程交给 AI 挺顺。",
+        "tags": [
+          "Windows",
+          "开源",
+          "效率工具"
+        ],
+        "source": "V2EX",
+        "url": "https://www.v2ex.com/t/1263361",
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "[分享创造] 做了一个免费开源的 Windows 任务栏日历「刻豆」，支持农历、调休、飞书同步和 MCP"
       }
     ],
-    "closing": "这批工具的共同点是标准化接口和本地化部署。你是更看重本地算力，还是 Agent 对复杂系统的控制？欢迎在评论区聊聊你的实践经验。",
-    "editor_note": "本文信息来自 GitHub 公开数据与开源社区报道，工具使用需遵守相应法律法规，细节以项目官方文档为准。",
+    "closing": "从内核补丁到桌面小工具，变化都在细节里。你最近在折腾什么底层功能，或者被什么限制卡住了？评论区聊聊。",
+    "editor_note": "本文信息来自公开报道与开源社区，由 AI 辅助整理，细节以原文为准。",
     "date": "2026-12-09"
   }
 }
