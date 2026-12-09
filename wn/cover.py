@@ -51,6 +51,27 @@ PALETTES = (
 
 INK = (31, 41, 51)
 
+# 标题配色：fill 是字色，halo 是宽描边色，两者必须高对比。
+# 亮底用深色字 + 浅色描边；暗底用亮色字 + 深色描边。按标题哈希随机取一套。
+TEXT_STYLES_LIGHT = (
+    {"fill": (31, 41, 51), "halo": (255, 255, 255)},      # 墨黑 + 白
+    {"fill": (29, 78, 216), "halo": (255, 255, 255)},     # 蓝 + 白
+    {"fill": (185, 28, 28), "halo": (255, 248, 225)},     # 红 + 奶油白
+    {"fill": (109, 40, 217), "halo": (255, 255, 255)},    # 紫 + 白
+    {"fill": (4, 120, 87), "halo": (255, 255, 255)},      # 墨绿 + 白
+    {"fill": (190, 24, 93), "halo": (255, 255, 255)},     # 玫红 + 白
+    {"fill": (15, 23, 42), "halo": (255, 236, 179)},      # 藏青 + 暖黄
+)
+
+TEXT_STYLES_DARK = (
+    {"fill": (255, 255, 255), "halo": (12, 16, 24)},      # 白 + 近黑
+    {"fill": (255, 210, 74), "halo": (33, 24, 12)},       # 亮黄 + 深棕黑
+    {"fill": (94, 234, 212), "halo": (8, 32, 30)},        # 薄荷 + 深墨绿
+    {"fill": (147, 197, 253), "halo": (12, 24, 42)},      # 浅蓝 + 深藏青
+    {"fill": (253, 186, 116), "halo": (40, 22, 8)},       # 杏橙 + 深棕
+    {"fill": (249, 168, 212), "halo": (40, 12, 28)},      # 浅粉 + 深酒红
+)
+
 
 def _mix(c1, c2, t: float):
     return tuple(int(a + (b - a) * t) for a, b in zip(c1, c2))
@@ -176,30 +197,27 @@ def _fit_size(lines: list[str], draw, max_width: int, max_height: int):
     return font, int(48 * 1.16)
 
 
-def _text_style(image: Image.Image):
-    """按「文字所在区域」的亮度选字色：亮底用墨色，暗底用白色，保证对比。"""
+def _text_style(image: Image.Image, seed: int):
+    """按「文字所在区域」的亮度选一组高对比配色：亮底深字浅边，暗底亮字深边。"""
     sample = image.convert("L").crop((0, 0, int(WIDTH * 0.62), HEIGHT)).resize((1, 1))
-    if sample.getpixel((0, 0)) >= 148:
-        return INK, (255, 255, 255)
-    return (255, 255, 255), (12, 16, 24)
+    styles = TEXT_STYLES_LIGHT if sample.getpixel((0, 0)) >= 148 else TEXT_STYLES_DARK
+    choice = random.Random(seed).choice(styles)
+    return choice["fill"], choice["halo"]
 
 
 def _shadowed_text(draw, xy, text: str, font, fill, halo) -> None:
-    """同一行同一种颜色；墨色字少加描边、白色字加暗描边，避免贴纸感。"""
+    """同一行同一种颜色，外加宽描边 + 投影，压在任何底图上都读得清。"""
     x, y = xy
-    if fill == INK:
-        draw.text((x + 3, y + 4), text, font=font, fill=(20, 24, 32, 60))
-        draw.text((x, y), text, font=font, fill=fill)
-    else:
-        draw.text((x + 4, y + 6), text, font=font, fill=(6, 9, 14, 90),
-                  stroke_width=5, stroke_fill=(6, 9, 14, 90))
-        draw.text((x, y), text, font=font, fill=fill, stroke_width=5, stroke_fill=halo)
+    stroke = max(7, min(14, font.size // 12))
+    draw.text((x + 5, y + 7), text, font=font, fill=(6, 9, 14, 80),
+              stroke_width=stroke, stroke_fill=(6, 9, 14, 80))
+    draw.text((x, y), text, font=font, fill=fill, stroke_width=stroke, stroke_fill=halo)
 
 
 def _draw_text_block(image: Image.Image, article: dict, accent, brand: str) -> None:
     """左上栏目色块 + 右上账号胶囊（两者对称）+ 粗体大标题。"""
     draw = ImageDraw.Draw(image)
-    text_fill, halo = _text_style(image)
+    text_fill, halo = _text_style(image, _seed(article))
     x = 64
     theme = str(article.get("theme") or "技术精选")
     top = 52
@@ -234,19 +252,16 @@ def _draw_text_block(image: Image.Image, article: dict, accent, brand: str) -> N
         bbox = draw.textbbox((0, 0), label, font=brand_font)
         text_w = bbox[2] - bbox[0]
         text_h = bbox[3] - bbox[1]
-        pad_l, gap, pad_r, dot = 20, 12, 20, 14
-        pill_w = pad_l + dot + gap + text_w + pad_r
+        pad = 20
+        pill_w = text_w + pad * 2
         right = WIDTH - x
         left = right - pill_w
         draw.rounded_rectangle(
             (left, top, right, top + pill_h), radius=pill_h // 2,
             fill=(255, 255, 255, 240), outline=(*accent, 190), width=2,
         )
-        dot_cy = top + pill_h // 2
-        draw.ellipse((left + pad_l, dot_cy - dot // 2, left + pad_l + dot, dot_cy + dot // 2),
-                     fill=(*accent, 255))
         draw.text(
-            (left + pad_l + dot + gap - bbox[0], top + (pill_h - text_h) / 2 - bbox[1]),
+            (left + pad - bbox[0], top + (pill_h - text_h) / 2 - bbox[1]),
             label, font=brand_font, fill=INK,
         )
 
