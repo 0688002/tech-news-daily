@@ -1,9 +1,8 @@
 """为每日精选稿生成封面：优先 AI 出图，失败时用 Pillow 程序绘制。
 
-版式参考视频封面：一张相关的整幅底图 + 一句大字标题（最多两行），
-其余信息只保留栏目、条数和账号名，不再往封面上塞摘要和标签。
-封面统一走浅色：左侧铺一层半透明纸面压住配图，深色字直接写上去，
-在微信的信息流里更干净，也比整块暗底更耐看。
+版式参考中文科技视频封面：整幅高饱和底图 + 左侧深色压暗，白色超粗大字
+压在暗部上（两行时第二行用亮黄），上方栏目做成色块小标签，底部一条白色
+圆角胶囊写账号名，主体留在右侧，信息只保留栏目、标题和账号名。
 """
 from __future__ import annotations
 
@@ -49,9 +48,18 @@ PALETTES = (
     {"bg": (252, 244, 241), "panel": (255, 251, 249), "soft": (246, 227, 223), "ink": (58, 32, 32), "muted": (132, 106, 102), "accent": (193, 79, 92), "line": (236, 216, 212)},
 )
 
-PAPER = (251, 247, 239)
 INK = (31, 41, 51)
-MUTED = (122, 115, 104)
+
+SCRIM = (8, 12, 20)
+HIGHLIGHT = (255, 198, 64)
+
+
+def _mix(c1, c2, t: float):
+    return tuple(int(a + (b - a) * t) for a, b in zip(c1, c2))
+
+
+def _deep(color, factor: float = 0.32):
+    return tuple(max(0, min(255, int(c * factor))) for c in color)
 
 
 def _font(size: int, bold: bool = False):
@@ -191,95 +199,124 @@ def _big_layout(text: str, draw, max_width: int, max_height: int):
     return font, wrapped, int(80 * 1.14)
 
 
+def _shadowed_text(draw, xy, text: str, font, fill) -> None:
+    """白色大字 + 深色描边 + 右下投影，保证压在任何底图上都读得清。"""
+    x, y = xy
+    draw.text((x + 6, y + 8), text, font=font, fill=(6, 9, 14, 150),
+              stroke_width=8, stroke_fill=(6, 9, 14, 150))
+    draw.text((x, y), text, font=font, fill=fill, stroke_width=8,
+              stroke_fill=(14, 18, 26, 235))
+
+
 def _draw_text_block(image: Image.Image, article: dict, accent, brand: str) -> None:
-    """深色字压在浅色纸面上：栏目、超大标题、账号名，只留这三样。"""
+    """白字大字压在左侧暗部：栏目色块、两行标题、底部署名胶囊。"""
     draw = ImageDraw.Draw(image)
-    x = 64
+    x = 72
     theme = str(article.get("theme") or "技术精选")
     hook = _hook(article)
 
-    kicker_font = _font(26, bold=True)
+    kicker_font = _font(28, bold=True)
     if kicker_font:
-        draw.rectangle((x, 92, x + 8, 122), fill=accent)
-        draw.text((x + 22, 89), theme, font=kicker_font, fill=MUTED)
+        text_w = draw.textlength(theme, font=kicker_font)
+        top = 58
+        draw.rounded_rectangle(
+            (x, top, x + text_w + 40, top + 44), radius=22, fill=(*accent, 255)
+        )
+        draw.text((x + 20, top + 8), theme, font=kicker_font, fill=(255, 255, 255))
 
-    font, lines, line_h = _big_layout(hook, draw, 520, 300)
+    font, lines, line_h = _big_layout(hook, draw, 700, 300)
     if font and lines:
         block_h = line_h * len(lines)
-        y = 190 + max(0, (300 - block_h) // 2)
-        for line in lines:
-            draw.text((x, y), line, font=font, fill=INK)
+        y = 132 + max(0, (310 - block_h) // 2)
+        for i, line in enumerate(lines):
+            fill = HIGHLIGHT if (len(lines) > 1 and i == len(lines) - 1) else (255, 255, 255)
+            _shadowed_text(draw, (x, y), line, font, fill)
             y += line_h
         bar_y = y + 16
-        draw.rounded_rectangle((x, bar_y, x + 96, bar_y + 11), radius=6, fill=accent)
+        draw.rounded_rectangle((x, bar_y, x + 132, bar_y + 14), radius=7, fill=(*HIGHLIGHT, 255))
+        draw.rounded_rectangle((x + 146, bar_y + 4, x + 210, bar_y + 10), radius=3,
+                               fill=(255, 255, 255, 150))
 
-    foot_font = _font(21, bold=True)
+    foot_font = _font(23, bold=True)
     if foot_font:
-        draw.text((x, HEIGHT - 60), brand or BRAND, font=foot_font, fill=MUTED)
+        count = len(article.get("items") or [])
+        label = f"{brand or BRAND} · {count} 条精选" if count else (brand or BRAND)
+        text_w = draw.textlength(label, font=foot_font)
+        ph = 50
+        py = HEIGHT - 104
+        draw.rounded_rectangle((x, py, x + text_w + 72, py + ph), radius=ph // 2,
+                               fill=(255, 255, 255, 238))
+        dot_y = py + ph // 2
+        draw.ellipse((x + 22, dot_y - 7, x + 36, dot_y + 7), fill=(*accent, 255))
+        draw.text((x + 48, py + 10), label, font=foot_font, fill=INK)
 
 
-def _paper_panel(image: Image.Image) -> Image.Image:
-    """把左半边铺成半透明纸面，深色字直接落上去；右侧保留配图做主体。"""
+def _scrim(image: Image.Image) -> Image.Image:
+    """左侧铺一层深色渐变，右侧保持底图主体可见，白字才不糊。"""
     w, h = image.size
     mask = Image.new("L", (256, 1))
     for x in range(256):
         t = x / 255
-        if t < 0.44:
-            alpha = 248
+        if t < 0.32:
+            alpha = 208
         elif t < 0.74:
-            alpha = int(248 * ((0.74 - t) / 0.30) ** 1.3)
+            alpha = int(208 * ((0.74 - t) / 0.42) ** 1.15)
         else:
             alpha = 0
         mask.putpixel((x, 0), max(0, min(255, alpha)))
     mask = mask.resize((w, h), Image.BILINEAR)
-    paper = Image.new("RGBA", image.size, (*PAPER, 255))
-    paper.putalpha(mask)
-    return Image.alpha_composite(image, paper)
+    dark = Image.new("RGBA", image.size, (*SCRIM, 255))
+    dark.putalpha(mask)
+    return Image.alpha_composite(image, dark)
 
 
-def _light_deco(image: Image.Image, pal, seed: int) -> None:
-    """程序兜底封面右侧的浅色装饰：淡色圆环 + 细网格 + 斜切色块。"""
-    overlay = Image.new("RGBA", image.size, (0, 0, 0, 0))
-    draw = ImageDraw.Draw(overlay)
+def _poster_bg(pal, seed: int) -> Image.Image:
+    """程序兜底底图：深色渐变 + 右侧高亮圆环与斜切光带，像科技类封面。"""
     accent = pal["accent"]
-    soft = pal["soft"]
-    line = pal["line"]
+    dark = _deep(accent, 0.30)
+    top = _mix(dark, SCRIM, 0.35)
+    bottom = _mix(dark, SCRIM, 0.72)
+
+    image = Image.new("RGB", (WIDTH, HEIGHT), dark)
+    draw = ImageDraw.Draw(image)
+    for y in range(HEIGHT):
+        draw.line((0, y, WIDTH, y), fill=_mix(top, bottom, y / (HEIGHT - 1)))
+
+    overlay = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+    od = ImageDraw.Draw(overlay)
+    hi = _brighten(accent, 1.45, 55)
     rng = random.Random(seed)
 
-    for gx in range(700, WIDTH, 56):
-        draw.line((gx, 0, gx, HEIGHT), fill=(*line, 90), width=1)
-    for gy in range(30, HEIGHT, 56):
-        draw.line((660, gy, WIDTH, gy), fill=(*line, 70), width=1)
-
-    draw.polygon([(1150, 0), (1200, 0), (1040, HEIGHT), (980, HEIGHT)], fill=(*soft, 160))
-
-    cx, cy = 940, 320
-    for i, radius in enumerate((250, 196, 142, 88)):
-        color = accent if i % 2 == 0 else line
-        draw.ellipse(
+    cx, cy = int(WIDTH * 0.74), int(HEIGHT * 0.52)
+    od.ellipse((cx - 320, cy - 320, cx + 320, cy + 320), fill=(*hi, 24))
+    for i, radius in enumerate((360, 268, 176, 96)):
+        od.ellipse(
             (cx - radius, cy - radius, cx + radius, cy + radius),
-            outline=(*color, 110 if i % 2 == 0 else 150),
-            width=10 if i % 2 == 0 else 2,
+            outline=(*hi, 92 if i % 2 == 0 else 38),
+            width=9 if i % 2 == 0 else 2,
         )
-
-    for _ in range(16):
-        angle = rng.random() * 6.28318
-        radius = 250 * (0.25 + rng.random() * 0.85)
+    for k in range(5):
+        x0 = int(WIDTH * 0.52 + k * 74)
+        od.polygon([(x0, 0), (x0 + 54, 0), (x0 - 250, HEIGHT), (x0 - 304, HEIGHT)],
+                   fill=(*hi, 14))
+    for _ in range(28):
+        angle = rng.random() * math.tau
+        radius = 320 * (0.2 + rng.random() * 0.85)
         px = int(cx + math.cos(angle) * radius)
         py = int(cy + math.sin(angle) * radius * 0.9)
-        dot = 4 + rng.randrange(6)
-        draw.ellipse((px - dot, py - dot, px + dot, py + dot), fill=(*accent, 110))
-    image.alpha_composite(overlay)
+        dot = 3 + rng.randrange(5)
+        od.ellipse((px - dot, py - dot, px + dot, py + dot), fill=(*hi, 120))
+    return Image.alpha_composite(image.convert("RGBA"), overlay)
 
 
 def create_cover(article: dict, path: Path, brand: str = "") -> None:
-    """程序绘制：浅色纸面 + 大字号标题，和 AI 封面同一套文字版式。"""
+    """程序绘制：深色科技底图 + 白字大标题，和 AI 封面同一套文字版式。"""
     path.parent.mkdir(parents=True, exist_ok=True)
     seed = _seed(article)
     pal = PALETTES[seed % len(PALETTES)]
 
-    image = Image.new("RGBA", (WIDTH, HEIGHT), (*pal["bg"], 255))
-    _light_deco(image, pal, seed)
+    image = _poster_bg(pal, seed)
+    image = _scrim(image)
     _draw_text_block(image, article, pal["accent"], brand or BRAND)
 
     image.convert("RGB").save(path, format="PNG", optimize=True)
@@ -299,10 +336,10 @@ def _build_prompt(article: dict) -> str:
         "Show one clear, concrete, recognizable subject that literally matches the topic "
         "(real devices, software interfaces, hardware, robots, cables, server racks, chips, cameras), "
         "not generic abstract shapes. "
-        "Bright, high-key lighting with soft natural light, clean vivid colors, crisp details, "
-        "3D render or editorial photo-illustration on a light background. "
-        "Composition: the main subject stays on the right half; the left 50% is a clean, bright, "
-        "low-detail area so dark text can be overlaid later. "
+        "Dramatic thumbnail lighting, high contrast, saturated vivid colors, crisp details, "
+        "cinematic 3D render or editorial photo-illustration. "
+        "Composition: one big hero subject on the right half, slightly overlapping the center; "
+        "the left 45% is darker, simple negative space so white text can be overlaid later. "
         "Absolutely no text, no words, no letters, no typography, no captions, no labels, "
         "no watermark, no logo, no people faces, no celebrities, no politicians, "
         "no maps, no flags, no political symbols."
@@ -387,8 +424,8 @@ def create_ai_cover(article: dict, path: Path, settings) -> None:
     image = _fit_cover(raw)
     image = ImageEnhance.Color(image).enhance(1.06)
     image = ImageEnhance.Contrast(image).enhance(1.03)
-    image = ImageEnhance.Brightness(image).enhance(1.04)
-    image = _paper_panel(image.convert("RGBA"))
+    image = ImageEnhance.Brightness(image).enhance(1.02)
+    image = _scrim(image.convert("RGBA"))
     _draw_text_block(image, article, pal["accent"], settings.account_name or BRAND)
 
     path.parent.mkdir(parents=True, exist_ok=True)
