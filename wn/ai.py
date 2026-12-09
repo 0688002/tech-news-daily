@@ -12,6 +12,8 @@ from .aiskills import SOURCE_RELEASE, SOURCE_SKILL
 from .common import log, truncate
 from .config import Settings
 from .sources import CATEGORIES
+from . import compliance, factcheck
+from .themes import GENERAL, Theme
 from . import style as style_guide
 
 SKILL_SOURCES = (SOURCE_SKILL, SOURCE_RELEASE)
@@ -30,6 +32,9 @@ SYSTEM_PROMPT = """你是一家科技公众号的主编。读者画像：25-40 �
 7. 每条再写一句 20-35 字的点评，说清值不值得看、适合谁。
 8. 语气：懂行的朋友聊天，不端着，不吹不黑。
 9. 整篇读起来不分早晚：导语、结尾、点评里都不要写"早上好""晚上好""今天""今日""每天""每日""昨日""本周"这类时间标记，也不要写具体日期和星期。读者可能是几天后才点开。
+10. 候选标注「地区=国内」的国内消息，在影响面相近时优先选；GitHub Trending 和 AI 工具源加起来最多选 2 条。每条尽量写一句对国内开发者的影响（cn_impact），没有依据就写"暂无国内信息"，不要编造国内可用性。
+
+{theme_block}
 
 {brief_rules}
 
@@ -44,6 +49,7 @@ USER_TEMPLATE = """候选新闻（编号仅用于回填链接，最终稿件里�
   "digest": "摘要，≤110字，用于公众号摘要栏",
   "intro": "导语 80-120 字，点出这批消息的共同趋势，不写日期、星期、早晚问候",
   "cover_tag": "封面短句，≤12字",
+  "cover_text": "封面大字，4-10字，像视频封面标题，抓最抓人的一点，不带标点，不写“本期”“盘点”",
   "items": [
     {{
       "ref": 3,
@@ -51,6 +57,7 @@ USER_TEMPLATE = """候选新闻（编号仅用于回填链接，最终稿件里�
       "headline": "条目标题，≤28字",
       "summary": "160-220字中文总结",
       "insight": "20-35字点评",
+      "cn_impact": "20-50字，对国内开发者的影响：能不能用、有没有国产替代、价格/网络/中文支持；没有依据就写‘暂无国内信息’",
       "tags": ["标签1", "标签2"]
     }}
   ],
@@ -76,8 +83,9 @@ def _candidate_block(candidates: list[dict]) -> str:
             extra += "）"
         elif info.get("comments"):
             extra += f" | 评论={info['comments']}"
+        region = "国内" if item.get("domestic") else "海外"
         lines.append(
-            f"[{idx}] 来源={item['source']} | 分类={item['category']}{extra} | "
+            f"[{idx}] 来源={item['source']} | 地区={region} | 分类={item['category']}{extra} | "
             f"标题={item['title']} | 摘要={truncate(item.get('summary', ''), 240)} | 链接={item['url']}"
         )
     return "\n".join(lines)
@@ -129,13 +137,16 @@ def _clean_item(raw: dict, source_item: dict, index: int) -> dict:
     category = raw.get("category") if raw.get("category") in CATEGORIES else source_item["category"]
     info = source_item.get("extra") or {}
     return {
+        "ref": index,
         "headline": truncate(raw.get("headline") or source_item["title"], 60),
         "category": category,
         "summary": truncate(raw.get("summary") or source_item.get("summary", ""), 600),
         "insight": truncate(raw.get("insight") or "", 120),
+        "cn_impact": truncate(raw.get("cn_impact") or "", 160),
         "tags": [truncate(str(t), 12) for t in (raw.get("tags") or []) if str(t).strip()][:3],
         "source": source_item["source"],
         "url": source_item["url"],
+        "domestic": bool(source_item.get("domestic", False)),
         "repo": info.get("repo"),
         "stars": info.get("stars"),
         "language": info.get("language"),
@@ -183,7 +194,8 @@ def _normalize(raw: dict, candidates: list[dict], settings: Settings) -> dict:
         "title": truncate(raw.get("title") or "技术精选", 60),
         "digest": truncate(raw.get("digest") or raw.get("intro") or "", 140),
         "intro": truncate(raw.get("intro") or "", 400),
-        "cover_tag": truncate(raw.get("cover_tag") or "柠萌博客", 24),
+        "cover_tag": truncate(raw.get("cover_tag") or "", 24),
+        "cover_text": truncate(raw.get("cover_text") or "", 14),
         "items": items,
         "closing": truncate(raw.get("closing") or "就聊到这里，评论区说说你最关心哪一条。", 300),
         "editor_note": truncate(
@@ -197,8 +209,14 @@ def _normalize(raw: dict, candidates: list[dict], settings: Settings) -> dict:
     return article
 
 
-def fallback_article(candidates: list[dict], settings: Settings, date_str: str) -> dict:
+def fallback_article(
+    candidates: list[dict],
+    settings: Settings,
+    date_str: str,
+    theme: Theme | None = None,
+) -> dict:
     """没有 API Key 或接口挂掉时的兜底稿：只做摘录，不编造。"""
+    theme = theme or GENERAL
     # 按分类轮转，避免某一源（比如 HN）霸屏
     groups: dict[str, list[dict]] = {}
     for item in candidates:
@@ -211,16 +229,23 @@ def fallback_article(candidates: list[dict], settings: Settings, date_str: str) 
                 picked.append(groups[category].pop(0))
 
     items = []
-    for source_item in picked:
+    for idx, source_item in enumerate(picked, 1):
+        try:
+            ref = candidates.index(source_item) + 1
+        except ValueError:
+            ref = idx
         items.append(
             {
+                "ref": ref,
                 "headline": truncate(source_item["title"], 56),
                 "category": source_item["category"],
                 "summary": truncate(source_item.get("summary") or "原文暂未提供摘要，点击来源查看详情。", 200),
                 "insight": "原文摘要自动摘录，建议点开来源确认细节。",
+                "cn_impact": "",
                 "tags": [source_item["source"]],
                 "source": source_item["source"],
                 "url": source_item["url"],
+                "domestic": bool(source_item.get("domestic", False)),
                 "repo": (source_item.get("extra") or {}).get("repo"),
                 "stars": (source_item.get("extra") or {}).get("stars"),
                 "language": (source_item.get("extra") or {}).get("language"),
@@ -228,11 +253,20 @@ def fallback_article(candidates: list[dict], settings: Settings, date_str: str) 
                 "title_original": source_item["title"],
             }
         )
+    title = (
+        f"{theme.name}：值得看的 {settings.top_n} 条"
+        if theme.key != "general"
+        else f"技术速览：值得看的 {settings.top_n} 条"
+    )
     return _scrub_article({
-        "title": f"技术速览：值得看的 {settings.top_n} 条",
-        "digest": "AI 摘要暂时不可用，这里是按热度、时效与相关度自动挑选的几条技术新闻。",
-        "intro": "这一期由规则引擎自动生成：按热度、时效和你的关注方向（Java、AI、开源、装机折腾）打分排序。",
-        "cover_tag": "自动速览",
+        "title": title,
+        "digest": "AI 摘要暂时不可用，这里是按热度、时效与相关度自动挑选的几条技术资讯。",
+        "intro": f"这一期按「{theme.name}」的侧重，用规则引擎从公开信息里挑了几条，细节请点开原文确认。",
+        "cover_tag": theme.cover_tag,
+        "cover_text": theme.cover_tag,
+        "theme": theme.name,
+        "theme_key": theme.key,
+        "aigc": True,
         "items": items,
         "closing": "AI 接口恢复后会自动切回精编模式。哪条对你有用？评论区聊聊。",
         "editor_note": "本文由程序自动抓取公开信息并按规则摘录，未经人工精编，细节请以原文为准。",
@@ -248,11 +282,11 @@ POLISH_HEAD = """你是中文公众号的文字编辑。任务：给一篇已经
 3. 保留原作者视角和语气，不要改成"小编"腔，不要加感叹号。
 4. 导语和摘要必须和正文条目对得上：如果提到正文里没有的新闻，删掉那句或改写成覆盖现有条目的说法。
 5. 标题、导语、点评、结尾都不要出现日期、星期、"今天""今日""每日""每天""昨日""本周""早上好"这类时间标记。
-5. 句子里出现"闭环""赋能""抓手""颗粒度""底层逻辑"这类词，整句重写，别只换词。
-6. 按下面这份《去 AI 味》规范逐条检查并改写。
+6. 句子里出现"闭环""赋能""抓手""颗粒度""底层逻辑"这类词，整句重写，别只换词。
+7. 按下面这份《去 AI 味》规范逐条检查并改写。
 """
 
-POLISH_TAIL = """只输出 JSON：{"title":"","digest":"","intro":"","closing":"","items":[{"i":1,"headline":"","summary":"","insight":""}]}
+POLISH_TAIL = """只输出 JSON：{"title":"","digest":"","intro":"","closing":"","items":[{"i":1,"headline":"","summary":"","insight":"","cn_impact":""}]}
 只给需要改写的字段，没改的省略；items 里的 i 是条目序号（从 1 开始）。不要输出任何解释文字。"""
 
 
@@ -286,6 +320,7 @@ def _polish(settings: Settings, article: dict) -> dict:
                 "headline": item.get("headline", ""),
                 "summary": item.get("summary", ""),
                 "insight": item.get("insight", ""),
+                "cn_impact": item.get("cn_impact", ""),
             }
             for idx, item in enumerate(article.get("items", []), 1)
         ],
@@ -321,6 +356,7 @@ def _polish(settings: Settings, article: dict) -> dict:
             item["headline"] = _swap(item.get("headline", ""), entry.get("headline"), 60)
             item["summary"] = _swap(item.get("summary", ""), entry.get("summary"), 600)
             item["insight"] = _swap(item.get("insight", ""), entry.get("insight"), 120)
+            item["cn_impact"] = _swap(item.get("cn_impact", ""), entry.get("cn_impact"), 160)
         log("  润色完成")
         return article
     return article
@@ -387,12 +423,12 @@ def _scrub_text(text: str) -> tuple[str, int]:
 
 def _scrub_article(article: dict) -> dict:
     total = 0
-    for field in ("title", "digest", "intro", "closing", "editor_note"):
+    for field in ("title", "digest", "intro", "closing", "editor_note", "cover_tag", "cover_text"):
         if article.get(field):
             article[field], hits = _scrub_text(str(article[field]))
             total += hits
     for item in article.get("items") or []:
-        for field in ("headline", "summary", "insight", "title_original"):
+        for field in ("headline", "summary", "insight", "cn_impact", "title_original"):
             if item.get(field):
                 item[field], hits = _scrub_text(str(item[field]))
                 total += hits
@@ -404,6 +440,10 @@ def _scrub_article(article: dict) -> dict:
 BANNED_WORDS = (
     "赋能", "抓手", "闭环", "颗粒度", "底层逻辑", "顶层设计", "护城河", "降维打击",
     "未来已来", "让我们一起", "共勉", "不难发现", "众所周知", "值得一提",
+    # 广告法/营销腔高频词
+    "最好", "最强", "最佳", "行业第一", "第一品牌", "唯一", "顶级", "国家级",
+    "世界级", "史无前例", "前所未有", "100%", "绝对", "万能", "遥遥领先",
+    "封神", "王炸", "天花板", "杀疯了",
 )
 
 
@@ -417,18 +457,40 @@ def _report_banned(article: dict) -> None:
     text = json.dumps(article, ensure_ascii=False)
     hits = [w for w in BANNED_WORDS if w in text]
     if hits:
-        log(f"  [提示] 定稿里还有 AI 味词：{'、'.join(hits)}")
+        log(f"  [提示] 定稿里还有风险词：{'、'.join(hits)}")
     marks = [w for w in TIME_MARKERS if w in text]
     if marks:
         log(f"  [提示] 定稿里出现时间标记：{'、'.join(marks)}")
 
 
-def write_article(settings: Settings, candidates: list[dict], date_str: str) -> dict:
+def _finish_article(article: dict, candidates: list[dict], settings: Settings) -> dict:
+    """统一走事实核对、合规替换和标识。"""
+    article.setdefault("theme", GENERAL.name)
+    article["aigc"] = True
+    article["ai_label"] = compliance.AIGC_LABEL
+    article["fact_warnings"] = factcheck.check_article(
+        article, candidates, strict=getattr(settings, "strict_facts", True)
+    )
+    article["compliance_notes"] = compliance.sanitize_article(article)
+    article["review_flags"] = compliance.review_article(article)
+    _report_banned(article)
+    return article
+
+
+def write_article(
+    settings: Settings,
+    candidates: list[dict],
+    date_str: str,
+    theme: Theme | None = None,
+) -> dict:
+    theme = theme or GENERAL
     if settings.mock or not settings.ai_ready:
         reason = "mock 模式" if settings.mock else f"缺少 {', '.join(settings.missing_ai_fields)}"
         log(f"  [降级] {reason}，使用规则兜底稿")
-        return fallback_article(candidates, settings, date_str)
+        article = fallback_article(candidates, settings, date_str, theme)
+        return _finish_article(article, candidates, settings)
 
+    theme_block = f"【今日栏目】{theme.name}\n{theme.prompt}"
     user_prompt = USER_TEMPLATE.format(
         candidates=_candidate_block(candidates),
         categories="、".join(CATEGORIES),
@@ -437,7 +499,11 @@ def write_article(settings: Settings, candidates: list[dict], date_str: str) -> 
     messages = [
         {
             "role": "system",
-            "content": SYSTEM_PROMPT.format(top_n=settings.top_n, brief_rules=style_guide.BRIEF_RULES),
+            "content": SYSTEM_PROMPT.format(
+                top_n=settings.top_n,
+                brief_rules=style_guide.BRIEF_RULES,
+                theme_block=theme_block,
+            ),
         },
         {"role": "user", "content": user_prompt},
     ]
@@ -452,12 +518,17 @@ def write_article(settings: Settings, candidates: list[dict], date_str: str) -> 
             article = _normalize(raw, candidates, settings)
             if len(article["items"]) < settings.top_n:
                 raise ValueError("条目数量不足")
+            article["theme"] = theme.name
+            article["theme_key"] = theme.key
+            if not article.get("cover_tag"):
+                article["cover_tag"] = theme.cover_tag
+            if not article.get("cover_text"):
+                article["cover_text"] = article["cover_tag"]
             log(f"  模型返回正常：{article['title']}")
             if settings.deai_pass and style_guide.has_skill():
                 article = _polish(settings, article)
             article = _scrub_article(article)
-            _report_banned(article)
-            return article
+            return _finish_article(article, candidates, settings)
         except Exception as exc:
             last_error = f"{type(exc).__name__}: {exc}"
             log(f"  [失败] {last_error}")
@@ -465,4 +536,5 @@ def write_article(settings: Settings, candidates: list[dict], date_str: str) -> 
                 time.sleep(4 * attempt)
 
     log(f"  [降级] 模型连续失败（{last_error}），改用规则兜底稿")
-    return fallback_article(candidates, settings, date_str)
+    article = fallback_article(candidates, settings, date_str, theme)
+    return _finish_article(article, candidates, settings)

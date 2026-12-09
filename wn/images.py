@@ -3,7 +3,10 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import io
 from pathlib import Path
+
+from PIL import Image
 
 from .common import get, log, slugify
 from .config import IMAGE_DIR, Settings
@@ -37,6 +40,25 @@ def _download(urls: list[str], referer: str = "") -> tuple[bytes, str, str] | No
         except Exception:
             continue
     return None
+
+
+def _compress(data: bytes, ext: str, mime: str) -> tuple[bytes, str, str]:
+    """把配图压到适合公众号正文的尺寸，减少 base64 后的 HTML 体积。"""
+    if mime == "image/gif":
+        return data, ext, mime
+    try:
+        image = Image.open(io.BytesIO(data)).convert("RGB")
+        if image.width > 1080:
+            height = int(image.height * 1080 / image.width)
+            image = image.resize((1080, height), Image.LANCZOS)
+        buf = io.BytesIO()
+        image.save(buf, format="JPEG", quality=82, optimize=True)
+        compressed = buf.getvalue()
+        if len(compressed) < len(data):
+            return compressed, "jpg", "image/jpeg"
+    except Exception:
+        pass
+    return data, ext, mime
 
 
 def _candidates(item: dict) -> tuple[list[str], str]:
@@ -76,6 +98,10 @@ def attach_images(article: dict, date_str: str, settings: Settings) -> int:
             log(f"  [配图跳过] 第 {idx} 条")
             continue
         data, ext, mime = got
+        original_size = len(data)
+        data, ext, mime = _compress(data, ext, mime)
+        if len(data) != original_size:
+            log(f"  [配图压缩] 第 {idx} 条 {original_size//1024}KB → {len(data)//1024}KB")
 
         if len(data) > settings.image_max_bytes:
             log(f"  [配图过大] 第 {idx} 条 {len(data)//1024}KB，跳过")

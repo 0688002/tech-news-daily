@@ -73,6 +73,8 @@ class Settings:
     images_enabled: bool = True
     image_max_bytes: int = 1_500_000
     deai_pass: bool = True
+    strict_facts: bool = True
+    theme_key: str = ""
     # YouTube
     youtube_enabled: bool = True
     youtube_transcript: bool = True
@@ -123,6 +125,8 @@ def load_settings() -> Settings:
         embed_images=_env_bool("NEWS_EMBED_IMAGES", True),
         image_max_bytes=_env_int("NEWS_IMAGE_MAX_BYTES", 1_500_000),
         deai_pass=_env_bool("NEWS_DEAI_PASS", True),
+        strict_facts=_env_bool("NEWS_STRICT_FACTS", True),
+        theme_key=_env("NEWS_THEME"),
         youtube_enabled=_env_bool("YOUTUBE_ENABLED", True),
         youtube_transcript=_env_bool("YOUTUBE_TRANSCRIPT", True),
         youtube_transcript_limit=_env_int("YOUTUBE_TRANSCRIPT_LIMIT", 4),

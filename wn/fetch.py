@@ -137,6 +137,7 @@ def fetch_feed(feed: Feed, max_age_hours: float) -> list[dict]:
             extra={"tags": tags[:5]},
         )
         if item:
+            item["domestic"] = feed.domestic
             items.append(item)
 
     log(f"  {feed.name}: {len(items)} 条")

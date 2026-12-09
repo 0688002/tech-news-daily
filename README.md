@@ -1,7 +1,8 @@
 # 柠萌博客 · 技术新闻 → 公众号文章
 
-每天自动从 GitHub Trending、Hacker News、Reddit、YouTube、AI skill/工具源和十几个中文科技源抓新闻，
+每天自动从 GitHub Trending、Hacker News、Reddit、YouTube、AI skill/工具源和二十个中文科技源抓新闻，
 用大模型挑出当天最有价值的 5 条、写成中文总结，输出一篇**全内联样式、可直接粘贴进微信公众号编辑器**的 HTML。
+周一自动切到「AI 周报」，周三「开源项目」，周五「装机与工具」，其余日期是综合精选。
 
 产物示例：`output/2026-12-08.html`、`output/2026-12-08.md`、`output/2026-12-08.json`，另有封面 `output/2026-12-08-cover.png`。`output/new.*` 和 `output/new-cover.png` 每次生成后覆盖为最新一期。
 
@@ -9,13 +10,15 @@
 
 ## 它每天做什么
 
-1. **抓**：GitHub Trending、Hacker News、Reddit r/programming、YouTube 技术频道（RSS + 搜索 + 可选字幕）、AI skill / MCP / 工具推荐源（GitHub topic 搜索 + 10 个 AI 工具仓库的 release 更新）、量子位、雷峰网、InfoQ、Solidot、阮一峰、少数派、小众软件、异次元、IT之家、爱范儿、快科技、蓝点网、开源中国、钛媒体、V2EX。
-2. **筛**：URL 规范化 + 标题相似度去重，按"源权重 × 热度 × 时效 × 你的兴趣词（Java / AI / Agent / 装机折腾 / 软件工具 / 安全）"打分，再做分类配额，得到 30 条候选。
-3. **写**：把候选喂给任意 OpenAI 兼容接口，要求输出严格 JSON：标题、摘要、导语、5 条正文（160–220 字）、每条一句点评、结尾互动。选哪 5 条完全交给模型按价值判断，不规定分类配比，也不做程序替换；提示词只约束"不编造、不堆黑话、不写日期和早晚问候"。
-4. **润色**：成稿后再走一遍 `SKILL.md` 里的「去 AI 味」规范，只改表达、不动事实和链接，删掉二元句式、废话开场、黑话大词、假深刻结尾这类东西。
-5. **配图**：GitHub 项目用官方 OG 卡片图，YouTube 用官方缩略图，下载到本地并内联为 base64（复制粘贴不丢图）。
-6. **封面与排版**：封面优先调用图像模型生成底图，再把标题压到左侧留白上；接口不可用时自动回退程序绘制（六套浅色配色 × 三种版式，按标题哈希稳定选取，不用暗色底）。HTML 正文将封面以内联图片嵌入，所有样式 inline，不依赖 `<style>`、class、JS。Markdown 引用对应封面文件。
-7. **兜底**：模型挂了 / 没配 Key → 输出规则摘录稿，并在 JSON 里标记 `degraded`，绝不断更。
+1. **抓**：GitHub Trending、Hacker News、Reddit r/programming、YouTube 技术频道（RSS + 搜索 + 可选字幕）、AI skill / MCP / 工具推荐源（GitHub topic 搜索 + 10 个 AI 工具仓库的 release 更新）、量子位、雷峰网、InfoQ、Solidot、阮一峰、少数派、小众软件、异次元、IT之家、爱范儿、快科技、蓝点网、开源中国、钛媒体、V2EX、极客公园、掘金、博客园、SegmentFault、美团技术团队。
+2. **筛**：URL 规范化 + 标题相似度去重，按"源权重 × 热度 × 时效 × 兴趣词 × 国内相关度 × 栏目侧重"打分。候选池至少保留 35% 国内来源，GitHub / AI 工具源最多 3 条，避免整个版面被 GitHub Trending 占满。
+3. **写**：把候选喂给任意 OpenAI 兼容接口，要求输出严格 JSON：标题、摘要、导语、5 条正文（160–220 字）、每条一句点评、一条「国内影响」（能不能用、有没有国产替代、价格/网络/中文支持）、结尾互动。周一/周三/周五会带上对应栏目的选题侧重。
+4. **核对**：成稿后检查型号、版本、百分比、star 数等硬信息，候选里没有依据的句子会被删掉；GitHub 条目的 star 和今日新增直接用接口数据覆盖。可用 `NEWS_STRICT_FACTS=0` 关闭。
+5. **润色**：再走一遍 `SKILL.md` 里的「去 AI 味」规范，只改表达、不动事实和链接，删掉二元句式、废话开场、黑话大词、假深刻结尾这类东西。
+6. **合规**：自动替换「科学上网/翻墙」等说法，检查广告法极限词、未证实负面断言、政治/金融/医疗高风险词，并在文首标注「AI 辅助生成」。命中项写入 JSON 的 `review_flags`，发布前扫一眼。
+7. **配图**：GitHub 项目用官方 OG 卡片图，YouTube 用官方缩略图，下载后压到宽 1080、JPEG q82 再内联为 base64（复制粘贴不丢图，HTML 也不会太大）。
+8. **封面与排版**：封面按视频封面做——优先让图像模型生成与当期选题相关的整幅底图，左侧铺一层半透明浅色纸面，再压一句 4–10 字、最多两行的大字标题，只保留栏目和账号名。封面统一浅色（不用暗底，信息流里更耐看）；接口不可用时自动回退程序绘制（浅色纸面 + 同一套大字版式）。HTML 正文所有样式 inline，不依赖 `<style>`、class、JS。
+9. **兜底**：模型挂了 / 没配 Key → 输出规则摘录稿，并在 JSON 里标记 `degraded`，绝不断更。
 
 ## 快速开始（本机）
 
@@ -78,6 +81,27 @@ Windows 下也可以直接双击 `run.bat`。
 因为图片是 base64 内联的，粘贴时会一并带过去；如果个别图片没过去，从 `images/2026-12-08/` 里手动上传即可。
 `output/2026-12-08.md` 是同一篇的 Markdown 版，方便复制到其他平台。
 
+## 栏目切换（按星期）
+
+出稿日期决定栏目，不用改配置：
+
+| 星期 | 栏目 | 选题侧重 |
+| --- | --- | --- |
+| 周一 | AI 周报 | 大模型、Agent、AI 工具、开源模型 |
+| 周三 | 开源项目 | GitHub 新项目、重要 release、国产/企业开源 |
+| 周五 | 装机与工具 | 系统、硬件、效率工具、免费软件、NAS/软路由 |
+| 其他 | 技术精选 | 综合，按影响面和可操作性挑 |
+
+想临时覆盖：
+
+```bash
+python main.py --date 2026-12-09 --theme diy   # 强制按装机栏目出稿
+python main.py --theme general                 # 强制综合
+python main.py --theme auto                    # 默认，按星期
+```
+
+栏目只影响候选排序和提示词里的选题侧重，不会硬凑条数；当天某类新闻太少时，模型会从其他分类补。
+
 ## 常用参数
 
 ```bash
@@ -86,6 +110,7 @@ python main.py --mock                # 不调模型
 python main.py --no-images           # 不下载配图
 python main.py --no-youtube          # 跳过 YouTube
 python main.py --no-deai             # 跳过去 AI 味润色
+python main.py --theme diy           # 强制栏目：auto/general/ai/opensource/diy
 python main.py --top 8 --pool 40     # 8 条正文 / 候选池 40 条
 ```
 
@@ -105,6 +130,8 @@ python main.py --top 8 --pool 40     # 8 条正文 / 候选池 40 条
 | `NEWS_MAX_AGE_HOURS` | 48 | 只收最近这些小时的新闻 |
 | `NEWS_EMBED_IMAGES` | 1 | 图片内联 base64 |
 | `NEWS_DEAI_PASS` | 1 | 成稿后跑一遍去 AI 味润色 |
+| `NEWS_STRICT_FACTS` | 1 | 严格核对型号/数字，删掉候选里没有依据的句子 |
+| `NEWS_THEME` | 空 | 强制栏目：`auto` / `general` / `ai` / `opensource` / `diy` |
 | `YOUTUBE_ENABLED` | 1 | 是否抓 YouTube |
 | `YOUTUBE_TRANSCRIPT` | 1 | 是否尝试解析字幕 |
 | `YOUTUBE_TRANSCRIPT_LIMIT` | 4 | 最多给几条视频取字幕 |
@@ -118,11 +145,20 @@ python main.py --top 8 --pool 40     # 8 条正文 / 候选池 40 条
 - 成稿后再用完整 `SKILL.md` 跑一遍润色，只改表达、不改事实和链接，长度限制在原文 ±20%。
 - 直接改 `SKILL.md` 就会生效，不用改代码；不想润色可以设 `NEWS_DEAI_PASS=0` 或加 `--no-deai`。
 
+## 合规与事实核对
+
+- 文首和 Markdown 会带「AI 辅助生成 · 信息来自公开来源」，JSON 里 `aigc: true`。
+- `wn/factcheck.py` 会检查型号、版本、百分比、star 等硬信息；严格模式下，含无依据断言的句子会被删掉，删空了就用原文摘要兜底。
+- `wn/compliance.py` 会替换「科学上网/翻墙/梯子」和部分营销腔，检查广告法极限词、未经证实的负面断言、政治/金融/医疗高风险词。命中项写入 JSON 的 `review_flags`，不会自动发布。
+- 账号定位建议：写「技术资讯/产品观察/工具推荐」，不碰时政、社会、军事、荐股；涉及金融内容时在文末加「不构成投资建议」。
+- AI 封面提示词已加 `no maps / no flags / no political symbols / no celebrities`，降低图片合规风险。
+
 ## 新闻源与扩展
 
-- RSS 源、分类、权重：`wn/sources.py` 的 `FEEDS`。加一行 `Feed("名字", "rss 地址", "分类", 权重, 条数)` 即可。
+- RSS 源、分类、权重：`wn/sources.py` 的 `FEEDS`。加一行 `Feed("名字", "rss 地址", "分类", 权重, 条数)` 即可；国内源默认 `domestic=True`，用于候选池的国内占比。
 - AI skill / 工具推荐源：`wn/aiskills.py`。上面是 GitHub topic 搜索（MCP、ai-agents、agent-skills、llm-apps、ai-tools），下面是 AI 工具仓库的 release 订阅；会自动跳过最近 3 天已经推荐过的条目。它和别的源一样进候选池，用不用由模型判断。
 - YouTube 频道：`wn/youtube.py` 的 `CHANNELS`，用 `@handle` 写，运行时自动解析 channel_id 并缓存到 `.state/`。
+- 栏目：`wn/themes.py`。周一/周三/周五的栏目名、分类、关键词和提示词都在这里，改这一个文件就能调栏目。
 - 分类固定 8 个（AI、开源/编程、软件/效率、数码/硬件、系统/装机、安全、科技/商业、极客），颜色在 `CATEGORY_COLORS`。
 - 想调节"更偏 Java / 更偏装机"，改 `wn/rank.py` 的 `INTERESTS` 关键词和 `SOURCE_WEIGHT`。
 
@@ -142,10 +178,13 @@ wn/
   fetch.py               RSS + GitHub + HN + Reddit
   aiskills.py            AI skill / MCP / 工具推荐源
   youtube.py             YouTube 频道 / 搜索 / 字幕
-  rank.py                去重、打分、分类配额
+  rank.py                去重、打分、国内占比、栏目配额
+  themes.py              周一 AI / 周三开源 / 周五装机栏目
   ai.py                  提示词、模型调用、JSON 校验、去 AI 味润色
+  factcheck.py           型号/版本/数字事实核对
+  compliance.py          AI 标识、广告法、敏感表述检查
   style.py               去 AI 味规范加载
-  images.py              新闻 OG 图 / 缩略图下载与内联
+  images.py              新闻 OG 图 / 缩略图下载、压缩与内联
   cover.py               封面图：AI 出底图 + 程序绘制兜底
   render.py              公众号 HTML / Markdown / 归档页
   common.py              HTTP、清洗、URL 规范化

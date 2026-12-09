@@ -11,6 +11,7 @@ class Feed:
     category: str
     weight: float = 1.0
     limit: int = 10
+    domestic: bool = True
 
 
 # 分类统一到下面这组，渲染时按分类上色
@@ -58,6 +59,12 @@ FEEDS: tuple[Feed, ...] = (
     Feed("蓝点网", "https://www.landiannews.com/feed", "系统/装机", 1.00, 8),
     # 商业视角
     Feed("钛媒体", "https://www.tmtpost.com/rss.xml", "科技/商业", 0.95, 6),
+    # 国内科技媒体 / 社区 / 大厂技术博客（只用实测可用的 RSS）
+    Feed("极客公园", "https://www.geekpark.net/rss", "数码/硬件", 1.00, 8),
+    Feed("掘金", "https://juejin.cn/rss", "开源/编程", 1.00, 10),
+    Feed("博客园", "https://feed.cnblogs.com/blog/sitehome/rss", "开源/编程", 0.95, 10),
+    Feed("SegmentFault", "https://segmentfault.com/feeds", "开源/编程", 0.95, 8),
+    Feed("美团技术团队", "https://tech.meituan.com/feed/", "开源/编程", 1.10, 6),
 )
 
 # 无 RSS 的源，单独抓

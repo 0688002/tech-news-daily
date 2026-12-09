@@ -35,10 +35,10 @@ def _stars(n) -> str:
         value = int(n)
     except (TypeError, ValueError):
         return ""
-    if value >= 10000:
-        return f"{value / 1000:.1f}k"
-    if value >= 1000:
-        return f"{value / 1000:.1f}k"
+    if value >= 100_000_000:
+        return f"{value / 100_000_000:.1f} 亿"
+    if value >= 10_000:
+        return f"{value / 10_000:.1f} 万"
     return str(value)
 
 
@@ -119,6 +119,16 @@ def _item_block(item: dict, idx: int) -> str:
             f"<span style=\"color:{ACCENT};font-weight:600;margin-right:7px;\">点评</span>{esc(insight)}</p></div>"
         )
 
+    cn_impact = item.get("cn_impact") or ""
+    cn_html = ""
+    if cn_impact:
+        cn_html = (
+            f"<p style=\"margin:0 0 14px;padding:10px 12px;background:#f2f6fb;"
+            f"border-radius:4px;font-size:14px;line-height:1.8;color:#3f4a5a;\">"
+            f"<span style=\"color:#1d4ed8;font-weight:600;margin-right:7px;\">国内</span>"
+            f"{esc(cn_impact)}</p>"
+        )
+
     return f"""
 <section style="margin:24px 18px 0;padding:22px 20px 20px;background:{PAPER};border:1px solid {HAIR};border-radius:10px;">
   <p style="margin:0 0 12px;line-height:1;">
@@ -130,6 +140,7 @@ def _item_block(item: dict, idx: int) -> str:
   {meta_html}
   <p style="margin:0 0 14px;font-size:16px;line-height:1.9;color:{BODY};text-align:justify;">{esc(item.get('summary', ''))}</p>
   {insight_html}
+  {cn_html}
   {tag_html}
   <p style="margin:0;padding-top:10px;border-top:1px solid {HAIR};font-size:12px;color:#938d84;line-height:1.8;">
     来源：{esc(item.get('source', ''))}
@@ -171,6 +182,17 @@ def build_html(article: dict, date_str: str, settings, cover_src: str = "") -> s
             f'<h1 style="margin:0 0 18px;font-size:26px;line-height:1.5;'
             f'font-weight:700;color:{INK};letter-spacing:0.3px;">{esc(title)}</h1>'
         )
+    theme = article.get("theme") or ""
+    theme_html = ""
+    if theme and theme != "技术精选":
+        theme_html = (
+            f'<p style="margin:0 0 10px;font-size:12px;letter-spacing:2px;'
+            f'color:{ACCENT};font-weight:600;">{esc(theme)}</p>'
+        )
+    aigc_html = (
+        f'<p style="margin:12px 0 0;font-size:12px;line-height:1.8;color:#a39c93;">'
+        f'{esc(article.get("ai_label") or "AI 辅助生成 · 信息来自公开来源")}</p>'
+    )
     items_html = "\n".join(_item_block(item, idx) for idx, item in enumerate(article.get("items", []), 1))
 
     closing = article.get("closing") or ""
@@ -202,9 +224,11 @@ def build_html(article: dict, date_str: str, settings, cover_src: str = "") -> s
 <div id="wx-article" style="max-width:677px;margin:0 auto;background:{PAPER};font-family:{FONT};color:{BODY};-webkit-font-smoothing:antialiased;">
   {cover_html}
   <section style="padding:28px 26px 0;">
+    {theme_html}
     {title_html}
     <p style="margin:0;font-size:16px;line-height:1.9;color:#4b463d;text-align:justify;">{esc(intro)}</p>
     {digest_html}
+    {aigc_html}
   </section>
   {_toc(article)}
 
@@ -229,10 +253,14 @@ def build_markdown(article: dict, date_str: str, cover_path: str = "") -> str:
     lines = []
     if cover_path:
         lines.extend([f"![技术精选封面]({cover_path})", ""])
+    theme = article.get("theme") or ""
+    lines.extend([f"# {article.get('title', '技术精选')}", ""])
+    if theme and theme != "技术精选":
+        lines.extend([f"> 栏目：{theme}", ""])
     lines.extend([
-        f"# {article.get('title', '技术精选')}",
-        "",
         f"> {article.get('digest', '')}",
+        "",
+        f"> {article.get('ai_label') or 'AI 辅助生成 · 信息来自公开来源'}",
         "",
         "---",
         "",
@@ -252,6 +280,8 @@ def build_markdown(article: dict, date_str: str, cover_path: str = "") -> str:
         lines.append(item.get("summary", ""))
         if item.get("insight"):
             lines.extend(["", f"> **点评**　{item['insight']}"])
+        if item.get("cn_impact"):
+            lines.extend(["", f"> **国内**　{item['cn_impact']}"])
         lines.extend(["", f"原文：[查看来源]({item.get('url', '')})", "", "---", ""])
     if article.get("closing"):
         lines.extend(["## 写在最后", "", article["closing"], ""])
@@ -263,7 +293,7 @@ def build_index(entries: list[dict]) -> str:
     for entry in entries:
         rows.append(
             f"""<a href="{esc(entry['file'])}" style="display:block;text-decoration:none;padding:18px 20px;margin:0 0 12px;background:#fffdf8;border:1px solid #e9e4da;">
-  <p style="margin:0 0 6px;font-size:12px;color:#8b8479;font-family:Menlo,Consolas,monospace;">{esc(entry['date'])}</p>
+  <p style="margin:0 0 6px;font-size:12px;color:#8b8479;font-family:Menlo,Consolas,monospace;">{esc(entry['date'])}{(' · ' + esc(entry['theme'])) if entry.get('theme') else ''}</p>
   <p style="margin:0 0 6px;font-size:17px;font-weight:700;color:#16181d;line-height:1.5;">{esc(entry['title'])}</p>
   <p style="margin:0;font-size:13px;color:#6b6253;line-height:1.7;">{esc(truncate(entry.get('digest', ''), 70))}</p>
 </a>"""

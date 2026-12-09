@@ -19,6 +19,7 @@ from wn import ai, fetch, images, rank, render, youtube
 from wn.common import log, today_cst
 from wn.config import IMAGE_DIR, OUTPUT_DIR, load_settings
 from wn.cover import create_ai_cover, create_cover
+from wn.themes import THEME_KEYS, theme_by_key, theme_for
 
 
 def parse_args() -> argparse.Namespace:
@@ -28,6 +29,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--no-images", action="store_true", help="跳过配图下载")
     parser.add_argument("--no-youtube", action="store_true", help="跳过 YouTube")
     parser.add_argument("--no-deai", action="store_true", help="跳过去 AI 味润色")
+    parser.add_argument(
+        "--theme",
+        default="auto",
+        choices=THEME_KEYS,
+        help="栏目：auto 按星期（周一 AI / 周三开源 / 周五装机），也可强制指定",
+    )
     parser.add_argument("--top", type=int, default=0, help="文章条数，默认 5")
     parser.add_argument("--pool", type=int, default=0, help="候选池大小，默认 30")
     parser.add_argument("--quiet", action="store_true", help="减少日志")
@@ -48,6 +55,7 @@ def build_index() -> None:
         entries.append(
             {
                 "date": data.get("date", path.stem),
+                "theme": data.get("theme") or data.get("article", {}).get("theme", ""),
                 "title": data.get("article", {}).get("title", path.stem),
                 "digest": data.get("article", {}).get("digest", ""),
                 "file": f"{data.get('date', path.stem)}.html",
@@ -83,6 +91,10 @@ def main() -> int:
         log(f"日期格式不对：{settings.date}，应为 YYYY-MM-DD")
         return 2
 
+    theme_key = args.theme if args.theme != "auto" else (settings.theme_key or "auto")
+    theme = theme_by_key(theme_key) or theme_for(settings.date)
+    log(f"栏目：{theme.name}")
+
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     IMAGE_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -107,19 +119,21 @@ def main() -> int:
         return 1
 
     # 2. 排序 + 字幕增强 + 再排序
-    pool = rank.select_candidates(items, settings.candidate_pool * 2)
+    pool = rank.select_candidates(items, settings.candidate_pool * 2, theme=theme)
     if settings.youtube_enabled and settings.youtube_transcript:
         youtube.enrich_transcripts(
             [c for c in pool if (c.get("extra") or {}).get("video_id")],
             limit=settings.youtube_transcript_limit,
         )
-    candidates = rank.select_candidates(pool, settings.candidate_pool)
+    candidates = rank.select_candidates(pool, settings.candidate_pool, theme=theme)
     log(f"候选池 {len(candidates)} 条")
 
     # 3. AI 写作
     log("AI 精编 ...")
-    article = ai.write_article(settings, candidates, settings.date)
+    article = ai.write_article(settings, candidates, settings.date, theme=theme)
     article["date"] = settings.date
+    article["theme"] = article.get("theme") or theme.name
+    article["theme_key"] = article.get("theme_key") or theme.key
 
     # 4. 配图
     if settings.images_enabled:
@@ -143,7 +157,7 @@ def main() -> int:
             log(f"[提示] AI 封面失败，回退程序封面: {type(exc).__name__}: {exc}")
     try:
         if not made:
-            create_cover(article, cover_path)
+            create_cover(article, cover_path, settings.account_name)
             made = True
             log(f"封面图: 程序生成（{cover_path.stat().st_size / 1024:.0f} KB）")
         (OUTPUT_DIR / "new-cover.png").write_bytes(cover_path.read_bytes())
@@ -163,9 +177,13 @@ def main() -> int:
     slim = {
         "kind": "article",
         "date": settings.date,
+        "theme": article.get("theme"),
+        "theme_key": article.get("theme_key"),
         "cover": cover_name,
         "generated_at": datetime.now().isoformat(timespec="seconds"),
         "degraded": bool(article.get("degraded")),
+        "aigc": bool(article.get("aigc", True)),
+        "review_flags": article.get("review_flags") or [],
         "sources": stats,
         "article": {
             **article,
