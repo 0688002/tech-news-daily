@@ -119,15 +119,6 @@ def _item_block(item: dict, idx: int) -> str:
             f"<span style=\"color:{ACCENT};font-weight:600;margin-right:7px;\">点评</span>{esc(insight)}</p></div>"
         )
 
-    cn_impact = item.get("cn_impact") or ""
-    cn_html = ""
-    if cn_impact:
-        cn_html = (
-            f"<p style=\"margin:0 0 14px;padding:10px 12px;background:#f2f6fb;"
-            f"border-radius:4px;font-size:14px;line-height:1.8;color:#3f4a5a;\">"
-            f"{esc(cn_impact)}</p>"
-        )
-
     return f"""
 <section style="margin:24px 18px 0;padding:22px 20px 20px;background:{PAPER};border:1px solid {HAIR};border-radius:10px;">
   <p style="margin:0 0 12px;line-height:1;">
@@ -139,7 +130,6 @@ def _item_block(item: dict, idx: int) -> str:
   {meta_html}
   <p style="margin:0 0 14px;font-size:16px;line-height:1.9;color:{BODY};text-align:justify;">{esc(item.get('summary', ''))}</p>
   {insight_html}
-  {cn_html}
   {tag_html}
   <p style="margin:0;padding-top:10px;border-top:1px solid {HAIR};font-size:12px;color:#938d84;line-height:1.8;">
     来源：{esc(item.get('source', ''))}
@@ -255,8 +245,6 @@ def build_markdown(article: dict, date_str: str, cover_path: str = "") -> str:
         lines.append(item.get("summary", ""))
         if item.get("insight"):
             lines.extend(["", f"> **点评**　{item['insight']}"])
-        if item.get("cn_impact"):
-            lines.extend(["", f"> {item['cn_impact']}"])
         lines.extend(["", f"原文：[查看来源]({item.get('url', '')})", "", "---", ""])
     if article.get("closing"):
         lines.extend(["## 写在最后", "", article["closing"], ""])
