@@ -77,9 +77,9 @@ def _font(size: int, bold: bool = False):
     return None
 
 
-_PUNCT_RE = re.compile(r"[，。！？；：、,.!?;:（）()【】\[\]「」『』“”‘’\"'·|/\\]+")
-_CLAUSE_RE = re.compile(r"[，。！？；：、,.!?;:（(【\[「『|·]+")
-_SPLIT_RE = re.compile(r"[\s，。！？；：、,.!?;:（）()【】\[\]「」『』“”‘’\"'·|/\\]+")
+_CJK_PUNCT_RE = re.compile(r"[，。！？；：、（）()【】\[\]「」『』“”‘’\"'·|/\\]+")
+_CLAUSE_RE = re.compile(r"[，。！？；：、（(【\[「『|·]+")
+_SPLIT_RE = re.compile(r"\s+")
 
 
 def _seed(article: dict) -> int:
@@ -87,9 +87,23 @@ def _seed(article: dict) -> int:
     return sum((i + 1) * ord(char) for i, char in enumerate(title))
 
 
-def _clean_hook(text: str, limit: int = 14) -> str:
-    text = re.sub(r"\s+", " ", _PUNCT_RE.sub(" ", str(text or ""))).strip()
-    return text[:limit].strip()
+def _clean_text(text: str) -> str:
+    """去掉中文标点和省略号，但保留 2.5、Claude-4 这类词内部的 . 和 -。"""
+    text = str(text or "")
+    text = re.sub(r"…+|\.{2,}", " ", text)
+    text = _CJK_PUNCT_RE.sub(" ", text)
+    text = re.sub(r"(?<![A-Za-z0-9])[.\-]+(?![A-Za-z0-9])", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _clean_hook(text: str, limit: int = 18) -> str:
+    text = _clean_text(text)
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    if " " in cut:
+        cut = cut[: cut.rfind(" ")]
+    return cut.strip()
 
 
 def _hook(article: dict) -> str:
@@ -106,14 +120,26 @@ def _hook(article: dict) -> str:
     return _clean_hook(min(parts, key=len) if parts else title, 16)
 
 
+def _merge_split_word(lines: list[str]) -> list[str]:
+    """只合并明显被切断的词：首行以 - . _ 结尾，或次行以 . 开头。"""
+    if len(lines) != 2:
+        return lines
+    left, right = lines
+    broken_tail = re.search(r"[-._]$", left) is not None
+    broken_head = right.startswith((".", "-", "_"))
+    if (broken_tail and re.match(r"[A-Za-z0-9]", right)) or (broken_head and re.search(r"[A-Za-z0-9]$", left)):
+        return [f"{left}{right}"]
+    return lines
+
+
 def _title_lines(article: dict) -> list[str]:
     """标题按整词/短语分行，最多两行；绝不把同一个词拆到两行。"""
     raw = article.get("cover_lines")
     lines: list[str] = []
     if isinstance(raw, (list, tuple)):
         for part in raw:
-            text = _clean_hook(part, 12)
-            if text:
+            text = _clean_hook(part, 18)
+            if text and "…" not in str(part):
                 lines.append(text)
             if len(lines) == 2:
                 break
@@ -129,13 +155,13 @@ def _title_lines(article: dict) -> list[str]:
         else:
             lines = [hook]
 
-    lines = [line for line in lines if line]
+    lines = _merge_split_word([line for line in lines if line])
     return lines[:2] or ["技术精选"]
 
 
 def _fit_size(lines: list[str], draw, max_width: int, max_height: int):
     """整行放得下就行，不再在字中间折行。"""
-    for size in range(156, 59, -4):
+    for size in range(132, 47, -4):
         font = _font(size, bold=True)
         if not font:
             continue
@@ -144,71 +170,85 @@ def _fit_size(lines: list[str], draw, max_width: int, max_height: int):
             continue
         if max(draw.textlength(line, font=font) for line in lines) <= max_width:
             return font, line_h
-    font = _font(60, bold=True)
+    font = _font(48, bold=True)
     if not font:
         return None, 0
-    return font, int(60 * 1.16)
+    return font, int(48 * 1.16)
 
 
 def _text_style(image: Image.Image):
-    """按底图亮度选字色：亮底用墨色，暗底用白色，保证对比。"""
-    sample = image.convert("L").crop((0, 0, WIDTH, int(HEIGHT * 0.62))).resize((1, 1))
+    """按「文字所在区域」的亮度选字色：亮底用墨色，暗底用白色，保证对比。"""
+    sample = image.convert("L").crop((0, 0, int(WIDTH * 0.62), HEIGHT)).resize((1, 1))
     if sample.getpixel((0, 0)) >= 148:
         return INK, (255, 255, 255)
     return (255, 255, 255), (12, 16, 24)
 
 
 def _shadowed_text(draw, xy, text: str, font, fill, halo) -> None:
-    """同一行同一种颜色，外面加描边和投影，保证压在任何底图上都读得清。"""
+    """同一行同一种颜色；墨色字少加描边、白色字加暗描边，避免贴纸感。"""
     x, y = xy
-    draw.text((x + 5, y + 7), text, font=font, fill=(6, 9, 14, 70),
-              stroke_width=6, stroke_fill=(6, 9, 14, 70))
-    draw.text((x, y), text, font=font, fill=fill, stroke_width=6, stroke_fill=halo)
+    if fill == INK:
+        draw.text((x + 3, y + 4), text, font=font, fill=(20, 24, 32, 60))
+        draw.text((x, y), text, font=font, fill=fill)
+    else:
+        draw.text((x + 4, y + 6), text, font=font, fill=(6, 9, 14, 90),
+                  stroke_width=5, stroke_fill=(6, 9, 14, 90))
+        draw.text((x, y), text, font=font, fill=fill, stroke_width=5, stroke_fill=halo)
 
 
 def _draw_text_block(image: Image.Image, article: dict, accent, brand: str) -> None:
-    """栏目色块 + 横跨画面的粗体标题 + 底部署名胶囊。"""
+    """左上栏目色块 + 右上账号胶囊（两者对称）+ 粗体大标题。"""
     draw = ImageDraw.Draw(image)
     text_fill, halo = _text_style(image)
     x = 64
     theme = str(article.get("theme") or "技术精选")
+    top = 52
+    pill_h = 44
 
     kicker_font = _font(28, bold=True)
     if kicker_font:
-        text_w = draw.textlength(theme, font=kicker_font)
-        top = 52
+        bbox = draw.textbbox((0, 0), theme, font=kicker_font)
+        text_w = bbox[2] - bbox[0]
+        text_h = bbox[3] - bbox[1]
         draw.rounded_rectangle(
-            (x, top, x + text_w + 40, top + 44), radius=22, fill=(*accent, 255)
+            (x, top, x + text_w + 40, top + pill_h), radius=pill_h // 2, fill=(*accent, 255)
         )
-        draw.text((x + 20, top + 8), theme, font=kicker_font, fill=(255, 255, 255))
+        draw.text(
+            (x + 20 - bbox[0], top + (pill_h - text_h) / 2 - bbox[1]),
+            theme, font=kicker_font, fill=(255, 255, 255),
+        )
 
     lines = _title_lines(article)
-    font, line_h = _fit_size(lines, draw, WIDTH - x * 2, 300)
+    font, line_h = _fit_size(lines, draw, 660, 280)
     if font:
         block_h = line_h * len(lines)
-        y = 126 + max(0, (300 - block_h) // 2)
+        y = 116 + max(0, (280 - block_h) // 2)
         for line in lines:
             # 每行一个完整短语，整行只用一种颜色
             _shadowed_text(draw, (x, y), line, font, text_fill, halo)
             y += line_h
-        bar_y = y + 14
-        draw.rounded_rectangle((x, bar_y, x + 130, bar_y + 14), radius=7, fill=(*accent, 255))
-        draw.rounded_rectangle((x + 144, bar_y + 5, x + 214, bar_y + 9), radius=2,
-                               fill=(*text_fill, 130))
 
-    foot_font = _font(23, bold=True)
-    if foot_font:
+    brand_font = _font(28, bold=True)
+    if brand_font:
         label = brand or BRAND
-        text_w = draw.textlength(label, font=foot_font)
-        ph = 50
-        py = HEIGHT - 100
+        bbox = draw.textbbox((0, 0), label, font=brand_font)
+        text_w = bbox[2] - bbox[0]
+        text_h = bbox[3] - bbox[1]
+        pad_l, gap, pad_r, dot = 20, 12, 20, 14
+        pill_w = pad_l + dot + gap + text_w + pad_r
+        right = WIDTH - x
+        left = right - pill_w
         draw.rounded_rectangle(
-            (x, py, x + text_w + 66, py + ph), radius=ph // 2,
-            fill=(255, 255, 255, 236), outline=(*accent, 190), width=2,
+            (left, top, right, top + pill_h), radius=pill_h // 2,
+            fill=(255, 255, 255, 240), outline=(*accent, 190), width=2,
         )
-        dot_y = py + ph // 2
-        draw.ellipse((x + 20, dot_y - 7, x + 34, dot_y + 7), fill=(*accent, 255))
-        draw.text((x + 46, py + 10), label, font=foot_font, fill=INK)
+        dot_cy = top + pill_h // 2
+        draw.ellipse((left + pad_l, dot_cy - dot // 2, left + pad_l + dot, dot_cy + dot // 2),
+                     fill=(*accent, 255))
+        draw.text(
+            (left + pad_l + dot + gap - bbox[0], top + (pill_h - text_h) / 2 - bbox[1]),
+            label, font=brand_font, fill=INK,
+        )
 
 
 def _poster_bg(pal, seed: int) -> Image.Image:
@@ -289,8 +329,10 @@ def _build_prompt(article: dict) -> str:
         "not generic abstract shapes. "
         "Bright, high-key, colorful lighting with clean vivid saturated colors and crisp details; "
         "cinematic 3D render or editorial photo-illustration. "
-        "Composition: one big hero subject slightly right of center, filling the lower two-thirds; "
-        "keep the upper third bright, clean and airy so a headline can span the full width. "
+        "Composition: one big hero subject fully inside the right 40% of the frame, "
+        "with clear empty space around it; the left 55% must stay clean and uncluttered "
+        "(soft gradient and simple abstract shapes only) so a large headline can sit there "
+        "without covering the subject. "
         "Absolutely no black or very dark background, no heavy shadows. "
         "Absolutely no text, no words, no letters, no typography, no captions, no labels, "
         "no watermark, no logo, no people faces, no celebrities, no politicians, "

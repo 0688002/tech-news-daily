@@ -33,7 +33,7 @@ SYSTEM_PROMPT = """你是一家科技公众号的主编。读者画像：25-40 �
 8. 语气：懂行的朋友聊天，不端着，不吹不黑。
 9. 整篇读起来不分早晚：导语、结尾、点评里都不要写"早上好""晚上好""今天""今日""每天""每日""昨日""本周"这类时间标记，也不要写具体日期和星期。读者可能是几天后才点开。
 10. 候选标注「地区=国内」的国内消息，在影响面相近时优先选；GitHub Trending 和 AI 工具源加起来最多选 2 条。每条尽量写一句对国内开发者的影响（cn_impact），没有依据就写"暂无国内信息"，不要编造国内可用性。
-11. cover_lines 是封面上那两行大字：第一行放主体（如产品名/公司名），第二行放动作或卖点；每行必须是完整的词或短语，不能把同一个词（尤其是英文单词、型号、品牌名）拆到两行。整段不超过 12 字，只输出 1-2 行。
+11. cover_lines 是封面上那两行大字：第一行放主体（如产品名/公司名），第二行放动作或卖点；每行必须是完整的词或短语，不能把同一个词（尤其是英文单词、型号、品牌名）拆到两行。严禁用省略号缩写产品名或型号（不要写 LongCat-2…），名字长就整行保留。只输出 1-2 行。
 
 {theme_block}
 
@@ -197,15 +197,15 @@ def _normalize(raw: dict, candidates: list[dict], settings: Settings) -> dict:
         "digest": truncate(raw.get("digest") or raw.get("intro") or "", 140),
         "intro": truncate(raw.get("intro") or "", 400),
         "cover_tag": truncate(raw.get("cover_tag") or "", 24),
-        "cover_text": truncate(raw.get("cover_text") or "", 14),
+        "cover_text": truncate(raw.get("cover_text") or "", 24),
         "cover_lines": [
-            truncate(str(line).strip(), 12)
+            truncate(str(line).strip(), 18)
             for line in (
                 raw.get("cover_lines")
                 if isinstance(raw.get("cover_lines"), (list, tuple))
                 else []
             )
-            if str(line).strip()
+            if str(line).strip() and "…" not in str(line)
         ][:2],
         "items": items,
         "closing": truncate(raw.get("closing") or "就聊到这里，评论区说说你最关心哪一条。", 300),
