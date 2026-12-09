@@ -1,79 +1,79 @@
 ![技术精选封面](new-cover.png)
 
-# 美团开源万亿参数模型，Claude 与 Knuth 对话
+# 美团开源万亿模型，蚂蚁发决策快模型，Agent工具链补齐
 
 > 栏目：开源项目
 
 ---
 
-参数规模不再是大模型竞争的唯一标准。国内厂商开始开放模型权重，工具链为AI代理做适配，学界也在重新审视人机协作的边界。
+近期大厂在Agent基础设施上动作密集。美团将1.6万亿参数模型开源，蚂蚁发布解决决策卡顿的专用模型，Cloudflare CLI也明确支持编码Agent。这批更新指向同一方向：Agent从演示走向生产，配套工具正在快速完善。
 
 ## 本期速览
 
-美团开源 1.6 万亿参数多模态模型，蚂蚁发布高速决策模型，Cloudflare CLI 拥抱 Agent。Knuth 用 Claude 编程引热议，Stanford 拆解编码 Agent 原理。
+美团LongCat-2.5开源，蚂蚁LingDT解决Agent决策慢，Cloudflare CLI适配编码Agent。大厂在Agent基础设施上动作密集，开发者可关注这些国产模型与工具。
 
 ---
 
-## 01　美团开源 LongCat-2.5，MIT 协议可商用
+## 01　美团LongCat-2.5正式开源，MIT协议免费商用
 
 `AI`　·　美团技术团队
 
-美团正式开源 LongCat-2.5，采用 MIT 协议。相比 2.0，强化了原生视觉理解与智能体编程能力。开发者无需额外授权，可直接用于推理部署与二次训练。对于想跑本地大模型或微调特定 Agent 的团队，这是个大块头。
+美团开源面向长程智能体任务的原生多模态模型LongCat-2.5，采用MIT协议，支持商用部署与二次训练。开发者可直接拉取权重进行微调或部署，适用于处理复杂视觉与逻辑推理的场景，国内团队无需额外授权即可集成。
 
-> **点评**　适合有高端算力，想微调多模态 Agent 的团队。
+> **点评**　MIT协议降低使用门槛，适合有Agent落地需求的团队直接调用。
 
 原文：[查看来源](https://tech.meituan.com/2026/11/10/Meituan-LongCat-2.5-Open-Source.html)
 
 ---
 
-## 02　Knuth 讲座：Claude 与计算机编程艺术
-
-`AI`　·　Hacker News
-
-Donald Knuth 的讲座在 Hacker News 引发 610 条讨论，热度高达 954 分。这位《计算机程序设计艺术》作者探讨 AI 对编程的影响，直言 AI 并未完全取代人类，但在特定任务上展现了惊人潜力。讲座强调算法思维在 AI 时代的重要性，提醒开发者关注计算复杂度而非仅依赖工具。对于技术宅，这是理解 AI 编程本质的必读内容。
-
-> **点评**　经典著作作者谈 AI，视角独特，适合算法爱好者。
-
-原文：[查看来源](https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end)
-
----
-
-## 03　Cloudflare CLI 1.0 发布，面向人类与 Agent
-
-`开源/编程`　·　开源中国
-
-Cloudflare官方CLI工具cf 1.0正式通用可用，成为所有项目的默认推荐。它的核心特点是“One CLI for all of Cloudflare, built for humans and coding agents”。命令设计同时照顾人类阅读和Agent解析，包含2900多条指令。使用AI Agent写代码的开发者，可以直接通过CLI调用Cloudflare服务，省掉中间的适配层。
-
-> **点评**　用 Cloudflare 服务的团队，可直接集成进 Agent 工作流。
-
-原文：[查看来源](https://www.oschina.net/news/504159/cloudflarecli-1-0-general-availability)
-
----
-
-## 04　蚂蚁发布 LingDT-Decision-Fast-1.0，加速 Agent 决策
+## 02　蚂蚁LingDT发布，解决Agent逐token生成卡顿
 
 `AI`　·　开源中国
 
-蚂蚁数科发布LingDT-Decision-Fast-1.0，专门优化Agent运行中的高频判断。传统模型逐个token生成答案，这个模型直接输出决策结果。适合工具选择、分支判断、信息抽取等任务。单次动作虽然简单，但高频调用时延迟会累积。构建复杂Agent系统的开发者用它能降低推理成本，加快响应速度。
+蚂蚁数科发布LingDT-Decision-Fast-1.0，针对Agent在工具选择和分支判断中因逐token生成导致的延迟问题。该模型基于百灵Ling构建，放弃自回归生成，直接输出决策结果以优化高频短决策场景。在复杂Agent工作流中引入此模型可显著降低链路延迟，避免在简单判断上消耗推理资源，适合对时延敏感的在线服务。
 
-> **点评**　适合高频调用决策场景，降低 Agent 运行延迟。
+> **点评**　针对决策延迟的专用模型，工程实用性强，适合高并发场景。
 
 原文：[查看来源](https://www.oschina.net/news/504162)
 
 ---
 
-## 05　Stanford 讲座：解析 SWE-agent 与 Claude Code
+## 03　Cloudflare CLI 1.0 GA，明确支持编码Agent
 
-`AI`　·　YouTube 热门
+`软件/效率`　·　开源中国
 
-讲座拆解编码Agent的工作机制，对比SWE-agent和Claude Code的架构差异。从任务分解到代码生成，再到测试反馈和迭代优化，一步步讲清楚。想自己搭编码Agent，或者想搞懂现有工具局限的开发者，这讲值得看。
+Cloudflare CLI工具cf 1.0正式发布GA版本，定位为所有Cloudflare项目的默认CLI。设计目标明确包含为人类和编码Agent构建，提供超过2900条命令接口。开发者可让Cursor或Cline等编码Agent直接通过CLI操作Cloudflare资源，如配置DNS或部署Workers。对使用Cloudflare基础设施的团队，这是一套标准化的Agent操作接口，能减少手写脚本成本并提升自动化部署稳定性。
 
-> **点评**　想搞懂编码 Agent 内部原理，看这讲就够了。
+> **点评**　Agent友好型CLI，简化Cloudflare上的自动化运维流程。
 
-原文：[查看来源](https://www.youtube.com/watch?v=kx6314HoVPI)
+原文：[查看来源](https://www.oschina.net/news/504159/cloudflarecli-1-0-general-availability)
+
+---
+
+## 04　美团AIDE实践：数据研发Agent全流程落地
+
+`AI`　·　美团技术团队
+
+美团技术团队分享AIDE数据研发Agent实践，将跨系统数据研发工作组织为面向Agent的流程。平台整合工具、规范与业务知识，支持需求澄清、方案设计、开发、测试和上线全流程。知识库语义层按业务域组织，帮助Agent理解业务并选择资产，关键决策保留人工确认，权限与安全由平台校验。这套实践展示了如何将企业内部隐性知识结构化，让Agent在真实生产环境中执行复杂任务，对国内大型互联网公司的数据工程团队有参考价值。
+
+> **点评**　企业级Agent落地案例，知识工程细节可供借鉴。
+
+原文：[查看来源](https://tech.meituan.com/2026/12/03/Agent-AIDE-in-meituan.html)
+
+---
+
+## 05　LangBot开源平台，支持微信钉钉等多端Agent
+
+`开源/编程`　·　GitHub Trending
+
+开源项目LangBot是生产级多平台智能机器人开发平台，支持Agent、知识库编排和插件系统。覆盖Discord、Slack、Telegram以及国内的微信、飞书、钉钉、QQ等主流IM平台。Python开发，累计Star数超过2万。对于需要快速搭建客服或内部工具机器人的开发者，LangBot提供现成的多通道接入能力，省去针对不同平台协议适配的麻烦，国内开发者可直接用于构建基于LLM的IM机器人。
+
+> **点评**　覆盖国产IM平台，省去协议适配工作，适合快速原型开发。
+
+原文：[查看来源](https://github.com/langbot-app/LangBot)
 
 ---
 
 ## 写在最后
 
-工具在变，但工程师的判断力没变。AI到底是替代你，还是帮你干活，看你怎么用。
+这批项目覆盖了Agent的执行与决策环节。模型更轻量，工具接口更标准，落地门槛随之降低。如果你的业务遇到决策延迟或多端适配难题，可以参考文中方案调整架构。
