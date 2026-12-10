@@ -51,7 +51,7 @@ Windows 下也可以直接双击 `run.bat`。
 
 填在 `.env` 里，或者用系统环境变量。`AI_BASE_URL` 直接填完整的 `.../chat/completions` 也可以，程序会自动去掉后缀。
 
-## 部署到 GitHub Actions（每天 6:45 自动跑，7:30 前出稿）
+## 部署到 GitHub Actions（每天北京时间 7:00 自动跑）
 
 1. 新建一个仓库（私有公开都行），把本目录推上去。
 2. 仓库 **Settings → Secrets and variables → Actions → New repository secret**，加三个：
@@ -59,17 +59,20 @@ Windows 下也可以直接双击 `run.bat`。
    - `AI_API_KEY`
    - `AI_MODEL`
 3. **Actions** 页面启用 workflow，点 `daily-wechat-news` → **Run workflow** 手动跑一次验证。
-4. 之后每天 UTC 22:45（北京时间 06:45）自动运行，留 45 分钟给 GitHub 的排队延迟。
+4. 之后每天北京时间 06:42 起自动运行，正常 07:00 前后出稿；06:42 / 06:57 / 07:12 / 07:27 共排 4 次，前一次成功出稿后，后面的自动跳过。
 
 产物会自动 commit 回仓库的 `output/` 和 `images/`，同时作为 artifact 保留 14 天。
 
-想改时间就改 `.github/workflows/daily.yml` 里的 cron（**UTC 时间**）：
+想改时间就改 `.github/workflows/daily.yml` 里的 cron，`timezone` 已设成 `Asia/Shanghai`，cron 里直接写北京时间：
 
 ```yaml
-- cron: "45 22 * * *"   # 22:45 UTC = 06:45 CST
+- cron: "42 6 * * *"      # 北京时间 06:42 主跑
+  timezone: "Asia/Shanghai"
+- cron: "27 7 * * *"      # 北京时间 07:27 最后一次补跑
+  timezone: "Asia/Shanghai"
 ```
 
-> GitHub 的定时任务高峰期可能延迟 5–20 分钟，所以没有卡在 7:00，而是提前到 6:45。若某天延迟超过 7:30，可把 cron 再提前到 `15 22 * * *`（06:15）。
+> **为什么要排 4 次**：GitHub 官方明确说 `schedule` 事件在高峰期会延迟、负载过高时队列里的运行会被直接丢弃，被丢弃的运行不会出现在 Actions 列表里。所以不能只排一个时间点，而是排一个 06:42–07:27 的窗口，每次运行先看 `output/<日期>.md` 是否已存在，有就退出。所有时间点都在 07:30 之前。
 
 ## 怎么发到公众号
 
@@ -203,7 +206,7 @@ images/                  当天新闻配图
 优先用浏览器打开本地 HTML 再复制；确认 `images/日期/` 里有文件。base64 内联在多数编辑器里可正常上传。
 
 **Q：GitHub Actions 定时没跑？**
-仓库 60 天无提交会自动停用 schedule；产物每天 commit 正好避免这个问题。另外 fork 的仓库默认不跑 schedule。
+仓库 60 天无提交会自动停用 schedule；产物每天 commit 正好避免这个问题。另外 fork 的仓库默认不跑 schedule。还有一种常见情况：GitHub 高峰期把队列里的定时运行直接丢了，Actions 列表里查不到，所以本仓库排了 06:42–07:27 共 4 次，前一次成功后续自动跳过。
 
 **Q：一次运行花多少钱？**
 30 条候选 ≈ 5k token 输入、1.5k token 输出，用 deepseek-chat 一天不到一分钱。

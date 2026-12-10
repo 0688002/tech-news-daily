@@ -2,8 +2,21 @@ name: daily-wechat-news
 
 on:
   schedule:
-    # 22:45 UTC = 北京时间 06:45，留 45 分钟给 GitHub 的排队延迟，保证 7:30 前出稿
-    - cron: "45 22 * * *"
+    # GitHub 的 schedule 事件没有准时保证：高峰期会延迟，负载过高时队列里的运行会被直接丢弃，
+    # 而且被丢弃的运行不会出现在 Actions 列表里，看起来就像"根本没执行"。
+    # 所以这里排成「主跑 + 多次补跑」：所有时间点都在北京时间 07:30 之前，最后不晚于 07:27。
+    # 每次运行先检查当天稿件是否已生成，有就直接退出，不会重复出稿。
+    # timezone 用 IANA 时区名，cron 直接写北京时间，不用自己换算 UTC。
+    # 主跑：北京时间 06:42（错开整点高峰），正常 07:00 前后出稿
+    - cron: "42 6 * * *"
+      timezone: "Asia/Shanghai"
+    # 补跑：主跑被延迟或丢弃时兜底，15 分钟一次，最晚 07:27
+    - cron: "57 6 * * *"
+      timezone: "Asia/Shanghai"
+    - cron: "12 7 * * *"
+      timezone: "Asia/Shanghai"
+    - cron: "27 7 * * *"
+      timezone: "Asia/Shanghai"
   workflow_dispatch:
     inputs:
       date:
@@ -42,7 +55,22 @@ jobs:
           pip install -r requirements.txt
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
 
+      - name: 计算日期并判断是否跳过
+        id: plan
+        run: |
+          DATE="${{ github.event.inputs.date }}"
+          if [ -z "$DATE" ]; then DATE=$(TZ=Asia/Shanghai date +%F); fi
+          echo "date=$DATE" >> "$GITHUB_OUTPUT"
+          SKIP=false
+          # 定时任务（含补跑）只要当天稿件已经在仓库里，就直接跳过，避免重复生成
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "output/$DATE.md" ]; then
+            echo "output/$DATE.md 已存在，本次跳过"
+            SKIP=true
+          fi
+          echo "skip=$SKIP" >> "$GITHUB_OUTPUT"
+
       - name: 生成稿件
+        if: steps.plan.outputs.skip != 'true'
         env:
           AI_BASE_URL: ${{ secrets.AI_BASE_URL }}
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
@@ -54,12 +82,10 @@ jobs:
           YOUTUBE_TRANSCRIPT: "1"
           WX_ACCOUNT_NAME: "柠萌博客"
         run: |
-          DATE="${{ github.event.inputs.date }}"
-          if [ -z "$DATE" ]; then DATE=$(TZ=Asia/Shanghai date +%F); fi
           FLAGS=""
           if [ "${{ github.event.inputs.mock }}" = "true" ]; then FLAGS="--mock"; fi
-          echo "生成 $DATE"
-          python main.py --date "$DATE" $FLAGS
+          echo "生成 ${{ steps.plan.outputs.date }}"
+          python main.py --date "${{ steps.plan.outputs.date }}" $FLAGS
 
       - name: 提交产物
         if: success()
