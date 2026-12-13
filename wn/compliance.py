@@ -29,6 +29,19 @@ REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ("yyds", "很强"),
     ("家人们", "大家"),
     ("谁懂啊", ""),
+    # 指代本期的说法：读者几天后才点开，也不要在正文里数条数
+    ("这几条新闻", ""),
+    ("这批新闻", ""),
+    ("这批消息", ""),
+    ("这几条消息", ""),
+    ("这些消息", ""),
+    ("这些动态", ""),
+    ("本期新闻", ""),
+    # 时间标记（正文里一律不出现「今天/今日」）
+    ("今日", "近日"),
+    ("今天", "近期"),
+    ("昨日", "前一日"),
+    ("昨天", "前一日"),
 )
 
 AD_LAW_PATTERNS: tuple[tuple[str, str], ...] = (
@@ -68,9 +81,21 @@ def sanitize_article(article: dict) -> list[str]:
         for old, new in REPLACEMENTS:
             if old in text:
                 text = text.replace(old, new)
+        text = re.sub(r"^[，、；：\s]+", "", text)
+        text = re.sub(r"[，、；：]{2,}", "，", text)
         if text != original:
             obj[field] = re.sub(r"\s{2,}", " ", text).strip()
             notes.append(f"{field}：已清理网络/营销腔")
+    lines = article.get("cover_lines")
+    if isinstance(lines, (list, tuple)):
+        cleaned = []
+        for line in lines:
+            text = str(line)
+            for old, new in REPLACEMENTS:
+                text = text.replace(old, new)
+            cleaned.append(text)
+        if list(lines) != cleaned:
+            article["cover_lines"] = cleaned
     return notes
 
 

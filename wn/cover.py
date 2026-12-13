@@ -1,8 +1,8 @@
 """为每日精选稿生成封面：优先 AI 出图，失败时用 Pillow 程序绘制。
 
 版式：白色纸面打底，右上角 / 右下角用极淡的品牌色光带和细线做层次，
-左上角放栏目色块（字号放大），超粗大字标题压在左侧并留白，底部只留日期。
-硬性规则：不用黑底，不出现「N 条精选」这类条数文案，标题不拆词、不越界，
+左上角放栏目色块（字号放大），超粗大字标题压在左侧并留白，底部留白。
+硬性规则：不用黑底，不出现条数文案，不放日期和小横线，标题不拆词、不越界，
 封面图片上不出现账号名。
 """
 from __future__ import annotations
@@ -256,17 +256,7 @@ def _draw_text_block(image: Image.Image, article: dict, accent, brand: str, pane
             _shadowed_text(draw, (x, y), line, font, text_fill, halo)
             y += line_h
 
-    # 底部：一条短色线 + 日期，其余留白
-    date_text = str(article.get("date") or "").strip()
-    if date_text:
-        try:
-            date_text = re.sub(r"-", ".", date_text)
-        except Exception:
-            pass
-        meta_font = _font(24, bold=True)
-        if meta_font:
-            draw.rectangle((x, HEIGHT - 74, x + 44, HEIGHT - 70), fill=(*accent, 255))
-            draw.text((x, HEIGHT - 62), date_text, font=meta_font, fill=(*INK, 255))
+    # 底部留白，不放日期和任何短线
     return image
 
 

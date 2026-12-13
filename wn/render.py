@@ -6,8 +6,6 @@
 from __future__ import annotations
 
 import html
-import re
-from datetime import datetime
 
 from .common import truncate
 from .sources import CATEGORY_COLORS
@@ -24,14 +22,12 @@ HAIR = "#e9ebef"           # 极细分割线
 SOFT = "#fafbfc"           # 浅底
 ACCENT = "#d9480f"         # 强调色（唯一彩色）
 ACCENT_SOFT = "#fff3ec"    # 强调色浅底
-TEAL = "#0f766e"           # 国内影响标签
 
 FONT = (
     "-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB',"
     "'Microsoft YaHei','Helvetica Neue',Arial,sans-serif"
 )
 MONO = "'SF Mono',Menlo,Consolas,'Courier New',monospace"
-SERIF = "Georgia,'Songti SC','SimSun',serif"
 
 
 def esc(text: str | None) -> str:
@@ -53,28 +49,6 @@ def _stars(n) -> str:
     if value >= 10_000:
         return f"{value / 10_000:.1f} 万"
     return str(value)
-
-
-def _reading_minutes(article: dict) -> int:
-    chunks = [article.get("intro", ""), article.get("digest", ""), article.get("closing", "")]
-    for item in article.get("items", []):
-        chunks.extend(
-            [
-                item.get("headline", ""),
-                item.get("summary", ""),
-                item.get("insight", ""),
-                item.get("cn_impact", ""),
-            ]
-        )
-    chars = sum(len(re.sub(r"\s+", "", str(c))) for c in chunks if c)
-    return max(1, round(chars / 420))
-
-
-def _date_dots(date_str: str) -> str:
-    try:
-        return datetime.strptime(date_str, "%Y-%m-%d").strftime("%Y.%m.%d")
-    except (TypeError, ValueError):
-        return str(date_str or "")
 
 
 def _image_tag(item: dict) -> str:
@@ -112,7 +86,7 @@ def _meta_line(item: dict) -> str:
         if stars:
             bits.append(f"★ {stars}")
         if info.get("today_stars"):
-            bits.append(f"今日 +{info['today_stars']}")
+            bits.append(f"新增 +{info['today_stars']}")
         if item.get("language"):
             bits.append(str(item["language"]))
     elif info.get("video_id"):
@@ -125,14 +99,23 @@ def _meta_line(item: dict) -> str:
     return "　·　".join(b for b in bits if b)
 
 
-def _note_row(label: str, text: str, color: str, last: bool = False) -> str:
-    border = "" if last else f"border-bottom:1px solid {HAIR};"
+def _note_block(item: dict) -> str:
+    """点评与国内影响合并成一条点评，不再单列标签。"""
+    parts = []
+    for key in ("insight", "cn_impact"):
+        text = str(item.get(key) or "").strip().rstrip("。；; ")
+        if text:
+            parts.append(text)
+    if not parts:
+        return ""
+    text = "；".join(parts)
     return (
-        f'<p style="margin:0;padding:0 0 {0 if last else 12}px;{border}'
-        f'{"padding-top:12px;" if not last else ""}font-size:14px;line-height:1.85;color:{LEAD};">'
-        f'<span style="display:inline-block;margin-right:9px;padding:2px 7px;font-size:11px;'
-        f'font-weight:600;letter-spacing:0.5px;color:{color};background:{ACCENT_SOFT if color == ACCENT else "#eef7f5"};'
-        f'border-radius:4px;vertical-align:2px;">{label}</span>{esc(text)}</p>'
+        f'<div style="margin:18px 0 0;padding:13px 15px;background:{SOFT};'
+        f'border:1px solid {HAIR};border-radius:10px;">'
+        f'<p style="margin:0;font-size:14px;line-height:1.85;color:{LEAD};">'
+        f'<span style="display:inline-block;margin-right:8px;padding:2px 8px;font-size:11px;'
+        f'font-weight:600;letter-spacing:0.5px;color:{ACCENT};background:{ACCENT_SOFT};'
+        f'border-radius:4px;vertical-align:2px;">点评</span>{esc(text)}</p></div>'
     )
 
 
@@ -142,19 +125,7 @@ def _item_block(item: dict, idx: int) -> str:
     meta = _meta_line(item)
     tags = [t for t in (item.get("tags") or []) if t][:3]
 
-    insight = (item.get("insight") or "").strip()
-    cn_impact = (item.get("cn_impact") or "").strip()
-    notes = []
-    if insight:
-        notes.append(_note_row("点评", insight, ACCENT, last=not cn_impact))
-    if cn_impact:
-        notes.append(_note_row("国内", cn_impact, TEAL, last=True))
-    notes_html = ""
-    if notes:
-        notes_html = (
-            f'<div style="margin:18px 0 0;padding:14px 16px;background:{SOFT};'
-            f'border:1px solid {HAIR};border-radius:10px;">{"".join(notes)}</div>'
-        )
+    notes_html = _note_block(item)
 
     meta_html = ""
     if meta:
@@ -173,20 +144,11 @@ def _item_block(item: dict, idx: int) -> str:
         )
         tag_html = f'<p style="margin:14px 0 0;line-height:1.9;">{chips}</p>'
 
-    url = str(item.get("url") or "").strip()
-    link_html = ""
-    if url.startswith("http"):
-        link_html = (
-            f'　·　<a href="{esc(url)}" style="color:{ACCENT};text-decoration:none;'
-            f'font-weight:600;">阅读原文</a>'
-        )
-
     return f"""
 <section style="margin:16px 0 0;padding:20px 16px 18px;background:{PAPER};border:1px solid {HAIR};border-radius:14px;">
   <p style="margin:0 0 15px;line-height:1;">
     <span style="display:inline-block;font-family:{MONO};font-size:13px;font-weight:700;letter-spacing:0.5px;color:{ACCENT};">{number}</span>
-    <span style="display:inline-block;width:16px;height:1px;margin:0 10px;background:{HAIR};vertical-align:4px;"></span>
-    <span style="display:inline-block;width:5px;height:5px;border-radius:50%;background:{color};vertical-align:3px;"></span>
+    <span style="display:inline-block;width:5px;height:5px;margin-left:10px;border-radius:50%;background:{color};vertical-align:3px;"></span>
     <span style="display:inline-block;margin-left:7px;font-size:13px;font-weight:600;letter-spacing:0.4px;color:{MUTED};">{esc(item.get('category', ''))}</span>
   </p>
   <h2 style="margin:0;font-size:21px;line-height:1.5;font-weight:700;letter-spacing:-0.1px;color:{INK};">{esc(item.get('headline', ''))}</h2>
@@ -195,8 +157,8 @@ def _item_block(item: dict, idx: int) -> str:
   <p style="margin:16px 0 0;font-size:16px;line-height:1.95;color:{BODY};text-align:justify;">{esc(item.get('summary', ''))}</p>
   {notes_html}
   {tag_html}
-  <p style="margin:18px 0 0;padding-top:12px;border-top:1px solid {HAIR};font-size:12px;line-height:1.8;color:{FAINT};">
-    来源　{esc(item.get('source', ''))}{link_html}
+  <p style="margin:16px 0 0;font-size:12px;line-height:1.8;color:{FAINT};">
+    来源　{esc(item.get('source', ''))}
   </p>
 </section>"""
 
@@ -218,7 +180,6 @@ def build_html(article: dict, date_str: str, settings, cover_src: str = "") -> s
     title = article.get("title", "技术精选")
     theme = article.get("theme") or ""
     items = article.get("items", [])
-    minutes = _reading_minutes(article)
 
     cover_html = ""
     if cover_src:
@@ -234,18 +195,12 @@ def build_html(article: dict, date_str: str, settings, cover_src: str = "") -> s
             f'font-weight:700;letter-spacing:-0.3px;color:{INK};">{esc(title)}</h1>'
         )
 
-    eyebrow_bits = []
+    eyebrow = ""
     if theme and theme != "技术精选":
-        eyebrow_bits.append(
-            f'<span style="display:inline-block;color:{ACCENT};font-weight:600;">{esc(theme)}</span>'
+        eyebrow = (
+            f'<p style="margin:0 0 12px;font-size:11px;line-height:1.6;letter-spacing:1.4px;'
+            f'color:{ACCENT};font-weight:600;">{esc(theme)}</p>'
         )
-    eyebrow_bits.append(
-        f'<span style="font-family:{MONO};letter-spacing:0.3px;">{_date_dots(date_str)}</span>'
-    )
-    eyebrow = (
-        f'<p style="margin:0 0 14px;font-size:11px;line-height:1.6;letter-spacing:1.4px;'
-        f'color:{MUTED};">{"&nbsp;&nbsp;/&nbsp;&nbsp;".join(eyebrow_bits)}</p>'
-    )
 
     intro = article.get("intro") or article.get("digest") or ""
     intro_html = ""
@@ -254,12 +209,6 @@ def build_html(article: dict, date_str: str, settings, cover_src: str = "") -> s
             f'<p style="margin:14px 0 0;font-size:16px;line-height:2;color:{LEAD};'
             f'text-align:justify;">{esc(intro)}</p>'
         )
-
-    meta_html = (
-        f'<p style="margin:18px 0 0;padding-top:14px;border-top:1px solid {HAIR};'
-        f'font-size:12px;line-height:1.7;letter-spacing:0.4px;color:{FAINT};">'
-        f'本期 {len(items)} 条　·　约 {minutes} 分钟读完</p>'
-    )
 
     items_html = "\n".join(_item_block(item, idx) for idx, item in enumerate(items, 1))
 
@@ -290,7 +239,6 @@ def build_html(article: dict, date_str: str, settings, cover_src: str = "") -> s
     {eyebrow}
     {title_html}
     {intro_html}
-    {meta_html}
   </section>
   {_toc(article)}
 
@@ -299,9 +247,8 @@ def build_html(article: dict, date_str: str, settings, cover_src: str = "") -> s
   </section>
 
   <section style="padding:28px 14px 26px;">
-    <div style="height:1px;background:{HAIR};margin:0 0 26px;"></div>
     {closing_html}
-    <p style="margin:0;padding-top:16px;border-top:1px solid {HAIR};font-size:11px;line-height:1.9;color:{FAINT};">
+    <p style="margin:0;font-size:11px;line-height:1.9;color:{FAINT};">
       {esc(editor_note)}
     </p>
   </section>
@@ -317,7 +264,6 @@ def build_markdown(article: dict, date_str: str, cover_path: str = "") -> str:
     title = article.get("title", "技术精选")
     theme = article.get("theme") or ""
     items = article.get("items", [])
-    minutes = _reading_minutes(article)
     lines: list[str] = []
 
     if cover_path:
@@ -325,10 +271,8 @@ def build_markdown(article: dict, date_str: str, cover_path: str = "") -> str:
 
     lines.extend([f"# {title}", ""])
 
-    meta = [_date_dots(date_str), f"{len(items)} 条", f"约 {minutes} 分钟"]
     if theme and theme != "技术精选":
-        meta.insert(0, f"**{theme}**")
-    lines.extend([" · ".join(meta), "", "---", ""])
+        lines.extend([f"**{theme}**", ""])
 
     if article.get("intro"):
         lines.extend([article["intro"], ""])
@@ -336,8 +280,6 @@ def build_markdown(article: dict, date_str: str, cover_path: str = "") -> str:
     digest = article.get("digest") or ""
     if digest:
         lines.extend(["## 本期速览", "", digest, ""])
-
-    lines.extend(["---", ""])
 
     for idx, item in enumerate(items, 1):
         lines.append(f"## {idx:02d}　{item.get('headline', '')}")
@@ -350,37 +292,30 @@ def build_markdown(article: dict, date_str: str, cover_path: str = "") -> str:
             meta_bits.append(item["source"])
         url = str(item.get("url") or "")
         if url.startswith("http"):
-            meta_bits.append(f"[原文 ↗]({url})")
+            meta_bits.append(f"[查看来源]({url})")
         if meta_bits:
             lines.extend(["　·　".join(meta_bits), ""])
 
         if item.get("summary"):
             lines.extend([item["summary"], ""])
 
-        notes = []
-        if item.get("insight"):
-            notes.append(f"**点评**　{item['insight']}")
-        if item.get("cn_impact"):
-            notes.append(f"**国内影响**　{item['cn_impact']}")
-        if notes:
-            lines.append("> " + "\n>\n> ".join(notes))
-            lines.append("")
+        note_parts = []
+        for key in ("insight", "cn_impact"):
+            text = str(item.get(key) or "").strip().rstrip("。；; ")
+            if text:
+                note_parts.append(text)
+        if note_parts:
+            lines.extend([f"> **点评**　{'；'.join(note_parts)}", ""])
 
         tags = [t for t in (item.get("tags") or []) if t]
         if tags:
             lines.extend([" ".join(f"`#{t}`" for t in tags), ""])
 
-        lines.extend(["---", ""])
-
-    if not article.get("closing"):
-        while lines and lines[-1] in ("", "---"):
-            lines.pop()
-
     if article.get("closing"):
         lines.extend(["## 写在最后", "", article["closing"], ""])
 
     if article.get("editor_note"):
-        lines.extend(["---", "", f"*{article['editor_note']}*", ""])
+        lines.extend([f"*{article['editor_note']}*", ""])
 
     return "\n".join(lines).rstrip() + "\n"
 
@@ -397,7 +332,7 @@ def build_index(entries: list[dict]) -> str:
             else ""
         )
         rows.append(
-            f"""<a href="{esc(entry['file'])}" style="display:block;text-decoration:none;padding:18px 14px;border-bottom:1px solid {HAIR};">
+            f"""<a href="{esc(entry['file'])}" style="display:block;text-decoration:none;padding:18px 14px;">
   <p style="margin:0 0 8px;font-size:12px;line-height:1.6;color:{FAINT};font-family:{MONO};letter-spacing:0.4px;">{esc(entry['date'])}{theme_html}</p>
   <p style="margin:0 0 7px;font-size:17px;font-weight:700;line-height:1.55;letter-spacing:-0.1px;color:{INK};">{esc(entry['title'])}</p>
   <p style="margin:0;font-size:13px;line-height:1.8;color:{MUTED};">{esc(truncate(entry.get('digest', ''), 78))}</p>
