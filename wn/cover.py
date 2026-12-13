@@ -199,11 +199,9 @@ def _soft_panel(image: Image.Image, box, alpha: int = 168, radius: int = 34, blu
 
 
 def _shadowed_text(draw, xy, text: str, font, fill, halo) -> None:
-    """同一行同一种颜色，外加宽描边 + 软投影。"""
+    """同一行同一种颜色，只留一圈宽描边；深色投影会和深色字粘连，去掉避免脏边。"""
     x, y = xy
     stroke = max(6, min(12, font.size // 13))
-    draw.text((x + 4, y + 6), text, font=font, fill=(12, 16, 24, 70),
-              stroke_width=stroke, stroke_fill=(12, 16, 24, 70))
     draw.text((x, y), text, font=font, fill=fill, stroke_width=stroke, stroke_fill=halo)
 
 

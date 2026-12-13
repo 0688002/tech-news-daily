@@ -164,6 +164,23 @@ def _item_block(item: dict, idx: int) -> str:
 
 
 def _toc(article: dict) -> str:
+    items = article.get("items") or []
+    if items:
+        rows = "".join(
+            f'<p style="margin:{"0" if idx == 1 else "8px"} 0 0;font-size:14px;'
+            f'line-height:1.8;color:{LEAD};text-align:justify;">'
+            f'<span style="display:inline-block;width:24px;font-family:{MONO};'
+            f'font-size:12px;font-weight:700;letter-spacing:0.4px;color:{ACCENT};">'
+            f'{idx:02d}</span>{esc(item.get("headline", ""))}</p>'
+            for idx, item in enumerate(items, 1)
+        )
+        return f"""
+<section style="margin:16px 0 0;padding:16px 14px 15px;background:{SOFT};border:1px solid {HAIR};border-radius:12px;">
+  <p style="margin:0 0 11px;font-size:11px;font-weight:600;letter-spacing:2px;color:{MUTED};">
+    <span style="display:inline-block;width:5px;height:5px;margin-right:8px;background:{ACCENT};vertical-align:3px;"></span>本期速览
+  </p>
+  {rows}
+</section>"""
     digest = (article.get("digest") or "").strip()
     if not digest:
         return ""
@@ -278,7 +295,12 @@ def build_markdown(article: dict, date_str: str, cover_path: str = "") -> str:
         lines.extend([article["intro"], ""])
 
     digest = article.get("digest") or ""
-    if digest:
+    if items:
+        lines.extend(["## 本期速览", ""])
+        for idx, item in enumerate(items, 1):
+            lines.append(f"{idx:02d}　{item.get('headline', '')}")
+        lines.append("")
+    elif digest:
         lines.extend(["## 本期速览", "", digest, ""])
 
     for idx, item in enumerate(items, 1):
