@@ -51,11 +51,11 @@ PALETTES = (
 
 INK = (24, 28, 36)
 
-# 白底标题配色：深色字 + 浅色描边，两者必须高对比。
+# 白底标题配色：深色字 + 纯白描边，两者必须高对比。
 TEXT_STYLES_LIGHT = (
     {"fill": (24, 28, 36), "halo": (255, 255, 255)},       # 墨黑 + 白
     {"fill": (29, 78, 216), "halo": (255, 255, 255)},      # 蓝 + 白
-    {"fill": (185, 28, 28), "halo": (255, 250, 240)},      # 红 + 奶油白
+    {"fill": (185, 28, 28), "halo": (255, 255, 255)},      # 红 + 白
     {"fill": (109, 40, 217), "halo": (255, 255, 255)},     # 紫 + 白
     {"fill": (4, 120, 87), "halo": (255, 255, 255)},       # 墨绿 + 白
     {"fill": (190, 24, 93), "halo": (255, 255, 255)},      # 玫红 + 白
@@ -190,11 +190,17 @@ def _text_style(seed: int):
 
 
 def _soft_panel(image: Image.Image, box, alpha: int = 168, radius: int = 34, blur: int = 26) -> Image.Image:
-    """标题后面垫一层柔和的白色雾，压在任何底图上都读得清，又不显得像色块。"""
-    overlay = Image.new("RGBA", image.size, (0, 0, 0, 0))
-    od = ImageDraw.Draw(overlay)
-    od.rounded_rectangle(box, radius=radius, fill=(255, 255, 255, alpha))
-    overlay = overlay.filter(ImageFilter.GaussianBlur(blur))
+    """标题后面垫一层柔和的白色雾，压在任何底图上都读得清，又不显得像色块。
+
+    只模糊 alpha 通道：直接模糊 RGBA 会把透明区的黑色 RGB 渗到边缘，
+    白色雾会变出一圈发灰的脏边。
+    """
+    mask = Image.new("L", image.size, 0)
+    md = ImageDraw.Draw(mask)
+    md.rounded_rectangle(box, radius=radius, fill=alpha)
+    mask = mask.filter(ImageFilter.GaussianBlur(blur))
+    overlay = Image.new("RGBA", image.size, (255, 255, 255, 0))
+    overlay.putalpha(mask)
     return Image.alpha_composite(image.convert("RGBA"), overlay)
 
 
@@ -221,32 +227,115 @@ def _pill(draw, xy, label, font, accent, filled: bool, pad: int = 26, height: in
     draw.text((x + pad - bbox[0], y + (height - text_h) / 2 - bbox[1]), label, font=font, fill=color)
 
 
+_ASCII_RE = re.compile(r"[A-Za-z][A-Za-z0-9+.\-]{1,}")
+_STOP_EN = {
+    "the", "and", "for", "with", "from", "that", "this", "into", "over",
+    "after", "before", "more", "most", "new", "via", "vs", "of", "in", "on",
+    "to", "an", "is", "are", "was", "be", "by", "at", "as",
+}
+
+
+def _digest_keywords(article: dict, limit: int = 4) -> list[str]:
+    """从摘要里挑关键词：优先摘要中出现过的标签，再补英文术语，去重且不撞标题。"""
+    digest = str(article.get("digest") or article.get("intro") or "")
+    title = " ".join(
+        [
+            str(article.get("title") or ""),
+            str(article.get("cover_text") or ""),
+            " ".join(str(x) for x in (article.get("cover_lines") or [])),
+        ]
+    ).lower()
+    words: list[str] = []
+
+    def add(value) -> None:
+        text = str(value or "").strip().strip("#").strip()
+        if not (2 <= len(text) <= 10):
+            return
+        low = text.lower()
+        if low in title:
+            return
+        if low in (w.lower() for w in words):
+            return
+        if not re.search(r"[A-Za-z\u4e00-\u9fff]", text):
+            return
+        words.append(text)
+
+    # 同一标签组里已有中文词命中摘要，就不要再上它的英文缩写（如 希捷 与 HDD）
+    redundant_ascii = set()
+    for item in article.get("items") or []:
+        tags = [str(t or "").strip() for t in (item.get("tags") or [])]
+        if any(t and t in digest and not t.isascii() for t in tags):
+            redundant_ascii.update(t.lower() for t in tags if t.isascii())
+
+    # 摘要里出现过的标签（摘要不带空格，只能按包含判断）
+    for item in article.get("items") or []:
+        for tag in item.get("tags") or []:
+            t = str(tag or "").strip()
+            if t and t in digest and t.lower() not in redundant_ascii:
+                add(t)
+
+    # 摘要里的英文术语 / 产品名
+    for token in _ASCII_RE.findall(digest):
+        if token.lower() in _STOP_EN or token.lower() in redundant_ascii:
+            continue
+        add(token)
+
+    # 还不够就退回其余标签
+    for item in article.get("items") or []:
+        for tag in item.get("tags") or []:
+            t = str(tag or "").strip()
+            if t.lower() not in redundant_ascii:
+                add(t)
+
+    return words[:limit]
+
+
+def _keyword_row(draw, x, y, words, font, accent, ink, halo) -> None:
+    """标题下面一行大字关键词，字号与标题一致；放不下就自动截断。"""
+    gap = max(16, int(font.size * 0.24))
+    dot_r = max(4, font.size // 11)
+    first = True
+    for word in words:
+        text_w = draw.textlength(word, font=font)
+        need = text_w + (0 if first else gap)
+        if x + need > WIDTH - 56:
+            break
+        if not first:
+            cy = int(y + font.size * 0.62)
+            cx = x + gap // 2
+            draw.ellipse((cx - dot_r, cy - dot_r, cx + dot_r, cy + dot_r), fill=accent)
+            x += gap
+        _shadowed_text(draw, (x, y), word, font, ink, halo)
+        x += text_w
+        first = False
+
+
 def _draw_text_block(image: Image.Image, article: dict, accent, brand: str, panel: bool = True) -> Image.Image:
-    """左上栏目色块 + 白雾标题 + 底部日期；不放账号名。"""
+    """左上栏目色块 + 白雾标题 + 底部关键词；不放账号名。"""
     draw = ImageDraw.Draw(image)
     text_fill, halo = _text_style(_seed(article))
     x = 64
     theme = str(article.get("theme") or "技术精选")
-    top = 48
-    pill_h = 62
+    top = 32
+    pill_h = 96
 
-    kicker_font = _font(34, bold=True)
+    kicker_font = _font(60, bold=True)
     if kicker_font:
-        _pill(draw, (x, top), theme, kicker_font, accent, filled=True, pad=28, height=pill_h)
+        _pill(draw, (x, top), theme, kicker_font, accent, filled=True, pad=36, height=pill_h)
 
     lines = _title_lines(article)
     font, line_h = _fit_size(lines, draw, 700, 330)
     if font:
         width = max(draw.textlength(line, font=font) for line in lines)
         block_h = line_h * len(lines)
-        y = 148 + max(0, (330 - block_h) // 2)
+        y = 160 + max(0, (330 - block_h) // 2)
         if panel:
             image = _soft_panel(
                 image,
-                (x - 30, y - 20, x + width + 34, y + block_h + 12),
-                alpha=118,
-                radius=36,
-                blur=30,
+                (x - 54, y - 44, x + width + 60, y + block_h + 54),
+                alpha=205,
+                radius=46,
+                blur=42,
             )
             draw = ImageDraw.Draw(image)
         for line in lines:
@@ -254,7 +343,11 @@ def _draw_text_block(image: Image.Image, article: dict, accent, brand: str, pane
             _shadowed_text(draw, (x, y), line, font, text_fill, halo)
             y += line_h
 
-    # 底部留白，不放日期和任何短线
+    words = _digest_keywords(article, 5)
+    if words and font:
+        row_y = min(y + 18, HEIGHT - font.size - 28)
+        _keyword_row(draw, x, row_y, words, font, accent, INK, (255, 255, 255))
+
     return image
 
 
