@@ -4,164 +4,166 @@
   "theme": "技术精选",
   "theme_key": "general",
   "cover": "2026-12-13-cover.png",
-  "generated_at": "2026-12-13T08:08:09",
+  "generated_at": "2026-12-13T12:17:10",
   "degraded": false,
   "aigc": true,
   "review_flags": [],
   "sources": {
-    "量子位": 9,
+    "量子位": 6,
     "雷峰网": 8,
     "InfoQ 中文": 10,
-    "开源中国": 2,
-    "Solidot": 10,
+    "开源中国": 3,
+    "Solidot": 9,
     "阮一峰的网络日志": 0,
     "V2EX": 8,
-    "少数派": 4,
+    "少数派": 3,
     "小众软件": 6,
-    "异次元软件": 2,
+    "异次元软件": 1,
     "IT之家": 10,
-    "爱范儿": 7,
+    "爱范儿": 4,
     "快科技": 10,
     "蓝点网": 5,
     "钛媒体": 6,
-    "极客公园": 4,
-    "掘金": 10,
+    "极客公园": 3,
+    "掘金": 0,
     "博客园": 10,
     "SegmentFault": 1,
     "美团技术团队": 6,
     "Reddit": 0,
     "Hacker News": 45,
     "GitHub Trending": 12,
-    "AI 工具源": 29,
-    "YouTube": 21
+    "AI 工具源": 27,
+    "YouTube": 30
   },
   "article": {
-    "title": "AI 数学验证与硬件涨价：从黎曼猜想到显卡断供",
-    "digest": "OpenAI 的黎曼猜想扩展证明通过了 Lean 4 验证，国内昇腾加速大模型落地。希捷 HDD 涨价至 60% 利润率，AI 编程工具转向专业化设计。算力波动中，关注技术底层与成本变化。",
-    "intro": "数学家借助 AI 攻克黎曼猜想，华为昇腾推动大模型本地化部署，AI 正在改变技术边界。同时，硬盘厂商定价调整与 AI 编程工具审美转向，折射出行业供需与标准的变化。",
-    "cover_tag": "AI 变局",
-    "cover_text": "算力波动",
+    "title": "Agent 落地实战：从国产算力到代码交付",
+    "digest": "AI 正在从聊天转向实际执行。华为昇腾已能支撑 10 万亿参数模型训练，美团 AIDE 自动化了数据研发流程，GitHub 新工具让 Agent 写的代码变得可信。这是 AI 工程化的关键一步。",
+    "intro": "AI 不再只是聊天框里的文字生成器，它正在深入后端、数据开发和基础设施层。华为公布了昇腾芯片的最新进展，美团分享了内部 Agent 的实践，GitHub 上出现了专门管理 Agent 和校验代码质量的新工具。这些变化表明，让 AI 干活且靠谱，正在成为新的技术焦点。",
+    "cover_tag": "AI 工程化",
+    "cover_text": "Agent 能干活了",
     "cover_lines": [
-      "昇腾",
-      "AI 变局"
+      "Agent 落地",
+      "从聊天到执行"
     ],
     "items": [
       {
         "ref": 13,
-        "headline": "华为昇腾：国芯训国模提速",
+        "headline": "华为昇腾：5 年 10 倍增长，支撑 10T 级大模型",
         "category": "AI",
-        "summary": "2026 昇腾开源软件大会在北京举行，聚焦 AI 新生态。华为指出头部大模型厂商正加速昇腾平台全链路适配。MindAgent 作为企业级 Agent 套件，基于 JiuwenAgentOS 构建。该套件通过通用能力预制，降低企业重复建设成本。开发者针对业务场景开发，无需从零处理底层交互。",
-        "insight": "国产替代加速，适合关注底层适配的开发者。",
-        "cn_impact": "国内可直连，提供 MindAgent 套件。",
+        "summary": "华为在昇腾开源软件大会上公布进展，今年出货超百万台，计划未来 5 年实现 10 倍增长。副总裁张熙伟指出，国内大模型参数规模正从 T 级加速迈向 10T 级，昇腾超节点已成为大模型训练与推理部署的共同选择。这意味着国产芯片在高端训练场景的可用性正在提升，不再仅仅依赖进口算力。对于国内开发者而言，硬件供应的确定性增强，生态软件适配也在同步跟进。",
+        "insight": "国产算力在高端训练领域有了明确路线图，值得关注。",
+        "cn_impact": "国内大模型训练基础设施的关键支撑，生态逐步完善。",
         "tags": [
           "华为",
-          "昇腾"
+          "昇腾",
+          "国产芯片"
         ],
-        "source": "IT之家",
-        "url": "https://www.ithome.com/1/041/169.htm",
+        "source": "快科技",
+        "url": "https://news.mydrivers.com/1/1172/1172991.htm",
         "domestic": true,
         "repo": null,
         "stars": null,
         "language": null,
         "today_stars": null,
-        "title_original": "华为昇腾：“国芯训国模”是必经之路，头部大模型全链路适配提速"
+        "title_original": "黄仁勋的噩梦：国产AI芯片站崛起 明年可训练10万亿参数大模型"
       },
       {
-        "ref": 1,
-        "headline": "OpenAI 证明黎曼猜想通过验证",
+        "ref": 14,
+        "headline": "美团 AIDE：数据研发 Agent 实现可信交付",
         "category": "AI",
-        "summary": "OpenAI 的黎曼猜想扩展证明通过了 Lean 4 检查。Hacker News 社区讨论热度高，反映 AI 在形式化数学领域的突破。工程团队可从中看到 LLM 处理复杂逻辑与代码生成的能力。",
-        "insight": "形式化 AI 进展，适合技术流研究者。",
-        "cn_impact": "暂无国内信息",
+        "summary": "美团技术团队分享 AIDE 实践，将数据研发工作组织为面向 Agent 的流程。平台工具、开发规范与业务知识被整合进需求澄清、开发、测试和上线全流程。知识库的语义层按业务域组织术语和指标，帮助 Agent 理解业务。关键变更保留人工确认，权限与安全由平台校验。这种“人机协作”模式解决了 Agent 在生产环境落地时的信任问题，是数据团队提升效率的参考案例。",
+        "insight": "展示了 Agent 在企业内部复杂工作流中的落地方法论。",
+        "cn_impact": "国内大厂 AI 落地标杆，数据团队可借鉴其流程设计。",
         "tags": [
-          "AI",
-          "数学"
-        ],
-        "source": "Hacker News",
-        "url": "https://math.mit.edu/~drew/erh",
-        "domestic": false,
-        "repo": null,
-        "stars": null,
-        "language": null,
-        "today_stars": null,
-        "title_original": "OpenAI's proof of the Extended Riemann Hypothesis passes lean checks",
-        "fact_warnings": [
-          "summary：40万"
-        ]
-      },
-      {
-        "ref": 6,
-        "headline": "希捷 HDD 售罄涨价，利润翻倍",
-        "category": "数码/硬件",
-        "summary": "希捷宣布明年 HDD 库存售罄，正在涨价测试市场承受力。这已是连续第 14 个季度供应紧张。自建房派和 AI 数据本地化部署者需关注存储成本上升。有扩容需求的用户可留意机械硬盘二手市场波动。",
-        "insight": "存储变贵，适合关注硬件成本的技术宅。",
-        "cn_impact": "暂无国内信息",
-        "tags": [
-          "HDD",
-          "希捷"
-        ],
-        "source": "Hacker News",
-        "url": "https://www.tomshardware.com/pc-components/hdds/seagate-has-sold-out-all-of-next-years-hdd-supply-keeps-raising-prices-to-test-demand-and-still-hasnt-hit-a-price-ceiling-margins-surge-from-20-percent-to-60-percent-amid-14-quarter-shortage",
-        "domestic": false,
-        "repo": null,
-        "stars": null,
-        "language": null,
-        "today_stars": null,
-        "title_original": "Seagate has sold out all of next years HDD supply, raising prices to test demand",
-        "fact_warnings": [
-          "summary：20%、60%"
-        ]
-      },
-      {
-        "ref": 12,
-        "headline": "AI 编程转向：设计词汇表应用",
-        "category": "AI",
-        "summary": "AI 编程工具正告别“通用化”，转向提供专业审美。开源工具 Impeccable 提供设计词汇表，支持用“polish”和“bolder”等指令引导 AI 生成更专业的 UI 代码。这种尝试让前端生成从能跑转向能看，适合希望提升 AI 产出代码审美质量的开发者。",
-        "insight": "提升 AI 审美，适合前端和全栈开发者。",
-        "cn_impact": "开源可用，适合前端开发者参考。",
-        "tags": [
+          "美团",
           "Agent",
-          "开源"
+          "数据研发"
+        ],
+        "source": "美团技术团队",
+        "url": "https://tech.meituan.com/2026/12/03/Agent-AIDE-in-meituan.html",
+        "domestic": true,
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "从代码生成到可信交付：美团 AIDE 数据研发 Agent 实践"
+      },
+      {
+        "ref": 8,
+        "headline": "gstack：让 Agent 写的代码带上“证据”",
+        "category": "开源/编程",
+        "summary": "GitHub 项目 gstack 获得 14 万星，专为 Claude Code 等编码 Agent 设计。它提供代码审查、QA 测试、破坏性命令拦截功能，并让 PR 携带自身证据。核心是解决“AI 写的代码能不能信”的问题，通过强制校验流程，将 Agent 的输出从“不可控”变为“可审计”。对于使用 AI 辅助编程的团队，这是一个降低代码风险、提升交付质量的具体工具，上手简单，直接集成到现有工作流。",
+        "insight": "AI 编程刚需工具，解决代码可信度痛点。",
+        "cn_impact": "开源项目，国内开发者可直接使用，无需依赖海外服务。",
+        "tags": [
+          "GitHub",
+          "AI 编程",
+          "代码质量"
         ],
         "source": "GitHub·AI 工具",
-        "url": "https://github.com/pbakaus/impeccable",
+        "url": "https://github.com/garrytan/gstack",
         "domestic": false,
-        "repo": "pbakaus/impeccable",
-        "stars": 125891,
-        "language": "Rust",
+        "repo": "garrytan/gstack",
+        "stars": 143833,
+        "language": "TypeScript",
         "today_stars": 0,
-        "title_original": "pbakaus/impeccable：The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
-        "image_path": "../images/2026-12-13/04-pbakaus-impeccable.jpg"
+        "title_original": "garrytan/gstack：Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
+        "image_path": "../images/2026-12-13/03-garrytan-gstack.jpg"
       },
       {
-        "ref": 17,
-        "headline": "Strata 支持魔搭，国内下载提速",
-        "category": "软件/效率",
-        "summary": "本地大模型管理工具 Strata 更新 0.2.30 版本，新增对魔搭社区国内下载源的支持。下载大型模型时无需复杂代理配置，国内网络环境下多线程下载速度提升。想在本地尝试 Qwen 等模型的开发者，上手门槛降低。",
-        "insight": "无需代理，适合本地部署模型用户。",
-        "cn_impact": "国内网络直连，支持魔搭社区。",
+        "ref": 5,
+        "headline": "paperclip：开源 Agent 管理应用，12 万星",
+        "category": "AI",
+        "summary": "paperclip 是一款 TypeScript 编写的开源应用，旨在管理工作场景中的多个 Agent。它支持 Agent 编排、技能管理和协同工作，帮助用户在真实业务中调度 AI 代理。对于需要部署多个 AI 任务、管理不同模型能力的团队，它提供了一个可视化的控制平面。相比手动调用 API，这种集中管理方式降低了多 Agent 系统的复杂度。适合正在构建 AI 工作流的技术负责人和后端开发者。",
+        "insight": "多 Agent 协作管理的开源方案，适合进阶用户。",
+        "cn_impact": "开源代码，国内可自托管，无需担心网络访问问题。",
         "tags": [
-          "Strata",
-          "魔搭"
+          "Agent 管理",
+          "开源",
+          "TypeScript"
         ],
-        "source": "小众软件",
-        "url": "https://www.appinn.com/strata-0-2-30",
+        "source": "GitHub·AI 工具",
+        "url": "https://github.com/paperclipai/paperclip",
+        "domestic": false,
+        "repo": "paperclipai/paperclip",
+        "stars": 121427,
+        "language": "TypeScript",
+        "today_stars": 0,
+        "title_original": "paperclipai/paperclip：The open-source app everyone uses to manage agents at work",
+        "image_path": "../images/2026-12-13/04-paperclipai-paperclip.jpg"
+      },
+      {
+        "ref": 29,
+        "headline": "0 Token 改代码：AI 生成网页的隐藏福利",
+        "category": "极客",
+        "summary": "例如修改按钮颜色，保存即生效。这提醒开发者，AI 生成的代码本质上是静态资产，一旦生成，后续的微小调整不必依赖模型推理。在降本增效的背景下，这种“人机分工”——AI 负责生成骨架，人负责微调细节——是更经济的开发模式。适合所有使用 AI 前端工具的开发人员。",
+        "insight": "简单的成本优化技巧，值得加进开发习惯。",
+        "cn_impact": "通用技巧，适用于所有 AI 代码生成场景，无地域限制。",
+        "tags": [
+          "开发技巧",
+          "降本",
+          "AI 编程"
+        ],
+        "source": "V2EX",
+        "url": "https://www.v2ex.com/t/1264323",
         "domestic": true,
         "repo": null,
         "stars": null,
         "language": null,
         "today_stars": null,
-        "title_original": "Strata 0.2.30 更新：支持魔搭社区国内下载源，下载大模型时无需代理，速度起飞"
+        "title_original": "[分享发现] 不花费任何 Token 就能修改按钮颜色",
+        "fact_warnings": [
+          "summary：V2EX"
+        ]
       }
     ],
-    "closing": "AI 在解题，也在重塑审美和成本。算力波动遇上审美焦虑，更关心底层逻辑还是用户体验？",
-    "editor_note": "编辑部说明：本文信息来自公开报道与开源社区，由 AI 辅助整理，细节以原文为准。",
+    "closing": "AI 正在从“玩具”变成“工具”，关键在于能否可靠地交付结果。你在工作中是如何平衡 AI 效率与代码安全的？",
+    "editor_note": "本文信息来自公开报道与开源社区，由 AI 辅助整理，细节以原文为准。",
     "theme": "技术精选",
     "theme_key": "general",
     "aigc": true,
     "fact_warnings": [
-      "第 2 条 summary：40万",
-      "第 3 条 summary：20%、60%"
+      "第 5 条 summary：V2EX"
     ],
     "compliance_notes": [],
     "review_flags": [],
