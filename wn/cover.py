@@ -1,9 +1,9 @@
 """为每日精选稿生成封面：优先 AI 出图，失败时用 Pillow 程序绘制。
 
-版式参考中文科技视频封面：亮色/彩色整幅底图，超粗大字标题横跨画面上方，
-按词/短语换行，同一个词只用一种颜色；栏目做成左上角小色块，底部只放账号名。
-硬性规则：禁止黑色背景，禁止出现「N 条精选」这类条数文案，也不做左右各半
-的硬分割版式。
+版式：白色纸面打底，右上角 / 右下角用极淡的品牌色光带和细线做层次，
+左上角放栏目色块（字号放大），超粗大字标题压在左侧并留白，底部只留日期。
+硬性规则：不用黑底，不出现「N 条精选」这类条数文案，标题不拆词、不越界，
+封面图片上不出现账号名。
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ import random
 import re
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageEnhance, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 WIDTH, HEIGHT = 1200, 630
 BRAND = "柠萌博客"
@@ -39,37 +39,27 @@ BOLD_FONT_PATHS = (
     "/System/Library/Fonts/PingFang.ttc",
 )
 
-# 六套浅色配色：底纸、强调色、辅助线，正文一律深墨色。
+# 白色主题：纸面一律接近纯白，只用 accent 做很浅的染色。
 PALETTES = (
-    {"bg": (251, 247, 239), "panel": (255, 253, 248), "soft": (240, 232, 218), "ink": (31, 41, 51), "muted": (122, 115, 104), "accent": (213, 84, 30), "line": (226, 216, 200)},
-    {"bg": (241, 247, 241), "panel": (252, 255, 252), "soft": (223, 238, 228), "ink": (22, 48, 43), "muted": (102, 122, 112), "accent": (15, 138, 106), "line": (210, 228, 216)},
-    {"bg": (242, 246, 252), "panel": (252, 254, 255), "soft": (226, 236, 249), "ink": (23, 36, 58), "muted": (104, 116, 136), "accent": (47, 107, 216), "line": (214, 226, 244)},
-    {"bg": (246, 243, 251), "panel": (254, 252, 255), "soft": (234, 228, 245), "ink": (36, 28, 58), "muted": (116, 108, 136), "accent": (107, 79, 200), "line": (224, 216, 240)},
-    {"bg": (250, 246, 236), "panel": (255, 252, 245), "soft": (241, 232, 210), "ink": (58, 46, 31), "muted": (128, 114, 92), "accent": (183, 121, 31), "line": (230, 218, 194)},
-    {"bg": (252, 244, 241), "panel": (255, 251, 249), "soft": (246, 227, 223), "ink": (58, 32, 32), "muted": (132, 106, 102), "accent": (193, 79, 92), "line": (236, 216, 212)},
+    {"bg": (255, 255, 255), "panel": (255, 255, 255), "soft": (250, 246, 241), "ink": (24, 28, 36), "muted": (128, 132, 140), "accent": (213, 84, 30), "line": (238, 234, 228)},
+    {"bg": (255, 255, 255), "panel": (255, 255, 255), "soft": (244, 250, 247), "ink": (18, 32, 30), "muted": (110, 126, 122), "accent": (15, 138, 106), "line": (228, 238, 234)},
+    {"bg": (255, 255, 255), "panel": (255, 255, 255), "soft": (244, 248, 254), "ink": (20, 28, 44), "muted": (112, 122, 138), "accent": (37, 99, 205), "line": (228, 234, 244)},
+    {"bg": (255, 255, 255), "panel": (255, 255, 255), "soft": (248, 245, 253), "ink": (30, 26, 44), "muted": (120, 114, 134), "accent": (107, 79, 200), "line": (234, 230, 242)},
+    {"bg": (255, 255, 255), "panel": (255, 255, 255), "soft": (253, 249, 242), "ink": (42, 36, 26), "muted": (130, 120, 104), "accent": (183, 121, 31), "line": (240, 234, 222)},
+    {"bg": (255, 255, 255), "panel": (255, 255, 255), "soft": (253, 247, 245), "ink": (44, 30, 30), "muted": (134, 112, 108), "accent": (193, 79, 92), "line": (242, 232, 230)},
 )
 
-INK = (31, 41, 51)
+INK = (24, 28, 36)
 
-# 标题配色：fill 是字色，halo 是宽描边色，两者必须高对比。
-# 亮底用深色字 + 浅色描边；暗底用亮色字 + 深色描边。按标题哈希随机取一套。
+# 白底标题配色：深色字 + 浅色描边，两者必须高对比。
 TEXT_STYLES_LIGHT = (
-    {"fill": (31, 41, 51), "halo": (255, 255, 255)},      # 墨黑 + 白
-    {"fill": (29, 78, 216), "halo": (255, 255, 255)},     # 蓝 + 白
-    {"fill": (185, 28, 28), "halo": (255, 248, 225)},     # 红 + 奶油白
-    {"fill": (109, 40, 217), "halo": (255, 255, 255)},    # 紫 + 白
-    {"fill": (4, 120, 87), "halo": (255, 255, 255)},      # 墨绿 + 白
-    {"fill": (190, 24, 93), "halo": (255, 255, 255)},     # 玫红 + 白
-    {"fill": (15, 23, 42), "halo": (255, 236, 179)},      # 藏青 + 暖黄
-)
-
-TEXT_STYLES_DARK = (
-    {"fill": (255, 255, 255), "halo": (12, 16, 24)},      # 白 + 近黑
-    {"fill": (255, 210, 74), "halo": (33, 24, 12)},       # 亮黄 + 深棕黑
-    {"fill": (94, 234, 212), "halo": (8, 32, 30)},        # 薄荷 + 深墨绿
-    {"fill": (147, 197, 253), "halo": (12, 24, 42)},      # 浅蓝 + 深藏青
-    {"fill": (253, 186, 116), "halo": (40, 22, 8)},       # 杏橙 + 深棕
-    {"fill": (249, 168, 212), "halo": (40, 12, 28)},      # 浅粉 + 深酒红
+    {"fill": (24, 28, 36), "halo": (255, 255, 255)},       # 墨黑 + 白
+    {"fill": (29, 78, 216), "halo": (255, 255, 255)},      # 蓝 + 白
+    {"fill": (185, 28, 28), "halo": (255, 250, 240)},      # 红 + 奶油白
+    {"fill": (109, 40, 217), "halo": (255, 255, 255)},     # 紫 + 白
+    {"fill": (4, 120, 87), "halo": (255, 255, 255)},       # 墨绿 + 白
+    {"fill": (190, 24, 93), "halo": (255, 255, 255)},      # 玫红 + 白
+    {"fill": (15, 23, 42), "halo": (255, 255, 255)},       # 藏青 + 白
 )
 
 
@@ -79,10 +69,6 @@ def _mix(c1, c2, t: float):
 
 def _deep(color, factor: float = 0.55):
     return tuple(max(0, min(255, int(c * factor))) for c in color)
-
-
-def _brighten(color: tuple[int, int, int], factor: float = 1.2, add: int = 18) -> tuple[int, int, int]:
-    return tuple(max(0, min(255, int(c * factor) + add)) for c in color)
 
 
 def _font(size: int, bold: bool = False):
@@ -182,100 +168,118 @@ def _title_lines(article: dict) -> list[str]:
 
 def _fit_size(lines: list[str], draw, max_width: int, max_height: int):
     """整行放得下就行，不再在字中间折行。"""
-    for size in range(132, 47, -4):
+    for size in range(124, 43, -4):
         font = _font(size, bold=True)
         if not font:
             continue
-        line_h = int(size * 1.16)
+        line_h = int(size * 1.14)
         if line_h * len(lines) > max_height:
             continue
         if max(draw.textlength(line, font=font) for line in lines) <= max_width:
             return font, line_h
-    font = _font(48, bold=True)
+    font = _font(44, bold=True)
     if not font:
         return None, 0
-    return font, int(48 * 1.16)
+    return font, int(44 * 1.14)
 
 
-def _text_style(image: Image.Image, seed: int):
-    """按「文字所在区域」的亮度选一组高对比配色：亮底深字浅边，暗底亮字深边。"""
-    sample = image.convert("L").crop((0, 0, int(WIDTH * 0.62), HEIGHT)).resize((1, 1))
-    styles = TEXT_STYLES_LIGHT if sample.getpixel((0, 0)) >= 148 else TEXT_STYLES_DARK
-    choice = random.Random(seed).choice(styles)
-    return choice["fill"], choice["halo"]
+def _text_style(seed: int):
+    """白底统一走深色字 + 浅描边。"""
+    style = random.Random(seed).choice(TEXT_STYLES_LIGHT)
+    return style["fill"], style["halo"]
+
+
+def _soft_panel(image: Image.Image, box, alpha: int = 168, radius: int = 34, blur: int = 26) -> Image.Image:
+    """标题后面垫一层柔和的白色雾，压在任何底图上都读得清，又不显得像色块。"""
+    overlay = Image.new("RGBA", image.size, (0, 0, 0, 0))
+    od = ImageDraw.Draw(overlay)
+    od.rounded_rectangle(box, radius=radius, fill=(255, 255, 255, alpha))
+    overlay = overlay.filter(ImageFilter.GaussianBlur(blur))
+    return Image.alpha_composite(image.convert("RGBA"), overlay)
 
 
 def _shadowed_text(draw, xy, text: str, font, fill, halo) -> None:
-    """同一行同一种颜色，外加宽描边 + 投影，压在任何底图上都读得清。"""
+    """同一行同一种颜色，外加宽描边 + 软投影。"""
     x, y = xy
-    stroke = max(7, min(14, font.size // 12))
-    draw.text((x + 5, y + 7), text, font=font, fill=(6, 9, 14, 80),
-              stroke_width=stroke, stroke_fill=(6, 9, 14, 80))
+    stroke = max(6, min(12, font.size // 13))
+    draw.text((x + 4, y + 6), text, font=font, fill=(12, 16, 24, 70),
+              stroke_width=stroke, stroke_fill=(12, 16, 24, 70))
     draw.text((x, y), text, font=font, fill=fill, stroke_width=stroke, stroke_fill=halo)
 
 
-def _draw_text_block(image: Image.Image, article: dict, accent, brand: str) -> None:
-    """左上栏目色块 + 右上账号胶囊（两者对称）+ 粗体大标题。"""
+def _pill(draw, xy, label, font, accent, filled: bool, pad: int = 26, height: int = 60):
+    x, y = xy
+    bbox = draw.textbbox((0, 0), label, font=font)
+    text_w = bbox[2] - bbox[0]
+    text_h = bbox[3] - bbox[1]
+    width = text_w + pad * 2
+    if filled:
+        draw.rounded_rectangle((x, y, x + width, y + height), radius=height // 2, fill=(*accent, 255))
+        color = (255, 255, 255)
+    else:
+        draw.rounded_rectangle((x, y, x + width, y + height), radius=height // 2,
+                               fill=(255, 255, 255, 236), outline=(*accent, 210), width=2)
+        color = INK
+    draw.text((x + pad - bbox[0], y + (height - text_h) / 2 - bbox[1]), label, font=font, fill=color)
+
+
+def _draw_text_block(image: Image.Image, article: dict, accent, brand: str, panel: bool = True) -> Image.Image:
+    """左上栏目色块 + 白雾标题 + 底部日期；不放账号名。"""
     draw = ImageDraw.Draw(image)
-    text_fill, halo = _text_style(image, _seed(article))
+    text_fill, halo = _text_style(_seed(article))
     x = 64
     theme = str(article.get("theme") or "技术精选")
-    top = 52
-    pill_h = 44
+    top = 48
+    pill_h = 62
 
-    kicker_font = _font(28, bold=True)
+    kicker_font = _font(34, bold=True)
     if kicker_font:
-        bbox = draw.textbbox((0, 0), theme, font=kicker_font)
-        text_w = bbox[2] - bbox[0]
-        text_h = bbox[3] - bbox[1]
-        draw.rounded_rectangle(
-            (x, top, x + text_w + 40, top + pill_h), radius=pill_h // 2, fill=(*accent, 255)
-        )
-        draw.text(
-            (x + 20 - bbox[0], top + (pill_h - text_h) / 2 - bbox[1]),
-            theme, font=kicker_font, fill=(255, 255, 255),
-        )
+        _pill(draw, (x, top), theme, kicker_font, accent, filled=True, pad=28, height=pill_h)
 
     lines = _title_lines(article)
-    font, line_h = _fit_size(lines, draw, 660, 280)
+    font, line_h = _fit_size(lines, draw, 700, 330)
     if font:
+        width = max(draw.textlength(line, font=font) for line in lines)
         block_h = line_h * len(lines)
-        y = 116 + max(0, (280 - block_h) // 2)
+        y = 148 + max(0, (330 - block_h) // 2)
+        if panel:
+            image = _soft_panel(
+                image,
+                (x - 30, y - 20, x + width + 34, y + block_h + 12),
+                alpha=118,
+                radius=36,
+                blur=30,
+            )
+            draw = ImageDraw.Draw(image)
         for line in lines:
             # 每行一个完整短语，整行只用一种颜色
             _shadowed_text(draw, (x, y), line, font, text_fill, halo)
             y += line_h
 
-    brand_font = _font(28, bold=True)
-    if brand_font:
-        label = brand or BRAND
-        bbox = draw.textbbox((0, 0), label, font=brand_font)
-        text_w = bbox[2] - bbox[0]
-        text_h = bbox[3] - bbox[1]
-        pad = 20
-        pill_w = text_w + pad * 2
-        right = WIDTH - x
-        left = right - pill_w
-        draw.rounded_rectangle(
-            (left, top, right, top + pill_h), radius=pill_h // 2,
-            fill=(255, 255, 255, 240), outline=(*accent, 190), width=2,
-        )
-        draw.text(
-            (left + pad - bbox[0], top + (pill_h - text_h) / 2 - bbox[1]),
-            label, font=brand_font, fill=INK,
-        )
+    # 底部：一条短色线 + 日期，其余留白
+    date_text = str(article.get("date") or "").strip()
+    if date_text:
+        try:
+            date_text = re.sub(r"-", ".", date_text)
+        except Exception:
+            pass
+        meta_font = _font(24, bold=True)
+        if meta_font:
+            draw.rectangle((x, HEIGHT - 74, x + 44, HEIGHT - 70), fill=(*accent, 255))
+            draw.text((x, HEIGHT - 62), date_text, font=meta_font, fill=(*INK, 255))
+    return image
 
 
 def _poster_bg(pal, seed: int) -> Image.Image:
-    """程序兜底底图：亮色渐变 + 大色块/圆环，绝不用黑底。"""
+    """程序兜底底图：白色纸面 + 极淡品牌色光带 / 细圆环，绝不用黑底。"""
     accent = pal["accent"]
-    top = _mix(pal["bg"], (255, 255, 255), 0.28)
-    bottom = _mix(_mix(accent, (255, 255, 255), 0.62), (255, 255, 255), 0.12)
+    top = (255, 255, 255)
+    bottom = _mix(accent, (255, 255, 255), 0.88)
 
     image = Image.new("RGB", (WIDTH, HEIGHT), top)
     draw = ImageDraw.Draw(image)
     for y in range(HEIGHT):
-        draw.line((0, y, WIDTH, y), fill=_mix(top, bottom, y / (HEIGHT - 1)))
+        draw.line((0, y, WIDTH, y), fill=_mix(top, bottom, (y / (HEIGHT - 1)) ** 1.35))
 
     overlay = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
     od = ImageDraw.Draw(overlay)
@@ -283,47 +287,57 @@ def _poster_bg(pal, seed: int) -> Image.Image:
     deep = _deep(accent, 0.62)
     rng = random.Random(seed)
 
-    for k in range(4):
-        x0 = int(WIDTH * 0.50 + k * 92)
-        od.polygon([(x0, 0), (x0 + 62, 0), (x0 - 300, HEIGHT), (x0 - 362, HEIGHT)],
-                   fill=(*hi, 16))
+    # 左侧保白：大椭圆白雾，让标题区永远干净
+    od.ellipse((-220, -160, 860, 820), fill=(255, 255, 255, 132))
 
-    cx, cy = int(WIDTH * 0.76), int(HEIGHT * 0.55)
-    od.ellipse((cx - 190, cy - 190, cx + 190, cy + 190), fill=(*hi, 20))
-    for i, radius in enumerate((338, 256, 174, 92)):
+    # 右侧极淡斜向色带
+    for k in range(3):
+        x0 = int(WIDTH * 0.60 + k * 110)
+        od.polygon([(x0, 0), (x0 + 34, 0), (x0 - 320, HEIGHT), (x0 - 354, HEIGHT)],
+                   fill=(*hi, 6))
+
+    cx, cy = int(WIDTH * 0.80), int(HEIGHT * 0.56)
+    od.ellipse((cx - 210, cy - 210, cx + 210, cy + 210), fill=(*hi, 9))
+    for i, radius in enumerate((340, 262, 184, 106)):
         od.ellipse(
             (cx - radius, cy - radius, cx + radius, cy + radius),
-            outline=(*hi, 78 if i % 2 == 0 else 32),
-            width=11 if i % 2 == 0 else 3,
+            outline=(*hi, 30 if i % 2 == 0 else 14),
+            width=2,
         )
-    for _ in range(26):
+    for _ in range(24):
         angle = rng.random() * math.tau
-        radius = 330 * (0.2 + rng.random() * 0.85)
+        radius = 340 * (0.18 + rng.random() * 0.85)
         px = int(cx + math.cos(angle) * radius)
         py = int(cy + math.sin(angle) * radius * 0.9)
-        dot = 3 + rng.randrange(5)
-        od.ellipse((px - dot, py - dot, px + dot, py + dot), fill=(*deep, 110))
+        dot = 2 + rng.randrange(3)
+        od.ellipse((px - dot, py - dot, px + dot, py + dot), fill=(*deep, 52))
     return Image.alpha_composite(image.convert("RGBA"), overlay)
 
 
 def _avoid_dark(image: Image.Image) -> Image.Image:
     """兜底保证不是黑底：整体太暗就叠一层白色提亮。"""
     lum = image.convert("L").resize((1, 1)).getpixel((0, 0))
-    if lum >= 118:
+    if lum >= 128:
         return image
     overlay = Image.new("RGBA", image.size, (255, 255, 255, 0))
-    overlay.putalpha(min(96, int((118 - lum) * 1.1)))
+    overlay.putalpha(min(120, int((128 - lum) * 1.25)))
+    return Image.alpha_composite(image.convert("RGBA"), overlay)
+
+
+def _white_wash(image: Image.Image, alpha: int = 30) -> Image.Image:
+    """统一到白色主题：AI 底图也压一层很薄的白色，保留主体但整体更干净。"""
+    overlay = Image.new("RGBA", image.size, (255, 255, 255, alpha))
     return Image.alpha_composite(image.convert("RGBA"), overlay)
 
 
 def create_cover(article: dict, path: Path, brand: str = "") -> None:
-    """程序绘制：亮色科技底图 + 粗体大标题，和 AI 封面同一套文字版式。"""
+    """程序绘制：白色纸面 + 粗体大标题，和 AI 封面同一套文字版式。"""
     path.parent.mkdir(parents=True, exist_ok=True)
     seed = _seed(article)
     pal = PALETTES[seed % len(PALETTES)]
 
     image = _poster_bg(pal, seed)
-    _draw_text_block(image, article, pal["accent"], brand or BRAND)
+    image = _draw_text_block(image, article, pal["accent"], brand or BRAND, panel=False)
 
     image.convert("RGB").save(path, format="PNG", optimize=True)
 
@@ -337,18 +351,19 @@ def _build_prompt(article: dict) -> str:
     ]
     topic = "；".join(part for part in [hook, *stories] if part)
     return (
-        "High-impact YouTube thumbnail background for a Chinese technology news video. "
+        "High-key editorial cover art for a Chinese technology news video, white theme. "
         f"Topic: {topic}. "
         "Show one clear, concrete, recognizable hero subject that literally matches the topic "
         "(real devices, software interfaces, hardware, robots, cables, server racks, chips, cameras), "
         "not generic abstract shapes. "
-        "Bright, high-key, colorful lighting with clean vivid saturated colors and crisp details; "
-        "cinematic 3D render or editorial photo-illustration. "
-        "Composition: one big hero subject fully inside the right 40% of the frame, "
-        "with clear empty space around it; the left 55% must stay clean and uncluttered "
-        "(soft gradient and simple abstract shapes only) so a large headline can sit there "
-        "without covering the subject. "
-        "Absolutely no black or very dark background, no heavy shadows. "
+        "Background: clean white or very light airy background with soft pastel color accents, "
+        "bright natural lighting, crisp details, fresh and premium product-photography look. "
+        "Composition: one big hero subject inside the right half of the frame, leaning toward the "
+        "right and slightly toward the lower center so it connects with the empty space; "
+        "keep clean soft white space on the left third (a soft white glow and thin light abstract "
+        "lines) so a large headline can sit there without covering the subject. "
+        "Do not split the frame into a hard left-text / right-image composition. "
+        "Absolutely no black or very dark background, no heavy shadows, no muddy colors. "
         "Absolutely no text, no words, no letters, no typography, no captions, no labels, "
         "no watermark, no logo, no people faces, no celebrities, no politicians, "
         "no maps, no flags, no political symbols."
@@ -431,11 +446,12 @@ def create_ai_cover(article: dict, path: Path, settings) -> None:
     seed = _seed(article)
     pal = PALETTES[seed % len(PALETTES)]
     image = _fit_cover(raw)
-    image = ImageEnhance.Color(image).enhance(1.06)
+    image = ImageEnhance.Color(image).enhance(1.04)
     image = ImageEnhance.Contrast(image).enhance(1.02)
-    image = ImageEnhance.Brightness(image).enhance(1.04)
+    image = ImageEnhance.Brightness(image).enhance(1.05)
     image = _avoid_dark(image)
-    _draw_text_block(image, article, pal["accent"], settings.account_name or BRAND)
+    image = _white_wash(image, alpha=28)
+    image = _draw_text_block(image, article, pal["accent"], settings.account_name or BRAND)
 
     path.parent.mkdir(parents=True, exist_ok=True)
     image.convert("RGB").save(path, format="PNG", optimize=True)
