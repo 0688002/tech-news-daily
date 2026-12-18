@@ -1,33 +1,88 @@
-# 免费 AI API 日报：2 条相关消息
+# 国产具身模型与OpenRouter免费额度更新
 
-`2026-12-18`　·　免费 AI API 日报　·　2 条消息
+`2026-12-18`　·　免费 AI API 日报　·　7 条消息
 
-这一期由规则引擎从公开信息里挑出与免费 AI API 相关的消息，不调用模型；额度、限速与条款请以各平台官网为准。
+近期国内大模型平台免费策略调整频繁，涵盖具身智能、混合思考及语音模型。开发者需关注免费窗期的具体限制与数据合规要求，结合多平台冗余架构优化开发成本，避免单一依赖带来的服务风险。
 
 ## 速览
 
-01　海外｜AI free tier will be abused. Here's what we did about it
-02　国内｜推理成本不到7分钱！36B国产具身模型刷新榜单，现免费开放API
+01　国内｜36B国产具身模型API免费开放
+02　海外｜OpenRouter新增Lyria4与魔搭模型
+03　国内｜DSH免Key体验9款免费模型
+04　国内｜混合思考模型开源与免费调用
+05　国内｜主流AI平台免费Token领取避坑
+06　国内｜Gemini Live语音免费开放指南
+07　国内｜看懂大模型免费形态与评估方法
 
-## 01　AI free tier will be abused. Here's what we did about it
-
-`海外`　·　Hacker News　·　[查看来源](https://trytex.ai/blog/free-credit-is-cash)
-
-Hacker News 讨论 1 条，4 分。
-
-> **值不值得薅**　与免费 AI API 相关，具体额度以官网为准。
-
-`#Hacker News`
-
-## 02　推理成本不到7分钱！36B国产具身模型刷新榜单，现免费开放API
+## 01　36B国产具身模型API免费开放
 
 `国内`　·　量子位　·　[查看来源](https://www.qbitai.com/2026/12/517829.html)
 
-跨本体跨任务零样本泛化
+国内某36B具身模型刷新榜单且推理成本极低，现免费开放API接口。支持跨本体跨任务零样本泛化，适合机器人及具身智能开发者快速集成。具体调用限额、QPS及是否需实名认证请以官网最新公告为准，建议关注文档更新。
 
-> **值不值得薅**　与免费 AI API 相关，具体额度以官网为准。
+> **值不值得薅**　低成本验证具身智能场景，适合硬件开发者
 
-`#量子位`
+`#具身智能` `#免费API`
+
+## 02　OpenRouter新增Lyria4与魔搭模型
+
+`海外`　·　Google News·OrcaRouter　·　[查看来源](https://news.google.com/rss/articles/CBMib0FVX3lxTFBGNHExLWMtTTA1VVY4UjVQN1pLUjFyUm9EYWtZUHFBWVVmNFp2aGR5ODVaZjdyYTJGTnRVM0gxenVENTB1ZnJTY25UVVA3YTh1U2Q4ZFRIV3pSRE1uYmlzVHJaa28wZmt5YW1HQXh5UQ?oc=5)
+
+OpenRouter新增Google Lyria 4（百万上下文）及魔搭DeepSeek-V4.1免费推理。魔搭当前可用43个免费模型。海外服务可能受网络波动影响，建议使用合规节点访问。免费额度具有时效性，具体限制需查阅各模型提供商页面，适合跨国多模态应用开发测试。
+
+> **值不值得薅**　获取长上下文与多模型混合调用能力
+
+`#OpenRouter` `#多模态`
+
+## 03　DSH免Key体验9款免费模型
+
+`国内`　·　Google News·CSDN　·　[查看来源](https://news.google.com/rss/articles/CBMiX0FVX3lxTE1OTHQ4VUpjRnNKZXViWERqWEtqb1dBby1SWVlsU3RENE9HblFJNE01cUtQaWFyYVZQX2tJVHBfSWZTNG82VURuWlZaUzZ6TThZUXNiN3hjMXdLS2RVOXVr?oc=5)
+
+通过DSH平台可免API Key体验9款免费模型，提供AI Agent开发工具链入门环境。无需复杂注册流程即可快速验证Prompt效果，降低初期开发门槛。注意该模式可能存在严格并发限制或数据不保存策略，仅适用于原型验证，正式生产环境需申请独立Key并评估限流。
+
+> **值不值得薅**　零门槛验证Agent逻辑，适合学生党
+
+`#Agent` `#免Key`
+
+## 04　混合思考模型开源与免费调用
+
+`国内`　·　Google News·Baidu AI Cloud　·　[查看来源](https://news.google.com/rss/articles/CBMiW0FVX3lxTE4yOXlEU0VpLXZWcmlEc1M4bGpVbUtpTjJTaHVVbXQ1cGpFYzlLRHVQd2ExSmYzOWgxS25TNGgxZlQ4NnZtM2JjWHAtei01enJNRlhNQ0U1RzhWRTQ?oc=5)
+
+百度千帆等平台推动混合思考模型开源及免费API调用，重塑开发者生态。用户可结合思考与非思考模式优化Token消耗，平衡响应速度与复杂推理能力。具体免费窗口期及模型版本更新频率需参考官方开发者社区公告，适合对推理链路有精细化控制需求的团队。
+
+> **值不值得薅**　平衡成本与推理深度，适合复杂任务
+
+`#混合思考` `#开源`
+
+## 05　主流AI平台免费Token领取避坑
+
+`国内`　·　Google News·CSDN　·　[查看来源](https://news.google.com/rss/articles/CBMiX0FVX3lxTE5nTjU4ekE1MVJST2NleldkbXhvOE5oejhCRHZBQUE2R0xUcmhhMDhiaXR2Nl9JTS1BdWN0eTQxbE1GeDNwcm9kRFFUMXFJZmVXdVJSaU5ldGxZaUlSOUpj?oc=5)
+
+整理主流国内AI平台免费Token的领取与验证流程，指出常见避坑点。部分平台免费额度存在有效期、日常重置或仅限特定模型的限制。建议开发者在领取前核对账号绑定手机状态，确认数据是否用于模型训练，并建立多Key轮询机制以应对单一平台限流或停服风险。
+
+> **值不值得薅**　防止额度浪费，确保开发连续性
+
+`#避坑` `#多平台`
+
+## 06　Gemini Live语音免费开放指南
+
+`国内`　·　Google News·OrcaRouter　·　[查看来源](https://news.google.com/rss/articles/CBMihgFBVV95cUxPS2V1R1V6OTgwX0NtM1VKR2liWXZoY2Y4VktqWlFONFBLYVVIdDhVWUhrempFMFFwQnIta091dTZpbmtmNGdrREM3NnNrek04aTlrVHdtOHQ5MnkyeFBvazFCaFZlY2JNTUJBTHkxRU5rUFVMM09mTmtETnN4cWFSZm9SZWYxZw?oc=5)
+
+Gemini Live 1在应用中免费开放，而Duplex 1仅限API调用。海外用户可免费体验高质量语音交互，但需关注数据隐私政策及地区访问限制。国内用户调用海外API需注意网络稳定性及合规性。适合语音交互类App开发者进行功能原型验证与竞品分析。
+
+> **值不值得薅**　体验顶级语音交互，适合出海团队
+
+`#语音` `#Gemini`
+
+## 07　看懂大模型免费形态与评估方法
+
+`国内`　·　Google News·CSDN　·　[查看来源](https://news.google.com/rss/articles/CBMiX0FVX3lxTE9CWkFoNWhwci1yTk1vY2hwMG9BNTIxenh5MjRhczFWVFNSbXNjZGM5b2ExYzRyVlNqNTExV1pINV9xelY1NzlxSzduYVhqTmJrdWtickZQM2tqQzEyYVJJ?oc=5)
+
+解析大模型限时免费的真实形态，区分“永久免费”、“新注册用户专享”及“限时促销”三类。提供评估免费资源性价比的方法论，提醒开发者关注免费服务的SLA差异。避免盲目囤积即将失效的额度，应建立基于实际业务需求的动态资源调度策略，避免资源闲置。
+
+> **值不值得薅**　理性规划资源，避免额度失效损失
+
+`#资源管理` `#策略`
 
 ## 免费模型池（实时接口）
 
@@ -141,11 +196,12 @@ Hacker News 讨论 1 条，4 分。
 
 ## 上手提示
 
-- 免费层通常按 RPM/RPD 限速，批量调用要加退避重试和本地缓存。
-- 免费额度常伴随「数据可能用于改进服务」，敏感内容别走免费通道。
-- 国内平台大多要手机号和实名，海外平台多数需要信用卡验证。
-- 模型随时可能从免费转收费，关键链路留一个备用 provider。
+- 注册多平台账号并分散调用，避免单点限流
+- 确认免费API数据是否用于模型训练及隐私政策
+- 定期校验免费额度有效期，设置自动监控预警
+- 海外API调用需评估网络延迟与合规风险
+- 生产环境务必配置备用Provider与熔断机制
 
-免费额度会变，清单只是索引，动手前先看官网控制台。
+免费额度是试错资本而非长期依赖，建议将验证通过的模型平滑迁移至付费稳定套餐，确保业务连续性。
 
-*本期由程序自动抓取公开信息（RSS、Hacker News、OpenRouter 模型接口）并整理，规则摘录稿（模型接口暂不可用）；免费额度、限速与条款随时调整，请以各平台官网控制台为准。生成时间 2026-12-18T20:32:02。*
+*本期由程序自动抓取公开信息（RSS、Hacker News、OpenRouter 模型接口）并整理，AI 辅助整理；免费额度、限速与条款随时调整，请以各平台官网控制台为准。生成时间 2026-12-18T13:22:15。*
