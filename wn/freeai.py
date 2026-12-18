@@ -428,12 +428,55 @@ def _safe_news(fn, max_age_hours: float, label: str) -> list[dict]:
         return []
 
 
+_TOPIC_WORD_RE = re.compile(r"[a-z][a-z0-9]*(?:\.[0-9]+)?|\d+(?:\.\d+)*")
+_TOPIC_STOP = {
+    "ai", "api", "apis", "llm", "llms", "model", "models", "new", "release", "releases",
+    "released", "launch", "launches", "launched", "announce", "announces", "introducing",
+    "open", "source", "weight", "weights", "weighted", "free", "token", "tokens", "tier",
+    "price", "pricing", "cut", "cuts", "update", "updates", "updated", "available",
+    "google", "microsoft", "meta", "nvidia", "amazon", "apple", "alibaba", "tencent",
+    "baidu", "bytedance", "anthropic", "openai", "deepmind", "hugging", "face",
+    "the", "and", "for", "from", "with", "into", "over", "about", "after", "amid",
+    "this", "that", "these", "those", "its", "their", "our", "your", "has", "have",
+    "will", "would", "could", "should", "can", "may", "are", "was", "were", "not",
+    "more", "most", "than", "then", "just", "now", "still", "also", "only", "via",
+    "how", "why", "what", "when", "who", "one", "two", "three", "first", "best", "top",
+    "says", "said", "takes", "take", "aim", "against", "dominance", "support", "adds",
+}
+
+
+def _topic_tokens(title: str) -> set[str]:
+    """标题主题词：模型 / 厂商词 + 英文实词，去掉版本号与常见停用词。"""
+    text = (title or "").lower()
+    tokens: set[str] = set()
+    for term in MODEL_TERMS:
+        if _hit(term, text):
+            tokens.add(term.replace(" ", "_"))
+    for word in _TOPIC_WORD_RE.findall(text):
+        if word in _TOPIC_STOP or re.fullmatch(r"\d+(?:\.\d+)*", word):
+            continue
+        if len(word) >= 2 and word not in {"models", "model"}:
+            tokens.add(word)
+    return tokens
+
+
 def rank_news(items: list[dict], limit: int = 30) -> list[dict]:
     """去重、按相关度 / 时效 / 热度打分，控单源数量，最后按发布时间倒序展示。"""
     items = dedupe([item for item in items if item.get("relevance", 0) > 0 and item.get("url")])
     for item in items:
         item["_score"] = _score(item)
     items.sort(key=lambda x: x["_score"], reverse=True)
+
+    # 同一事件的不同来源标题近似（共享 2 个以上主题词）只保留分高的一条
+    kept: list[dict] = []
+    topic_sets: list[set[str]] = []
+    for item in items:
+        tokens = _topic_tokens(item.get("title", ""))
+        if tokens and any(len(tokens & prev) >= 2 for prev in topic_sets):
+            continue
+        kept.append(item)
+        topic_sets.append(tokens)
+    items = kept
 
     picked: list[dict] = []
     by_source: dict[str, int] = {}
