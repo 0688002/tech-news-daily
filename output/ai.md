@@ -1,12 +1,12 @@
 # 免费 AI API 清单：18 个渠道、71 个免费模型
 
-`2026-12-18`　·　免费渠道 18 家　·　免费模型 71 个　·　最新动态 16 条　·　以官网为准
+`2026-12-18`　·　免费渠道 18 家　·　免费模型 71 个　·　最新动态 27 条　·　以官网为准
 
-国内 5 家、海外 13 家免费 AI API 渠道，按免费方式列清免费模型与免费量；实时接口从 7 个聚合网关 / 社区代理筛出并去重合并 71 个免费文本模型（近 7 天新增 4 个），按能力强度估算由高到低排列；另有近 72 小时 16 条免费 / 新模型 / 调价动态。全部规则抓取，不调用模型。
+国内 5 家、海外 13 家免费 AI API 渠道，按免费方式列清免费模型与免费量；实时接口从 7 个聚合网关 / 社区代理筛出并去重合并 71 个免费文本模型（近 7 天新增 4 个），按能力强度估算由高到低排列；另有近 72 小时 27 条免费 / 新模型 / 调价动态。全部规则抓取，不调用模型。
 
 - 免费渠道：18 家（国内 5 · 海外 13）
 - 免费模型：71 个（合并自 7 个实时接口，近 7 天新增 4）
-- 最新动态：16 条（近 72 小时，9 个消息源有命中）
+- 最新动态：27 条（近 72 小时，10 个消息源有命中）
 
 ## 免费渠道 · 国内（5 家）
 
@@ -120,7 +120,7 @@
 | [liquid/lfm-3-1.7b:free](https://openrouter.ai/liquid/lfm-3-1.7b:free) | 39 | OpenRouter | 262K | 2026-11-06 | 开源权重、推理 |
 | [PaddlePaddle/ERNIE-4.5-0.3B-PT](https://modelscope.cn/models/PaddlePaddle/ERNIE-4.5-0.3B-PT) | 34 | 魔搭 | — | 2025-06-29 | — |
 
-## 最新动态（近 72 小时 · 16 条）
+## 最新动态（近 72 小时 · 27 条）
 
 由模型厂商官方博客、科技媒体、Hacker News、Google News 与 OpenRouter 公告按免费 / 新模型 / 调价关键词自动筛出，按发布时间倒序；不调用模型。
 
@@ -128,10 +128,12 @@
   > Google DeepMind released EmbeddingGemma for Biomedicine, an open 740M-parameter embedding model (440M active) that maps medical images, clin…
 - **[新模型]** [RTX 4060 8GB 跑 350 亿参数大模型：加州大学伯克利分校推出 FreeToken，RTX 5090 速度 83 Token/s](https://www.ithome.com/1/044/304.htm) — IT之家 · 12-18 20:07 · 国内
   > IT之家 12 月 18 日消息，据 Wccftech 今日报道，加州大学伯克利分校（UC Berkeley）研究团队推出了一种开源 AI 推理系统 FreeToken。 该系统能够在单张工作站 GPU 上运行拥有 7530 亿参数的 MoE 大模型 GLM-5.2，同时还能让仅…
+- **[免费]** [主流AI平台免费Token盘点：领取、验证与避坑指南](https://news.google.com/rss/articles/CBMiX0FVX3lxTE5nTjU4ekE1MVJST2NleldkbXhvOE5oejhCRHZBQUE2R0xUcmhhMDhiaXR2Nl9JTS1BdWN0eTQxbE1GeDNwcm9kRFFUMXFJZmVXdVJSaU5ldGxZaUlSOUpj?oc=5) — Google News·CSDN · 12-18 17:31 · 国内
+  > 主流AI平台免费Token盘点：领取、验证与避坑指南 CSDN
 - **[新模型]** [DeepSeek 上线“语音助手”，支持四种音色切换](https://www.oschina.net/news/504393) — 开源中国 · 12-18 16:40 · 国内
   > DeepSeek 已正式上线语音助手功能，支持陪聊、回答问题、查信息、帮写、帮分析，并提供四种音色，全部用海洋意象命名：贝壳、白浪、海星、暗潮。官方给的描述分别是百变活泼、明朗坚定、俏皮甜美、低沉浑厚——跟它那头鲸鱼标识是对得上的。 这件事不算突然。2026 年 9 月 12 日…
-- **[新模型]** [Mistral AI Releases Mistral 5 Flash and Nano Open-Weight MoE Models](https://www.marktechpost.com/2026/12/18/mistral-5-flash-nano-open-weight-moe/) — MarkTechPost · 12-18 16:24 · 海外
-  > Mistral AI released Mistral 5 Flash (422B total, 24B active) and Mistral 5 Nano (95B total, 6.7B active), open-weight MoE previews with 1M-t…
+- **[新模型]** [Mistral AI发布高效开源模型Mistral 5 Nano/Flash，性能逼近顶级闭源模型](https://news.google.com/rss/articles/CBMiXkFVX3lxTE5LcF9DNng3UVhtYUluVlhnbnFjRkNKTTRZMXBLRDk4V1FGXzhHX2JzZThDdHY0LVpqMkk5Yl9PNno1VkpXS2hRSGlZMGpXMGx4c2hjT19LbVgtSjZDaXc?oc=5) — Google News·SmartHey · 12-18 14:54 · 国内
+  > Mistral AI发布高效开源模型Mistral 5 Nano/Flash，性能逼近顶级闭源模型 SmartHey
 - **[免费]** [CopilotKit Releases OpenBot: A Free Grok Bot alternative for Enterprises](https://www.marktechpost.com/2026/12/17/copilotkit-openbot-open-source-grok-bot-alternative/) — MarkTechPost · 12-18 10:26 · 海外
   > CopilotKit released OpenBot, an open-source agent workspace where every Bot gets its own sandboxed computer. Teams can self-host it on Kuber…
 - **[新模型]** [Thinking Machines launches its real-time AI model in limited preview](https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/) — TechCrunch AI · 12-18 09:32 · 海外
@@ -142,17 +144,37 @@
   > French AI startup Mistral has released two smaller, highly capable open-weight models that rival Chinese competitors on performance and effi…
 - **[免费]** [Comfy Tatami: Open-Weight PBR Material Estimation, Free for Commercial Use](https://blog.comfy.org/p/comfy-tatami-open-weight-pbr-material) — Hacker News · 12-18 01:39 · 海外
   > Hacker News 讨论 0 条，3 分。
+- **[免费]** [轻量级AI模型免费开放API：开发者生态的变革与落地实践](https://news.google.com/rss/articles/CBMiW0FVX3lxTE8xUHl5aVNUUEw2dkpGcnI0dEtoSHVWcjVVd1BBQlhmWUpqSkp5UkZYdFJCTTU2MlY2eXUwTDNaQ1BKY1NpYkNzTGl4YUQyZGtvMXg5RWU0d1JOR3c?oc=5) — Google News·Baidu AI Cloud · 12-18 00:18 · 国内
+  > 轻量级AI模型免费开放API：开发者生态的变革与落地实践 Baidu AI Cloud
+- **[新模型]** [Perplexity Releases Hydra 1 Flash, a 321B Open-Weight Research Model](https://www.marktechpost.com/2026/12/17/perplexity-releases-hydra-1-flash-a-321b-open-weight-research-model/) — MarkTechPost · 12-17 22:14 · 海外
+  > Perplexity has released Perplexity Hydra 1 Flash, an open-weight model for web research. It can work alone or as a team of agents sharing th…
 - **[免费]** [推理成本不到7分钱！36B国产具身模型刷新榜单，现免费开放API](https://www.qbitai.com/2026/12/517829.html) — 量子位 · 12-17 19:50 · 国内
   > 跨本体跨任务零样本泛化
 - **[新模型]** [DeepSeek开源昇腾推理代码之后，轮到用国产大模型反过来优化国产芯片](https://www.qbitai.com/2026/12/517805.html) — 量子位 · 12-17 18:54 · 国内
   > 国产算力生态迎来新变量
+- **[免费]** [Is Google Gemini Free? Gemini AI Free Version Explained (2026)](https://news.google.com/rss/articles/CBMiS0FVX3lxTE5iREpNUDN0cWl4OUk2RWJuZHU1OUp5RVlQcXhjdmVISUtlb3NwZldETExEZnc5cHJJUm9BOGpxNmFHNjZvckFhVFdJZw?oc=5) — Google News·Fello AI · 12-17 16:00 · 海外
+  > Is Google Gemini Free? Gemini AI Free Version Explained (2026) Fello AI
+- **[新模型]** [国产开源大模型GLM-5.1正式发布：智能体工程领域的突破性进展](https://news.google.com/rss/articles/CBMiW0FVX3lxTE55TkN6OXV0Ym4wVGxpcGVOcnA5RXJTT0IxdTBDeDY0S2NNdXVXSEFEUTZVX1VkVmpaS0N2T21mVmdiYVlqTHRtbmpyUjZYSk04ekRfUzE4NE1TQkU?oc=5) — Google News·Baidu AI Cloud · 12-17 13:31 · 国内
+  > 国产开源大模型GLM-5.1正式发布：智能体工程领域的突破性进展 Baidu AI Cloud
 - **[新模型]** [腾讯混元发布Hy Image3.5，支撑精准可控的专业创作工作流](https://www.qbitai.com/2026/12/517675.html) — 量子位 · 12-17 11:24 · 国内
   > 内部盲测显示，Hy Image3.5较上一代Hy Image3.5 preview综合能力提升超过30%
 - **[免费]** [AI free tier will be abused. Here's what we did about it](https://trytex.ai/blog/free-credit-is-cash) — Hacker News · 12-17 11:06 · 海外
   > Hacker News 讨论 1 条，4 分。
+- **[免费]** [Gemini Live 1 在 Gemini 应用中免费开放：Duplex 1 仍仅限 API 使用](https://news.google.com/rss/articles/CBMihgFBVV95cUxPS2V1R1V6OTgwX0NtM1VKR2liWXZoY2Y4VktqWlFONFBLYVVIdDhVWUhrempFMFFwQnIta091dTZpbmtmNGdrREM3NnNrek04aTlrVHdtOHQ5MnkyeFBvazFCaFZlY2JNTUJBTHkxRU5rUFVMM09mTmtETnN4cWFSZm9SZWYxZw?oc=5) — Google News·OrcaRouter · 12-17 09:03 · 国内
+  > Gemini Live 1 在 Gemini 应用中免费开放：Duplex 1 仍仅限 API 使用 OrcaRouter
 - **[新模型]** [派早报：Google 发布决策模型 Gemini Decision 2 等](https://sspai.com/post/120876) — 少数派 · 12-17 08:40 · 国内
   > 字节跳动发布新款模型、微软推出多款小型 AI 模型等。 查看全文
 - **[新模型]** [刚刚，Gemini 又发新模型，但这次不敢给你用](https://www.ifanr.com/1702019?utm_source=rss&utm_medium=rss&utm_campaign) — 爱范儿 · 12-17 06:55 · 国内
   > 当「强到不能公开」成为 AI 厂商的新营销话术 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。
+- **[免费]** [混合思考模型开源与免费API调用：重塑AI开发者生态的技术实践](https://news.google.com/rss/articles/CBMiW0FVX3lxTE4yOXlEU0VpLXZWcmlEc1M4bGpVbUtpTjJTaHVVbXQ1cGpFYzlLRHVQd2ExSmYzOWgxS25TNGgxZlQ4NnZtM2JjWHAtei01enJNRlhNQ0U1RzhWRTQ?oc=5) — Google News·Baidu AI Cloud · 12-16 17:09 · 国内
+  > 混合思考模型开源与免费API调用：重塑AI开发者生态的技术实践 Baidu AI Cloud
+- **[免费]** [Best Free AI Models in 2026: Which Ones Cost Nothing and Where to Use Them](https://news.google.com/rss/articles/CBMiS0FVX3lxTE5FSGoyTkZPOWtOb0xLUld6QTBoamp3MGg0b2pjcURBaXk2dllWN3B6SlNvYUMxZzdIUnM2UG5JRlVvcDhoY1QxcVlBVQ?oc=5) — Google News·Fello AI · 12-16 16:00 · 海外
+  > Best Free AI Models in 2026: Which Ones Cost Nothing and Where to Use Them Fello AI
+- **[新模型]** [中国科大参与大模型训练基础设施研发，支撑 InfiX-V1 稳定高效训练与开源发布](https://news.google.com/rss/articles/CBMiV0FVX3lxTE4wcm5ueU5tZTFkMGlzRHVySGhaYjZJUDQwUmZTUGpqWmFILUppSUJLRXFOMWF2NDlTRnpJQjVuWDNZZm01ak9aRHE4WTYwUDYzS1ZHQ1dnRQ?oc=5) — Google News·中国科大新闻网 · 12-16 13:37 · 国内
+  > 中国科大参与大模型训练基础设施研发，支撑 InfiX-V1 稳定高效训练与开源发布 中国科大新闻网
+- **[免费]** [免费大模型API接入实战：四大平台统一调用与避坑指南](https://news.google.com/rss/articles/CBMiX0FVX3lxTE5qNmthYjJJOXFWSl9NMkpqY1F2R1l4RlRCQ3dIeVExRk1IdHJSWkk5TXNLMzNodzJJTTBHdzRPWnZTcDVYcEN0M2RKdC1zZzhpV3FnZ0RpWHF2NUJmRW9z?oc=5) — Google News·CSDN · 12-16 02:35 · 国内
+  > 免费大模型API接入实战：四大平台统一调用与避坑指南 CSDN
+- **[免费]** [大模型限时免费别急着领：先看懂免费形态与评估方法](https://news.google.com/rss/articles/CBMiX0FVX3lxTE9CWkFoNWhwci1yTk1vY2hwMG9BNTIxenh5MjRhczFWVFNSbXNjZGM5b2ExYzRyVlNqNTExV1pINV9xelY1NzlxSzduYVhqTmJrdWtickZQM2tqQzEyYVJJ?oc=5) — Google News·CSDN · 12-16 02:02 · 国内
+  > 大模型限时免费别急着领：先看懂免费形态与评估方法 CSDN
 
-*本期由程序抓取 OpenRouter、魔搭、Vercel AI Gateway、Kilo Code、OpenCode Zen、AirForce、Pollinations 公开接口与 RSS / Hacker News / Google News / OpenRouter 公告，并合并人工维护的免费渠道清单生成，不调用任何大模型；免费额度、限速与条款随时调整，请以各平台官网控制台为准。生成时间 2026-12-18T22:58:33。*
+*本期由程序抓取 OpenRouter、魔搭、Vercel AI Gateway、Kilo Code、OpenCode Zen、AirForce、Pollinations 公开接口与 RSS / Hacker News / Google News / OpenRouter 公告，并合并人工维护的免费渠道清单生成，不调用任何大模型；免费额度、限速与条款随时调整，请以各平台官网控制台为准。生成时间 2026-12-18T14:59:29。*
