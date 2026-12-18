@@ -369,7 +369,8 @@ def build_index(entries: list[dict]) -> str:
   <div style="padding:44px 14px 30px;">
   <p style="margin:0 0 10px;font-size:11px;font-weight:600;letter-spacing:3px;color:{ACCENT};">ARCHIVE</p>
   <h1 style="margin:0 0 8px;font-size:26px;font-weight:700;letter-spacing:-0.3px;color:{INK};">柠萌博客 · 往期归档</h1>
-  <p style="margin:0;font-size:13px;line-height:1.8;color:{MUTED};">挑出最值得看的技术新闻，每天一期。</p>
+  <p style="margin:0;font-size:13px;line-height:1.8;color:{MUTED};">挑出最值得看的技术新闻，每天一期。
+  <a href="ai.html" style="margin-left:6px;font-size:13px;color:{ACCENT};text-decoration:none;border-bottom:1px solid {ACCENT_SOFT};">免费 AI API 日报 →</a></p>
   </div>
   {''.join(rows)}
   <p style="margin:26px 0 0;padding:0 14px;font-size:11px;letter-spacing:0.5px;color:{FAINT};text-align:center;">共 {len(entries)} 期</p>

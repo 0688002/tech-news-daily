@@ -6,6 +6,8 @@
 
 产物示例：`output/2026-12-08.html`、`output/2026-12-08.md`、`output/2026-12-08.json`，另有封面 `output/2026-12-08-cover.png`。`output/new.*` 和 `output/new-cover.png` 每次生成后覆盖为最新一期。
 
+同仓库还跑第二条独立流水线——**免费 AI API 日报**，每天更新 `output/ai.html`、`output/ai.md`、`output/ai.json`（详见下文「免费 AI API 日报」一节）。
+
 ---
 
 ## 它每天做什么
@@ -84,6 +86,30 @@ Windows 下也可以直接双击 `run.bat`。
 因为图片是 base64 内联的，粘贴时会一并带过去；如果个别图片没过去，从 `images/2026-12-08/` 里手动上传即可。
 `output/2026-12-08.md` 是同一篇的 Markdown 版，方便复制到其他平台。
 
+## 免费 AI API 日报（ai.html / ai.md / ai.json）
+
+第二条独立产物：每天收集国内外「免费 AI API」相关消息，固定输出 `output/ai.html`、`output/ai.md`、`output/ai.json`（文件每次覆盖为最新一期，`ai.json` 里保留最近 14 天的标题历史）。
+
+```bash
+python ai_news.py                # 生成最新一期
+python ai_news.py --mock         # 不调模型，只验证抓取和排版
+python ai_news.py --date 2026-12-18 --top 7
+```
+
+Windows 双击 `run-ai.bat`；Actions 是 `.github/workflows/daily-ai.yml`，北京时间 07:45 起跑，07:45 / 08:00 / 08:15 / 08:30 共 4 次补跑，`ai.json` 已是当天日期就跳过。
+
+每期包含四块：
+
+1. **本期消息**：从 RSS（量子位、InfoQ、开源中国、雷峰网、钛媒体、IT之家、爱范儿、掘金、少数派，以及 TechCrunch AI、VentureBeat、Google AI Blog、OpenAI News、Ollama、Simon Willison、GitHub Blog、Cloudflare、NVIDIA、AWS ML、KDnuggets、MarkTechPost、Hugging Face、The Verge、Mistral、r/LocalLLaMA）+ Hacker News Algolia 搜索 + Google News RSS 搜索里，按关键词筛出「免费额度 / 免费模型 / 体验金 / 限时免费 / API 降价」相关消息，去重、打分后交给模型写成中文简报（每条含值不值得薅的点评）；模型不可用时走规则摘录稿。
+2. **免费模型池（实时接口）**：
+   - OpenRouter 模型表 `https://openrouter.ai/api/v1/models`，筛出 prompt / completion 都为 0 的文本模型，标注上下文、上架时间、开源权重、近 7 天新增；
+   - 魔搭 ModelScope 免费推理 API `https://api-inference.modelscope.cn/v1/models`，列出当前可用的国内免费推理模型。
+   - 与上一期 `ai.json` 对比，自动标出「新增」「下架 / 转收费」。
+3. **免费额度清单（人工维护）**：国内（智谱、阿里百炼、百度千帆、火山方舟、腾讯混元、讯飞星火、硅基流动、魔搭、MiniMax、Kimi）与海外（OpenRouter、Google AI Studio、Groq、Mistral、Cerebras、GitHub Models、Cloudflare Workers AI、Together、Hugging Face、Cohere、NVIDIA NIM、Ollama）的入口与大致额度，写明以官网为准。改 `wn/freeai_sources.py` 的 `FREE_TIERS` 即可增删。
+4. **上手提示**：模型给出的限速、数据条款、实名/信用卡、备用 provider 等避坑建议。
+
+相关文件：`ai_news.py`（入口）、`wn/freeai_sources.py`（源 + 清单）、`wn/freeai.py`（抓取、筛选、OpenRouter / 魔搭接口、对比）、`wn/freeai_ai.py`（提示词与兜底稿）、`wn/freeai_render.py`（HTML / Markdown）。`FREEAUTO_MAX_AGE_HOURS` 可调抓取窗口，默认 72 小时。
+
 ## 栏目切换（按星期）
 
 出稿日期决定栏目，不用改配置：
@@ -138,6 +164,7 @@ python main.py --top 8 --pool 40     # 8 条正文 / 候选池 40 条
 | `YOUTUBE_ENABLED` | 1 | 是否抓 YouTube |
 | `YOUTUBE_TRANSCRIPT` | 1 | 是否尝试解析字幕 |
 | `YOUTUBE_TRANSCRIPT_LIMIT` | 4 | 最多给几条视频取字幕 |
+| `FREEAUTO_MAX_AGE_HOURS` | 72 | 免费 AI API 日报只收最近这些小时的消息 |
 | `WX_ACCOUNT_NAME` | 柠萌博客 | 公众号名（提示词里用） |
 
 ## 去 AI 味
@@ -174,7 +201,8 @@ python main.py --top 8 --pool 40     # 8 条正文 / 候选池 40 条
 ## 目录结构
 
 ```
-main.py                  入口
+main.py                  主刊入口（每天 5 条技术精选）
+ai_news.py               免费 AI API 日报入口
 wn/
   config.py              配置加载
   sources.py             RSS 源 / 分类 / 配色
@@ -190,11 +218,16 @@ wn/
   images.py              新闻 OG 图 / 缩略图下载、压缩与内联
   cover.py               封面图：AI 出底图 + 程序绘制兜底
   render.py              公众号 HTML / Markdown / 归档页
+  freeai_sources.py      免费 AI API 日报：RSS / HN 搜索词 / 免费额度清单
+  freeai.py              免费 AI API 日报：抓取、关键词筛选、OpenRouter / 魔搭接口、对比
+  freeai_ai.py           免费 AI API 日报：提示词、规范化、规则兜底稿
+  freeai_render.py       免费 AI API 日报：HTML / Markdown
   common.py              HTTP、清洗、URL 规范化
 SKILL.md                 去 AI 味技能（可直接编辑）
-output/                  每天文章、new.* 最新副本、封面图与归档页
+output/                  每天文章、new.* 最新副本、ai.html/md/json、封面图与归档页
 images/                  当天新闻配图
-.github/workflows/daily.yml
+.github/workflows/daily.yml     主刊（每天北京时间 06:42 起）
+.github/workflows/daily-ai.yml  免费 AI API 日报（每天北京时间 07:45 起）
 ```
 
 ## 常见问题
