@@ -1,9 +1,9 @@
 {
   "kind": "freeai",
   "date": "2026-12-18",
-  "generated_at": "2026-12-18T14:09:51",
-  "title": "免费 AI API 清单：13 个渠道、58 个免费模型",
-  "digest": "国内 5 家、海外 8 家免费 AI API 渠道，按免费方式列清免费模型与免费量；实时接口另有 OpenRouter 免费文本模型 15 个（近 7 天新增 2 个）、魔搭免费推理模型 43 个（近 7 天新增 1 个）。",
+  "generated_at": "2026-12-18T22:53:03",
+  "title": "免费 AI API 清单：18 个渠道、71 个免费模型",
+  "digest": "国内 5 家、海外 13 家免费 AI API 渠道，按免费方式列清免费模型与免费量；实时接口从 7 个聚合网关 / 社区代理筛出并去重合并 71 个免费文本模型（近 7 天新增 4 个），按能力强度估算由高到低排列；另有近 72 小时 16 条免费 / 新模型 / 调价动态。全部规则抓取，不调用模型。",
   "channels": {
     "国内": [
       {
@@ -73,6 +73,61 @@
         "api_base": "https://openrouter.ai/api/v1",
         "console": "https://openrouter.ai/models?max_price=0",
         "note": "免费额度可能被用于改进服务，别喂敏感数据"
+      },
+      {
+        "name": "OpenCode Zen",
+        "region": "海外",
+        "group": "长期免费模型",
+        "method": "免费模型（-free 后缀）",
+        "models": "Big Pickle / DeepSeek-V4.1-Flash / Nemotron-3.5 等（见下方实时清单）",
+        "quota": "带 -free 后缀的模型免费但限速，其他模型按量计费",
+        "api_base": "https://opencode.ai/zen/v1",
+        "console": "https://opencode.ai/zen",
+        "note": "OpenCode 聚合网关，部分 stealth 模型限时免费"
+      },
+      {
+        "name": "Vercel AI Gateway",
+        "region": "海外",
+        "group": "长期免费模型",
+        "method": "0 价模型",
+        "models": "Nemotron-3.5-Lightning / Flint / SubQ 等 0 价模型（见下方实时清单）",
+        "quota": "输入输出标价均为 $0 的模型免费调用，其余按量；需 Vercel 账号",
+        "api_base": "https://ai-gateway.vercel.sh/v1",
+        "console": "https://vercel.com/ai-gateway",
+        "note": ""
+      },
+      {
+        "name": "Kilo Code Gateway",
+        "region": "海外",
+        "group": "长期免费模型",
+        "method": "isFree 免费模型",
+        "models": "Upstage Solar Mini / Nemotron / GLM-5.3 等（见下方实时清单）",
+        "quota": "标记 isFree 的模型免费但限速，其他按量计费",
+        "api_base": "https://api.kilocode.ai/api/openrouter/v1",
+        "console": "https://kilocode.ai",
+        "note": "社区聚合网关，免费模型列表与 OpenRouter 有不少重合"
+      },
+      {
+        "name": "AirForce",
+        "region": "海外",
+        "group": "免费层（限速）",
+        "method": "free 档模型",
+        "models": "Mistral Large / Codestral / Ministral 等 Mistral 系列",
+        "quota": "free 档限速免费，其余模型按量计费",
+        "api_base": "https://api.airforce/v1",
+        "console": "https://api.airforce",
+        "note": "社区聚合网关，free 档以 Mistral 系为主"
+      },
+      {
+        "name": "Pollinations",
+        "region": "海外",
+        "group": "免费层（限速）",
+        "method": "匿名免费模型",
+        "models": "openai-fast（GPT-6 Luna）",
+        "quota": "匿名档免注册但限速，适合测试",
+        "api_base": "https://text.pollinations.ai/openai",
+        "console": "https://pollinations.ai",
+        "note": "社区免费代理，稳定性有限"
       },
       {
         "name": "Google AI Studio（Gemini API）",
@@ -155,1165 +210,2910 @@
   },
   "models": [
     {
-      "id": "google/lyria-4",
-      "url": "https://openrouter.ai/google/lyria-4",
-      "source": "OpenRouter",
-      "context": 1048576,
-      "created": "2026-12-15",
-      "is_new": true,
-      "open_weight": false,
-      "modality": "text+audio->text+audio"
-    },
-    {
-      "id": "scaledown/toolcall-fast:free",
-      "url": "https://openrouter.ai/scaledown/toolcall-fast:free",
-      "source": "OpenRouter",
-      "context": 100000,
-      "created": "2026-12-15",
-      "is_new": true,
-      "open_weight": false,
-      "modality": "text->text"
-    },
-    {
-      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2026-12-15",
-      "is_new": true,
-      "open_weight": false,
-      "modality": ""
-    },
-    {
-      "id": "XingChen-AGI/Xing4.0-29B-A4B",
-      "url": "https://modelscope.cn/models/XingChen-AGI/Xing4.0-29B-A4B",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2026-12-09",
-      "is_new": false,
-      "open_weight": false,
-      "modality": ""
-    },
-    {
-      "id": "XingChen-AGI/Xing4.0-29B-Intent",
-      "url": "https://modelscope.cn/models/XingChen-AGI/Xing4.0-29B-Intent",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2026-12-09",
-      "is_new": false,
-      "open_weight": false,
-      "modality": ""
-    },
-    {
-      "id": "Qwen/Qwen4-35B-A3B",
-      "url": "https://modelscope.cn/models/Qwen/Qwen4-35B-A3B",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2026-12-04",
-      "is_new": false,
-      "open_weight": false,
-      "modality": ""
-    },
-    {
-      "id": "recursive/flint-v1.1:free",
-      "url": "https://openrouter.ai/recursive/flint-v1.1:free",
-      "source": "OpenRouter",
-      "context": 262144,
-      "created": "2026-12-02",
-      "is_new": false,
-      "open_weight": true,
-      "modality": "text->text"
-    },
-    {
-      "id": "scaledown/toolcall:free",
-      "url": "https://openrouter.ai/scaledown/toolcall:free",
-      "source": "OpenRouter",
-      "context": 1000000,
-      "created": "2026-12-01",
-      "is_new": false,
-      "open_weight": false,
-      "modality": "text->text"
-    },
-    {
-      "id": "XingChen-AGI/Xing4.1-Preview",
-      "url": "https://modelscope.cn/models/XingChen-AGI/Xing4.1-Preview",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2026-11-30",
-      "is_new": false,
-      "open_weight": false,
-      "modality": ""
-    },
-    {
-      "id": "liquid/lfm-3-1.7b:free",
-      "url": "https://openrouter.ai/liquid/lfm-3-1.7b:free",
-      "source": "OpenRouter",
-      "context": 262144,
-      "created": "2026-11-06",
-      "is_new": false,
-      "open_weight": true,
-      "modality": "text->text"
-    },
-    {
-      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2026-10-19",
-      "is_new": false,
-      "open_weight": false,
-      "modality": ""
-    },
-    {
-      "id": "nvidia/nemotron-3.5-super-vl:free",
-      "url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free",
-      "source": "OpenRouter",
-      "context": 1000000,
-      "created": "2026-10-15",
-      "is_new": false,
-      "open_weight": true,
-      "modality": "text+image+video->text"
-    },
-    {
-      "id": "stepfun-ai/Step-5-Preview",
-      "url": "https://modelscope.cn/models/stepfun-ai/Step-5-Preview",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2026-10-14",
-      "is_new": false,
-      "open_weight": false,
-      "modality": ""
-    },
-    {
-      "id": "deepseek-ai/DeepSeek-V4.1-Flash",
-      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2026-09-14",
-      "is_new": false,
-      "open_weight": false,
-      "modality": ""
-    },
-    {
-      "id": "nex-agi/Nex-N2.5-mini",
-      "url": "https://modelscope.cn/models/nex-agi/Nex-N2.5-mini",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2026-09-11",
-      "is_new": false,
-      "open_weight": false,
-      "modality": ""
-    },
-    {
-      "id": "nex-agi/Nex-N2.5-Pro",
-      "url": "https://modelscope.cn/models/nex-agi/Nex-N2.5-Pro",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2026-09-11",
-      "is_new": false,
-      "open_weight": false,
-      "modality": ""
-    },
-    {
-      "id": "Qwen/Qwen3.8-Flash-Next",
-      "url": "https://modelscope.cn/models/Qwen/Qwen3.8-Flash-Next",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2026-08-26",
-      "is_new": false,
-      "open_weight": false,
-      "modality": ""
-    },
-    {
-      "id": "early-access/EA-29B-A4B",
-      "url": "https://modelscope.cn/models/early-access/EA-29B-A4B",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2026-08-21",
-      "is_new": false,
-      "open_weight": false,
-      "modality": ""
-    },
-    {
-      "id": "Qwen/Qwen3.8-27B",
-      "url": "https://modelscope.cn/models/Qwen/Qwen3.8-27B",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2026-08-19",
-      "is_new": false,
-      "open_weight": false,
-      "modality": ""
-    },
-    {
-      "id": "z-ai/glm-5.3:free",
-      "url": "https://openrouter.ai/z-ai/glm-5.3:free",
-      "source": "OpenRouter",
-      "context": 1048576,
-      "created": "2026-08-18",
-      "is_new": false,
-      "open_weight": true,
-      "modality": "text->text"
-    },
-    {
       "id": "deepseek-ai/DeepSeek-V4-Pro-0813",
+      "name": "DeepSeek-V4-Pro-0813",
+      "provider": "deepseek-ai",
       "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Pro-0813",
       "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
       "context": 0,
       "created": "2026-08-18",
       "is_new": false,
       "open_weight": false,
-      "modality": ""
-    },
-    {
-      "id": "nvidia/nemotron-3.5-lightning:free",
-      "url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning:free",
-      "source": "OpenRouter",
-      "context": 1000000,
-      "created": "2026-08-11",
-      "is_new": false,
-      "open_weight": true,
-      "modality": "text->text"
-    },
-    {
-      "id": "deepseek-ai/DeepSeek-V4-Flash-0731",
-      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Flash-0731",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2026-08-03",
-      "is_new": false,
-      "open_weight": false,
-      "modality": ""
-    },
-    {
-      "id": "moonshotai/Kimi-K3.1-Pro",
-      "url": "https://modelscope.cn/models/moonshotai/Kimi-K3.1-Pro",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2026-07-28",
-      "is_new": false,
-      "open_weight": false,
-      "modality": ""
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 97
     },
     {
       "id": "deepseek-ai/DeepSeek-V4-Pro",
+      "name": "DeepSeek-V4-Pro",
+      "provider": "deepseek-ai",
       "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Pro",
       "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
       "context": 0,
       "created": "2026-06-24",
       "is_new": false,
       "open_weight": false,
-      "modality": ""
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 96
     },
     {
-      "id": "ZhipuAI/GLM-5.2",
-      "url": "https://modelscope.cn/models/ZhipuAI/GLM-5.2",
+      "id": "moonshotai/Kimi-K3.1-Pro",
+      "name": "Kimi-K3.1-Pro",
+      "provider": "moonshotai",
+      "url": "https://modelscope.cn/models/moonshotai/Kimi-K3.1-Pro",
       "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
       "context": 0,
-      "created": "2026-06-17",
+      "created": "2026-07-28",
       "is_new": false,
       "open_weight": false,
-      "modality": ""
-    },
-    {
-      "id": "MiniMax/MiniMax-M3",
-      "url": "https://modelscope.cn/models/MiniMax/MiniMax-M3",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2026-06-12",
-      "is_new": false,
-      "open_weight": false,
-      "modality": ""
-    },
-    {
-      "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
-      "source": "OpenRouter",
-      "context": 1000000,
-      "created": "2026-06-04",
-      "is_new": false,
-      "open_weight": true,
-      "modality": "text->text"
-    },
-    {
-      "id": "stepfun-ai/Step-3.7-Flash",
-      "url": "https://modelscope.cn/models/stepfun-ai/Step-3.7-Flash",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2026-05-29",
-      "is_new": false,
-      "open_weight": false,
-      "modality": ""
-    },
-    {
-      "id": "Shanghai_AI_Laboratory/Intern-S2-Preview",
-      "url": "https://modelscope.cn/models/Shanghai_AI_Laboratory/Intern-S2-Preview",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2026-05-15",
-      "is_new": false,
-      "open_weight": false,
-      "modality": ""
-    },
-    {
-      "id": "MedAIBase/AntAngelMed",
-      "url": "https://modelscope.cn/models/MedAIBase/AntAngelMed",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2026-05-11",
-      "is_new": false,
-      "open_weight": false,
-      "modality": ""
-    },
-    {
-      "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-      "url": "https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-      "source": "OpenRouter",
-      "context": 256000,
-      "created": "2026-04-28",
-      "is_new": false,
-      "open_weight": true,
-      "modality": "text+image+audio+video->text"
-    },
-    {
-      "id": "google/gemma-4-26b-a4b-it:free",
-      "url": "https://openrouter.ai/google/gemma-4-26b-a4b-it:free",
-      "source": "OpenRouter",
-      "context": 262144,
-      "created": "2026-04-03",
-      "is_new": false,
-      "open_weight": true,
-      "modality": "text+image+video->text"
-    },
-    {
-      "id": "google/gemma-4-31b-it:free",
-      "url": "https://openrouter.ai/google/gemma-4-31b-it:free",
-      "source": "OpenRouter",
-      "context": 262144,
-      "created": "2026-04-02",
-      "is_new": false,
-      "open_weight": true,
-      "modality": "text+image+video->text"
-    },
-    {
-      "id": "google/lyria-3-pro-preview",
-      "url": "https://openrouter.ai/google/lyria-3-pro-preview",
-      "source": "OpenRouter",
-      "context": 1048576,
-      "created": "2026-03-30",
-      "is_new": false,
-      "open_weight": false,
-      "modality": "text+image->text+audio"
-    },
-    {
-      "id": "google/lyria-3-clip-preview",
-      "url": "https://openrouter.ai/google/lyria-3-clip-preview",
-      "source": "OpenRouter",
-      "context": 1048576,
-      "created": "2026-03-30",
-      "is_new": false,
-      "open_weight": false,
-      "modality": "text+image->text+audio"
-    },
-    {
-      "id": "Qwen/Qwen3.5-122B-A10B",
-      "url": "https://modelscope.cn/models/Qwen/Qwen3.5-122B-A10B",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2026-02-25",
-      "is_new": false,
-      "open_weight": false,
-      "modality": ""
-    },
-    {
-      "id": "Qwen/Qwen3.5-27B",
-      "url": "https://modelscope.cn/models/Qwen/Qwen3.5-27B",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2026-02-25",
-      "is_new": false,
-      "open_weight": false,
-      "modality": ""
-    },
-    {
-      "id": "Qwen/Qwen3.5-35B-A3B",
-      "url": "https://modelscope.cn/models/Qwen/Qwen3.5-35B-A3B",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2026-02-25",
-      "is_new": false,
-      "open_weight": false,
-      "modality": ""
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 95
     },
     {
       "id": "Qwen/Qwen3.5-397B-A17B",
+      "name": "Qwen3.5-397B-A17B",
+      "provider": "Qwen",
       "url": "https://modelscope.cn/models/Qwen/Qwen3.5-397B-A17B",
       "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
       "context": 0,
       "created": "2026-02-16",
       "is_new": false,
       "open_weight": false,
-      "modality": ""
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 94
     },
     {
-      "id": "meituan-longcat/LongCat-Flash-Lite",
-      "url": "https://modelscope.cn/models/meituan-longcat/LongCat-Flash-Lite",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2026-02-06",
-      "is_new": false,
-      "open_weight": false,
-      "modality": ""
-    },
-    {
-      "id": "stepfun-ai/Step-3.5-Flash",
-      "url": "https://modelscope.cn/models/stepfun-ai/Step-3.5-Flash",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2026-02-04",
-      "is_new": false,
-      "open_weight": false,
-      "modality": ""
-    },
-    {
-      "id": "openrouter/free",
-      "url": "https://openrouter.ai/openrouter/free",
+      "id": "z-ai/glm-5.3:free",
+      "name": "Z.ai: GLM 5.3 (free)",
+      "provider": "z-ai",
+      "url": "https://openrouter.ai/z-ai/glm-5.3:free",
       "source": "OpenRouter",
+      "sources": [
+        "OpenRouter",
+        "Kilo"
+      ],
+      "context": 1048576,
+      "created": "2026-08-18",
+      "is_new": false,
+      "open_weight": true,
+      "reasoning": true,
+      "modality": "text->text",
+      "description": "GLM-5.3 is a large-scale reasoning model from Z.ai, built for complex software engineering and long-horizon agent tasks. It supports text input and o…",
+      "power": 93
+    },
+    {
+      "id": "Qwen/Qwen4-35B-A3B",
+      "name": "Qwen4-35B-A3B",
+      "provider": "Qwen",
+      "url": "https://modelscope.cn/models/Qwen/Qwen4-35B-A3B",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-12-04",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 92
+    },
+    {
+      "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "name": "NVIDIA: Nemotron 3 Ultra (free)",
+      "provider": "nvidia",
+      "url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "source": "OpenRouter",
+      "sources": [
+        "OpenRouter",
+        "Kilo"
+      ],
+      "context": 1000000,
+      "created": "2026-06-04",
+      "is_new": false,
+      "open_weight": true,
+      "reasoning": true,
+      "modality": "text->text",
+      "description": "NVIDIA Nemotron 3 Ultra is an open frontier-reasoning and orchestration model from NVIDIA, with 55B active parameters out of 550B total (MoE). Built…",
+      "power": 91
+    },
+    {
+      "id": "MiniMax/MiniMax-M3",
+      "name": "MiniMax-M3",
+      "provider": "MiniMax",
+      "url": "https://modelscope.cn/models/MiniMax/MiniMax-M3",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-06-12",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 90
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "provider": "deepseek-ai",
+      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-10-19",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 90
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "name": "DeepSeek-V4.1-Flash",
+      "provider": "deepseek-ai",
+      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash",
+      "source": "魔搭",
+      "sources": [
+        "魔搭",
+        "OpenCode"
+      ],
       "context": 200000,
-      "created": "2026-02-01",
-      "is_new": false,
-      "open_weight": false,
-      "modality": "text+image->text"
+      "created": "2026-12-14",
+      "is_new": true,
+      "open_weight": true,
+      "reasoning": true,
+      "modality": "",
+      "description": "December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building",
+      "power": 90
     },
     {
-      "id": "ZhipuAI/GLM-4.7-Flash",
-      "url": "https://modelscope.cn/models/ZhipuAI/GLM-4.7-Flash",
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "name": "DeepSeek-V4.1-Flash-1017",
+      "provider": "deepseek-ai",
+      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
       "context": 0,
-      "created": "2026-01-19",
-      "is_new": false,
+      "created": "2026-12-15",
+      "is_new": true,
       "open_weight": false,
-      "modality": ""
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 90
     },
     {
-      "id": "MusePublic/Qwen-Image-Edit",
-      "url": "https://modelscope.cn/models/MusePublic/Qwen-Image-Edit",
+      "id": "ZhipuAI/GLM-5.2",
+      "name": "GLM-5.2",
+      "provider": "ZhipuAI",
+      "url": "https://modelscope.cn/models/ZhipuAI/GLM-5.2",
       "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
       "context": 0,
-      "created": "2025-10-10",
+      "created": "2026-06-17",
       "is_new": false,
       "open_weight": false,
-      "modality": ""
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 89
     },
     {
-      "id": "Qwen/Qwen-Image-Edit",
-      "url": "https://modelscope.cn/models/Qwen/Qwen-Image-Edit",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2025-10-10",
+      "id": "nvidia/nemotron-3.5-super-vl:free",
+      "name": "NVIDIA: Nemotron 3.5 Super VL (free)",
+      "provider": "nvidia",
+      "url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free",
+      "source": "OpenRouter",
+      "sources": [
+        "OpenRouter",
+        "Kilo",
+        "OpenCode"
+      ],
+      "context": 1048576,
+      "created": "2026-10-15",
       "is_new": false,
-      "open_weight": false,
-      "modality": ""
+      "open_weight": true,
+      "reasoning": true,
+      "modality": "text+image+video->text",
+      "description": "NVIDIA Nemotron 3.5 Super VL is an open multimodal mixture-of-experts model from NVIDIA, with 12B active parameters out of 120B total. It takes text…",
+      "power": 88
     },
     {
-      "id": "OpenGVLab/InternVL3_5-241B-A28B",
-      "url": "https://modelscope.cn/models/OpenGVLab/InternVL3_5-241B-A28B",
+      "id": "stepfun-ai/Step-5-Preview",
+      "name": "Step-5-Preview",
+      "provider": "stepfun-ai",
+      "url": "https://modelscope.cn/models/stepfun-ai/Step-5-Preview",
       "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
       "context": 0,
-      "created": "2025-09-29",
+      "created": "2026-10-14",
       "is_new": false,
       "open_weight": false,
-      "modality": ""
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 87
     },
     {
-      "id": "Shanghai_AI_Laboratory/Intern-S1",
-      "url": "https://modelscope.cn/models/Shanghai_AI_Laboratory/Intern-S1",
+      "id": "Qwen/Qwen3.5-122B-A10B",
+      "name": "Qwen3.5-122B-A10B",
+      "provider": "Qwen",
+      "url": "https://modelscope.cn/models/Qwen/Qwen3.5-122B-A10B",
       "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
       "context": 0,
-      "created": "2025-09-29",
+      "created": "2026-02-25",
       "is_new": false,
       "open_weight": false,
-      "modality": ""
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 86
     },
     {
-      "id": "Shanghai_AI_Laboratory/Intern-S1-mini",
-      "url": "https://modelscope.cn/models/Shanghai_AI_Laboratory/Intern-S1-mini",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2025-09-29",
+      "id": "muse-ember-1.1-free",
+      "name": "Muse Ember 1.1 Free",
+      "provider": "opencode",
+      "url": "https://opencode.ai/zen",
+      "source": "OpenCode",
+      "sources": [
+        "OpenCode"
+      ],
+      "context": 1048576,
+      "created": "2026-12-08",
       "is_new": false,
       "open_weight": false,
-      "modality": ""
+      "reasoning": true,
+      "modality": "",
+      "description": "Muse Ember 1.1 is Meta's efficient reasoning model for agent work, free for a limited time",
+      "power": 86
     },
     {
-      "id": "MiniMax/MiniMax-M1-80k",
-      "url": "https://modelscope.cn/models/MiniMax/MiniMax-M1-80k",
+      "id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+      "name": "DeepSeek-V4-Flash-0731",
+      "provider": "deepseek-ai",
+      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Flash-0731",
       "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
       "context": 0,
-      "created": "2025-06-29",
+      "created": "2026-08-03",
       "is_new": false,
       "open_weight": false,
-      "modality": ""
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 85
     },
     {
-      "id": "PaddlePaddle/ERNIE-4.5-0.3B-PT",
-      "url": "https://modelscope.cn/models/PaddlePaddle/ERNIE-4.5-0.3B-PT",
+      "id": "XingChen-AGI/Xing4.1-Preview",
+      "name": "Xing4.1-Preview",
+      "provider": "XingChen-AGI",
+      "url": "https://modelscope.cn/models/XingChen-AGI/Xing4.1-Preview",
       "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
       "context": 0,
-      "created": "2025-06-29",
+      "created": "2026-11-30",
       "is_new": false,
       "open_weight": false,
-      "modality": ""
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 85
     },
     {
-      "id": "PaddlePaddle/ERNIE-4.5-21B-A3B-PT",
-      "url": "https://modelscope.cn/models/PaddlePaddle/ERNIE-4.5-21B-A3B-PT",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2025-06-29",
+      "id": "big-pickle",
+      "name": "Big Pickle",
+      "provider": "opencode",
+      "url": "https://opencode.ai/zen",
+      "source": "OpenCode",
+      "sources": [
+        "OpenCode"
+      ],
+      "context": 200000,
+      "created": "2025-10-17",
       "is_new": false,
       "open_weight": false,
-      "modality": ""
+      "reasoning": true,
+      "modality": "",
+      "description": "Reasoning model for deliberate analysis, multi-step problem solving, and tool use",
+      "power": 84
+    },
+    {
+      "id": "subquadratic/subq-savant-1.4",
+      "name": "SubQ Savant 1.4",
+      "provider": "subquadratic",
+      "url": "https://vercel.com/ai-gateway/models/subquadratic/subq-savant-1.4",
+      "source": "Vercel",
+      "sources": [
+        "Vercel",
+        "OpenCode"
+      ],
+      "context": 4194304,
+      "created": "2026-12-04",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": true,
+      "modality": "",
+      "description": "SubQ Savant 1.4 is Subquadratic's long-context reasoning model. It reads up to 4,194,304 tokens in one request, always reasons before it answers, and…",
+      "power": 84
+    },
+    {
+      "id": "nex-agi/Nex-N2.5-Pro",
+      "name": "Nex-N2.5-Pro",
+      "provider": "nex-agi",
+      "url": "https://modelscope.cn/models/nex-agi/Nex-N2.5-Pro",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-09-11",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 82
+    },
+    {
+      "id": "stealth/glyph-cluster",
+      "name": "Glyph Cluster",
+      "provider": "stealth",
+      "url": "https://vercel.com/ai-gateway/models/stealth/glyph-cluster",
+      "source": "Vercel",
+      "sources": [
+        "Vercel",
+        "Kilo"
+      ],
+      "context": 256000,
+      "created": "2026-10-07",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": true,
+      "modality": "",
+      "description": "Glyph Cluster is an anonymous reasoning model in early access. Prompts and outputs will be retained by the provider.",
+      "power": 82
+    },
+    {
+      "id": "Shanghai_AI_Laboratory/Intern-S2-Preview",
+      "name": "Intern-S2-Preview",
+      "provider": "Shanghai_AI_Laboratory",
+      "url": "https://modelscope.cn/models/Shanghai_AI_Laboratory/Intern-S2-Preview",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-05-15",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 81
+    },
+    {
+      "id": "iceman-free",
+      "name": "Iceman Free",
+      "provider": "opencode",
+      "url": "https://opencode.ai/zen",
+      "source": "OpenCode",
+      "sources": [
+        "OpenCode"
+      ],
+      "context": 262144,
+      "created": "2026-11-06",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": true,
+      "modality": "",
+      "description": "Stealth model, free for a limited time",
+      "power": 80
+    },
+    {
+      "id": "hy4-flash-free",
+      "name": "Hy4 flash Free",
+      "provider": "opencode",
+      "url": "https://opencode.ai/zen",
+      "source": "OpenCode",
+      "sources": [
+        "OpenCode"
+      ],
+      "context": 1048576,
+      "created": "2026-11-16",
+      "is_new": false,
+      "open_weight": true,
+      "reasoning": true,
+      "modality": "",
+      "description": "Tencent's lower-cost Hy4 tier for everyday agent and productivity tasks, with image understanding and a 1M-token context window.",
+      "power": 80
+    },
+    {
+      "id": "openai-fast",
+      "name": "openai-fast",
+      "provider": "pollinations",
+      "url": "https://pollinations.ai",
+      "source": "Pollinations",
+      "sources": [
+        "Pollinations"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": true,
+      "modality": "",
+      "description": "GPT-6 Luna, no reasoning (Azure)",
+      "power": 79
+    },
+    {
+      "id": "nvidia/nemotron-3.5-lightning:free",
+      "name": "NVIDIA: Nemotron 3.5 Lightning (free)",
+      "provider": "nvidia",
+      "url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning:free",
+      "source": "OpenRouter",
+      "sources": [
+        "OpenRouter",
+        "Vercel",
+        "Kilo",
+        "OpenCode"
+      ],
+      "context": 1000000,
+      "created": "2026-10-14",
+      "is_new": false,
+      "open_weight": true,
+      "reasoning": true,
+      "modality": "text->text",
+      "description": "NVIDIA Nemotron 3.5 Lightning is an open mixture-of-experts model from NVIDIA, with 3B active parameters out of 30B total. It is suited for high-thro…",
+      "power": 79
+    },
+    {
+      "id": "google/gemma-4-31b-it:free",
+      "name": "Google: Gemma 4 31B (free)",
+      "provider": "google",
+      "url": "https://openrouter.ai/google/gemma-4-31b-it:free",
+      "source": "OpenRouter",
+      "sources": [
+        "OpenRouter"
+      ],
+      "context": 262144,
+      "created": "2026-04-02",
+      "is_new": false,
+      "open_weight": true,
+      "reasoning": true,
+      "modality": "text+image+video->text",
+      "description": "Gemma 4 31B Instruct is Google DeepMind's 30.7B dense multimodal model supporting text and image input with text output. Features a 256K token contex…",
+      "power": 78
+    },
+    {
+      "id": "Qwen/Qwen3.8-27B",
+      "name": "Qwen3.8-27B",
+      "provider": "Qwen",
+      "url": "https://modelscope.cn/models/Qwen/Qwen3.8-27B",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-08-19",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 78
+    },
+    {
+      "id": "recursive/flint-v1.1:free",
+      "name": "Recursive: Flint 1.1 (free)",
+      "provider": "recursive",
+      "url": "https://openrouter.ai/recursive/flint-v1.1:free",
+      "source": "OpenRouter",
+      "sources": [
+        "OpenRouter",
+        "Vercel",
+        "Kilo",
+        "OpenCode"
+      ],
+      "context": 262144,
+      "created": "2026-12-02",
+      "is_new": false,
+      "open_weight": true,
+      "reasoning": true,
+      "modality": "text->text",
+      "description": "Flint 1.1 is an open-weight mixture-of-experts model from Recursive, with about 2.5B active parameters out of 39.8B total, built for coding agents. I…",
+      "power": 77
+    },
+    {
+      "id": "quiverai/arrow-2.5",
+      "name": "Arrow 2.5",
+      "provider": "quiverai",
+      "url": "https://vercel.com/ai-gateway/models/quiverai/arrow-2.5",
+      "source": "Vercel",
+      "sources": [
+        "Vercel"
+      ],
+      "context": 131072,
+      "created": "2026-12-15",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": true,
+      "modality": "",
+      "description": "Preview SVG generation model from QuiverAI that generates, edits, vectorizes and animates SVGs, including icon generation and editing, from text, ima…",
+      "power": 77
     },
     {
       "id": "PaddlePaddle/ERNIE-4.5-300B-A47B-PT",
+      "name": "ERNIE-4.5-300B-A47B-PT",
+      "provider": "PaddlePaddle",
       "url": "https://modelscope.cn/models/PaddlePaddle/ERNIE-4.5-300B-A47B-PT",
       "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
       "context": 0,
       "created": "2025-06-29",
       "is_new": false,
       "open_weight": false,
-      "modality": ""
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 76
     },
     {
-      "id": "PaddlePaddle/ERNIE-4.5-VL-28B-A3B-PT",
-      "url": "https://modelscope.cn/models/PaddlePaddle/ERNIE-4.5-VL-28B-A3B-PT",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2025-06-29",
+      "id": "google/gemma-4-26b-a4b-it:free",
+      "name": "Google: Gemma 4 26B A4B  (free)",
+      "provider": "google",
+      "url": "https://openrouter.ai/google/gemma-4-26b-a4b-it:free",
+      "source": "OpenRouter",
+      "sources": [
+        "OpenRouter"
+      ],
+      "context": 262144,
+      "created": "2026-04-03",
       "is_new": false,
-      "open_weight": false,
-      "modality": ""
+      "open_weight": true,
+      "reasoning": true,
+      "modality": "text+image+video->text",
+      "description": "Gemma 4 26B A4B IT is an instruction-tuned Mixture-of-Experts (MoE) model from Google DeepMind. Despite 25.2B total parameters, only 3.8B activate pe…",
+      "power": 76
     },
     {
-      "id": "opencompass/CompassJudger-1-32B-Instruct",
-      "url": "https://modelscope.cn/models/opencompass/CompassJudger-1-32B-Instruct",
+      "id": "stepfun-ai/Step-3.7-Flash",
+      "name": "Step-3.7-Flash",
+      "provider": "stepfun-ai",
+      "url": "https://modelscope.cn/models/stepfun-ai/Step-3.7-Flash",
       "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
       "context": 0,
-      "created": "2024-12-05",
+      "created": "2026-05-29",
       "is_new": false,
       "open_weight": false,
-      "modality": ""
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 76
     },
     {
-      "id": "XGenerationLab/XiYanSQL-QwenCoder-32B-2412",
-      "url": "https://modelscope.cn/models/XGenerationLab/XiYanSQL-QwenCoder-32B-2412",
+      "id": "Shanghai_AI_Laboratory/Intern-S1",
+      "name": "Intern-S1",
+      "provider": "Shanghai_AI_Laboratory",
+      "url": "https://modelscope.cn/models/Shanghai_AI_Laboratory/Intern-S1",
       "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
       "context": 0,
-      "created": "2024-11-25",
+      "created": "2025-09-29",
       "is_new": false,
       "open_weight": false,
-      "modality": ""
-    },
-    {
-      "id": "XGenerationLab/XiYanSQL-QwenCoder-32B-2504",
-      "url": "https://modelscope.cn/models/XGenerationLab/XiYanSQL-QwenCoder-32B-2504",
-      "source": "魔搭",
-      "context": 0,
-      "created": "2024-11-25",
-      "is_new": false,
-      "open_weight": false,
-      "modality": ""
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 75
     },
     {
       "id": "mistralai/Mistral-Large-Instruct-2407",
+      "name": "Mistral-Large-Instruct-2407",
+      "provider": "mistralai",
       "url": "https://modelscope.cn/models/mistralai/Mistral-Large-Instruct-2407",
       "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
       "context": 0,
       "created": "2024-06-30",
       "is_new": false,
       "open_weight": false,
-      "modality": ""
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 74
+    },
+    {
+      "id": "mistral-large-2512",
+      "name": "Mistral: mistral-large-2512",
+      "provider": "mistralai",
+      "url": "https://api.airforce",
+      "source": "AirForce",
+      "sources": [
+        "AirForce"
+      ],
+      "context": 0,
+      "created": "2025-12-01",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "Mistral 系免费档 · mistralai",
+      "power": 74
+    },
+    {
+      "id": "reflection/beam-contributor",
+      "name": "Beam 1.0 Contributor",
+      "provider": "reflection",
+      "url": "https://vercel.com/ai-gateway/models/reflection/beam-contributor",
+      "source": "Vercel",
+      "sources": [
+        "Vercel"
+      ],
+      "context": 1048576,
+      "created": "2026-12-01",
+      "is_new": false,
+      "open_weight": true,
+      "reasoning": true,
+      "modality": "",
+      "description": "Beam 1.0 Contributor is Reflection's Beam reasoning model for coding and agentic workflows, offered free under contributor terms: Reflection may use…",
+      "power": 74
+    },
+    {
+      "id": "OpenGVLab/InternVL3_5-241B-A28B",
+      "name": "InternVL3_5-241B-A28B",
+      "provider": "OpenGVLab",
+      "url": "https://modelscope.cn/models/OpenGVLab/InternVL3_5-241B-A28B",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2025-09-29",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 73
+    },
+    {
+      "id": "Qwen/Qwen3.5-27B",
+      "name": "Qwen3.5-27B",
+      "provider": "Qwen",
+      "url": "https://modelscope.cn/models/Qwen/Qwen3.5-27B",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-02-25",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 73
+    },
+    {
+      "id": "mimo-v2.6-flash-free",
+      "name": "MiMo-V2.6-Flash Free",
+      "provider": "opencode",
+      "url": "https://opencode.ai/zen",
+      "source": "OpenCode",
+      "sources": [
+        "OpenCode"
+      ],
+      "context": 200000,
+      "created": "2026-09-22",
+      "is_new": false,
+      "open_weight": true,
+      "reasoning": true,
+      "modality": "",
+      "description": "MiMo Flash model for multimodal coding agents and long-context automation",
+      "power": 73
+    },
+    {
+      "id": "MedAIBase/AntAngelMed",
+      "name": "AntAngelMed",
+      "provider": "MedAIBase",
+      "url": "https://modelscope.cn/models/MedAIBase/AntAngelMed",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-05-11",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 72
+    },
+    {
+      "id": "Qwen/Qwen3.8-Flash-Next",
+      "name": "Qwen3.8-Flash-Next",
+      "provider": "Qwen",
+      "url": "https://modelscope.cn/models/Qwen/Qwen3.8-Flash-Next",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-08-26",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 72
+    },
+    {
+      "id": "scaledown/toolcall:free",
+      "name": "ScaleDown: Toolcall (free)",
+      "provider": "scaledown",
+      "url": "https://openrouter.ai/scaledown/toolcall:free",
+      "source": "OpenRouter",
+      "sources": [
+        "OpenRouter",
+        "Vercel",
+        "Kilo"
+      ],
+      "context": 1000000,
+      "created": "2026-12-01",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "text->text",
+      "description": "Toolcall is a Constrained Decoding Model (CDM) from ScaleDown. ScaleDown Toolcall is constrained to the tools you supply, so it never generates text…",
+      "power": 72
+    },
+    {
+      "id": "scaledown/toolcall-fast:free",
+      "name": "ScaleDown: Toolcall Fast (free)",
+      "provider": "scaledown",
+      "url": "https://openrouter.ai/scaledown/toolcall-fast:free",
+      "source": "OpenRouter",
+      "sources": [
+        "OpenRouter",
+        "Kilo"
+      ],
+      "context": 100000,
+      "created": "2026-12-15",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "text->text",
+      "description": "Toolcall-Fast is the same Constrained Decoding Model (CDM) as ScaleDown Toolcall, with input capped at 100k tokens so it responds with lower latency…",
+      "power": 72
+    },
+    {
+      "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "name": "NVIDIA: Nemotron 3 Nano Omni (free)",
+      "provider": "nvidia",
+      "url": "https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "source": "OpenRouter",
+      "sources": [
+        "OpenRouter",
+        "Kilo"
+      ],
+      "context": 256000,
+      "created": "2026-04-28",
+      "is_new": false,
+      "open_weight": true,
+      "reasoning": true,
+      "modality": "text+image+audio+video->text",
+      "description": "NVIDIA Nemotron™ 3 Nano Omni is a 30B-A3B open multimodal model designed to function as a perception and context sub-agent in enterprise agent system…",
+      "power": 69
+    },
+    {
+      "id": "XingChen-AGI/Xing4.0-29B-A4B",
+      "name": "Xing4.0-29B-A4B",
+      "provider": "XingChen-AGI",
+      "url": "https://modelscope.cn/models/XingChen-AGI/Xing4.0-29B-A4B",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-12-09",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 69
+    },
+    {
+      "id": "XingChen-AGI/Xing4.0-29B-Intent",
+      "name": "Xing4.0-29B-Intent",
+      "provider": "XingChen-AGI",
+      "url": "https://modelscope.cn/models/XingChen-AGI/Xing4.0-29B-Intent",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-12-09",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 69
+    },
+    {
+      "id": "Qwen/Qwen3.5-35B-A3B",
+      "name": "Qwen3.5-35B-A3B",
+      "provider": "Qwen",
+      "url": "https://modelscope.cn/models/Qwen/Qwen3.5-35B-A3B",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-02-25",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 68
+    },
+    {
+      "id": "MiniMax/MiniMax-M1-80k",
+      "name": "MiniMax-M1-80k",
+      "provider": "MiniMax",
+      "url": "https://modelscope.cn/models/MiniMax/MiniMax-M1-80k",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2025-06-29",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 66
+    },
+    {
+      "id": "meituan-longcat/LongCat-Flash-Lite",
+      "name": "LongCat-Flash-Lite",
+      "provider": "meituan-longcat",
+      "url": "https://modelscope.cn/models/meituan-longcat/LongCat-Flash-Lite",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-02-06",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 66
+    },
+    {
+      "id": "codestral-2508",
+      "name": "Mistral: codestral-2508",
+      "provider": "mistralai",
+      "url": "https://api.airforce",
+      "source": "AirForce",
+      "sources": [
+        "AirForce"
+      ],
+      "context": 0,
+      "created": "2025-08-01",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "Mistral 系免费档 · mistralai",
+      "power": 65
+    },
+    {
+      "id": "stepfun-ai/Step-3.5-Flash",
+      "name": "Step-3.5-Flash",
+      "provider": "stepfun-ai",
+      "url": "https://modelscope.cn/models/stepfun-ai/Step-3.5-Flash",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-02-04",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 65
+    },
+    {
+      "id": "PaddlePaddle/ERNIE-4.5-VL-28B-A3B-PT",
+      "name": "ERNIE-4.5-VL-28B-A3B-PT",
+      "provider": "PaddlePaddle",
+      "url": "https://modelscope.cn/models/PaddlePaddle/ERNIE-4.5-VL-28B-A3B-PT",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2025-06-29",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 63
+    },
+    {
+      "id": "ZhipuAI/GLM-4.7-Flash",
+      "name": "GLM-4.7-Flash",
+      "provider": "ZhipuAI",
+      "url": "https://modelscope.cn/models/ZhipuAI/GLM-4.7-Flash",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-01-19",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 63
+    },
+    {
+      "id": "upstage/solar-mini-4-5-free",
+      "name": "Upstage: Solar Mini 4.5 (free)",
+      "provider": "upstage",
+      "url": "https://kilocode.ai/models/upstage/solar-mini-4-5-free",
+      "source": "Kilo",
+      "sources": [
+        "Kilo"
+      ],
+      "context": 524288,
+      "created": "2025-08-26",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": true,
+      "modality": "",
+      "description": "Solar Mini 4.5 is Upstage's compact mixture-of-experts language model (34B total, 3B active parameters) with a 524K context window, provided free of…",
+      "power": 62
+    },
+    {
+      "id": "opencompass/CompassJudger-1-32B-Instruct",
+      "name": "CompassJudger-1-32B-Instruct",
+      "provider": "opencompass",
+      "url": "https://modelscope.cn/models/opencompass/CompassJudger-1-32B-Instruct",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2024-12-05",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 61
+    },
+    {
+      "id": "XGenerationLab/XiYanSQL-QwenCoder-32B-2412",
+      "name": "XiYanSQL-QwenCoder-32B-2412",
+      "provider": "XGenerationLab",
+      "url": "https://modelscope.cn/models/XGenerationLab/XiYanSQL-QwenCoder-32B-2412",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2024-11-25",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 60
+    },
+    {
+      "id": "XGenerationLab/XiYanSQL-QwenCoder-32B-2504",
+      "name": "XiYanSQL-QwenCoder-32B-2504",
+      "provider": "XGenerationLab",
+      "url": "https://modelscope.cn/models/XGenerationLab/XiYanSQL-QwenCoder-32B-2504",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2024-11-25",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 60
+    },
+    {
+      "id": "PaddlePaddle/ERNIE-4.5-21B-A3B-PT",
+      "name": "ERNIE-4.5-21B-A3B-PT",
+      "provider": "PaddlePaddle",
+      "url": "https://modelscope.cn/models/PaddlePaddle/ERNIE-4.5-21B-A3B-PT",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2025-06-29",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 60
+    },
+    {
+      "id": "early-access/EA-29B-A4B",
+      "name": "EA-29B-A4B",
+      "provider": "early-access",
+      "url": "https://modelscope.cn/models/early-access/EA-29B-A4B",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-08-21",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 59
+    },
+    {
+      "id": "Shanghai_AI_Laboratory/Intern-S1-mini",
+      "name": "Intern-S1-mini",
+      "provider": "Shanghai_AI_Laboratory",
+      "url": "https://modelscope.cn/models/Shanghai_AI_Laboratory/Intern-S1-mini",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2025-09-29",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 58
+    },
+    {
+      "id": "ministral-14b-2512",
+      "name": "Mistral: ministral-14b-2512",
+      "provider": "mistralai",
+      "url": "https://api.airforce",
+      "source": "AirForce",
+      "sources": [
+        "AirForce"
+      ],
+      "context": 0,
+      "created": "2025-12-01",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "Mistral 系免费档 · mistralai",
+      "power": 58
+    },
+    {
+      "id": "nex-agi/Nex-N2.5-mini",
+      "name": "Nex-N2.5-mini",
+      "provider": "nex-agi",
+      "url": "https://modelscope.cn/models/nex-agi/Nex-N2.5-mini",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-09-11",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 58
+    },
+    {
+      "id": "ministral-8b-2512",
+      "name": "Mistral: ministral-8b-2512",
+      "provider": "mistralai",
+      "url": "https://api.airforce",
+      "source": "AirForce",
+      "sources": [
+        "AirForce"
+      ],
+      "context": 0,
+      "created": "2025-12-01",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "Mistral 系免费档 · mistralai",
+      "power": 54
+    },
+    {
+      "id": "open-mistral-nemo-2407",
+      "name": "Mistral: open-mistral-nemo-2407",
+      "provider": "mistralai",
+      "url": "https://api.airforce",
+      "source": "AirForce",
+      "sources": [
+        "AirForce"
+      ],
+      "context": 0,
+      "created": "2024-07-01",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "Mistral 系免费档 · mistralai",
+      "power": 52
+    },
+    {
+      "id": "voxtral-small-2507",
+      "name": "Mistral: voxtral-small-2507",
+      "provider": "mistralai",
+      "url": "https://api.airforce",
+      "source": "AirForce",
+      "sources": [
+        "AirForce"
+      ],
+      "context": 0,
+      "created": "2025-07-01",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "Mistral 系免费档 · mistralai",
+      "power": 52
+    },
+    {
+      "id": "ministral-3b-2512",
+      "name": "Mistral: ministral-3b-2512",
+      "provider": "mistralai",
+      "url": "https://api.airforce",
+      "source": "AirForce",
+      "sources": [
+        "AirForce"
+      ],
+      "context": 0,
+      "created": "2025-12-01",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "Mistral 系免费档 · mistralai",
+      "power": 46
+    },
+    {
+      "id": "mistral-tiny-2407",
+      "name": "Mistral: mistral-tiny-2407",
+      "provider": "mistralai",
+      "url": "https://api.airforce",
+      "source": "AirForce",
+      "sources": [
+        "AirForce"
+      ],
+      "context": 0,
+      "created": "2024-07-01",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "Mistral 系免费档 · mistralai",
+      "power": 42
+    },
+    {
+      "id": "liquid/lfm-3-1.7b:free",
+      "name": "LiquidAI: LFM3-1.7B (free)",
+      "provider": "liquid",
+      "url": "https://openrouter.ai/liquid/lfm-3-1.7b:free",
+      "source": "OpenRouter",
+      "sources": [
+        "OpenRouter"
+      ],
+      "context": 262144,
+      "created": "2026-11-06",
+      "is_new": false,
+      "open_weight": true,
+      "reasoning": true,
+      "modality": "text->text",
+      "description": "A compact 1.7B-parameter text model with a 256K-token context, post-trained for agents, tool calling, and structured outputs. It reasons before it an…",
+      "power": 39
+    },
+    {
+      "id": "PaddlePaddle/ERNIE-4.5-0.3B-PT",
+      "name": "ERNIE-4.5-0.3B-PT",
+      "provider": "PaddlePaddle",
+      "url": "https://modelscope.cn/models/PaddlePaddle/ERNIE-4.5-0.3B-PT",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2025-06-29",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "power": 34
     }
   ],
   "free_models": {
+    "fetched_at": "2026-12-18T14:50:59+00:00",
+    "total": 2341,
+    "free": 71,
+    "new": 4,
+    "raw": 88,
+    "sources": {
+      "OpenRouter": {
+        "total": 472,
+        "free": 11,
+        "new": 1
+      },
+      "魔搭": {
+        "total": 43,
+        "free": 41,
+        "new": 1
+      },
+      "Vercel": {
+        "total": 549,
+        "free": 7,
+        "new": 1
+      },
+      "Kilo": {
+        "total": 471,
+        "free": 10,
+        "new": 1
+      },
+      "OpenCode": {
+        "total": 132,
+        "free": 10,
+        "new": 1
+      },
+      "AirForce": {
+        "total": 673,
+        "free": 8,
+        "new": 0
+      },
+      "Pollinations": {
+        "total": 1,
+        "free": 1,
+        "new": 0
+      }
+    },
     "items": [
       {
-        "id": "google/lyria-4",
-        "name": "Google: Lyria 4",
-        "provider": "google",
-        "context": 1048576,
-        "modality": "text+audio->text+audio",
+        "id": "deepseek-ai/DeepSeek-V4-Pro-0813",
+        "name": "DeepSeek-V4-Pro-0813",
+        "provider": "deepseek-ai",
+        "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Pro-0813",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-08-18",
+        "is_new": false,
         "open_weight": false,
-        "created": "2026-12-15",
-        "is_new": true,
-        "url": "https://openrouter.ai/google/lyria-4",
-        "description": "Full-length songs are priced at $0.10 per song. Lyria 4 is Google's music generation model, available through the Gemini API. Generate full-length so…"
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 97
       },
       {
-        "id": "scaledown/toolcall-fast:free",
-        "name": "ScaleDown: Toolcall Fast (free)",
-        "provider": "scaledown",
-        "context": 100000,
-        "modality": "text->text",
+        "id": "deepseek-ai/DeepSeek-V4-Pro",
+        "name": "DeepSeek-V4-Pro",
+        "provider": "deepseek-ai",
+        "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Pro",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-06-24",
+        "is_new": false,
         "open_weight": false,
-        "created": "2026-12-15",
-        "is_new": true,
-        "url": "https://openrouter.ai/scaledown/toolcall-fast:free",
-        "description": "Toolcall-Fast is the same Constrained Decoding Model (CDM) as ScaleDown Toolcall, with input capped at 100k tokens so it responds with lower latency…"
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 96
       },
       {
-        "id": "recursive/flint-v1.1:free",
-        "name": "Recursive: Flint 1.1 (free)",
-        "provider": "recursive",
-        "context": 262144,
-        "modality": "text->text",
-        "open_weight": true,
-        "created": "2026-12-02",
+        "id": "moonshotai/Kimi-K3.1-Pro",
+        "name": "Kimi-K3.1-Pro",
+        "provider": "moonshotai",
+        "url": "https://modelscope.cn/models/moonshotai/Kimi-K3.1-Pro",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-07-28",
         "is_new": false,
-        "url": "https://openrouter.ai/recursive/flint-v1.1:free",
-        "description": "Flint 1.1 is an open-weight mixture-of-experts model from Recursive, with about 2.5B active parameters out of 39.8B total, built for coding agents. I…"
-      },
-      {
-        "id": "scaledown/toolcall:free",
-        "name": "ScaleDown: Toolcall (free)",
-        "provider": "scaledown",
-        "context": 1000000,
-        "modality": "text->text",
         "open_weight": false,
-        "created": "2026-12-01",
-        "is_new": false,
-        "url": "https://openrouter.ai/scaledown/toolcall:free",
-        "description": "Toolcall is a Constrained Decoding Model (CDM) from ScaleDown. ScaleDown Toolcall is constrained to the tools you supply, so it never generates text…"
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 95
       },
       {
-        "id": "liquid/lfm-3-1.7b:free",
-        "name": "LiquidAI: LFM3-1.7B (free)",
-        "provider": "liquid",
-        "context": 262144,
-        "modality": "text->text",
-        "open_weight": true,
-        "created": "2026-11-06",
+        "id": "Qwen/Qwen3.5-397B-A17B",
+        "name": "Qwen3.5-397B-A17B",
+        "provider": "Qwen",
+        "url": "https://modelscope.cn/models/Qwen/Qwen3.5-397B-A17B",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-02-16",
         "is_new": false,
-        "url": "https://openrouter.ai/liquid/lfm-3-1.7b:free",
-        "description": "A compact 1.7B-parameter text model with a 256K-token context, post-trained for agents, tool calling, and structured outputs. It reasons before it an…"
-      },
-      {
-        "id": "nvidia/nemotron-3.5-super-vl:free",
-        "name": "NVIDIA: Nemotron 3.5 Super VL (free)",
-        "provider": "nvidia",
-        "context": 1000000,
-        "modality": "text+image+video->text",
-        "open_weight": true,
-        "created": "2026-10-15",
-        "is_new": false,
-        "url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free",
-        "description": "NVIDIA Nemotron 3.5 Super VL is an open multimodal mixture-of-experts model from NVIDIA, with 12B active parameters out of 120B total. It takes text…"
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 94
       },
       {
         "id": "z-ai/glm-5.3:free",
         "name": "Z.ai: GLM 5.3 (free)",
         "provider": "z-ai",
+        "url": "https://openrouter.ai/z-ai/glm-5.3:free",
+        "source": "OpenRouter",
+        "sources": [
+          "OpenRouter",
+          "Kilo"
+        ],
         "context": 1048576,
-        "modality": "text->text",
-        "open_weight": true,
         "created": "2026-08-18",
         "is_new": false,
-        "url": "https://openrouter.ai/z-ai/glm-5.3:free",
-        "description": "GLM-5.3 is a large-scale reasoning model from Z.ai, built for complex software engineering and long-horizon agent tasks. It supports text input and o…"
+        "open_weight": true,
+        "reasoning": true,
+        "modality": "text->text",
+        "description": "GLM-5.3 is a large-scale reasoning model from Z.ai, built for complex software engineering and long-horizon agent tasks. It supports text input and o…",
+        "power": 93
       },
       {
-        "id": "nvidia/nemotron-3.5-lightning:free",
-        "name": "NVIDIA: Nemotron 3.5 Lightning (free)",
-        "provider": "nvidia",
-        "context": 1000000,
-        "modality": "text->text",
-        "open_weight": true,
-        "created": "2026-08-11",
+        "id": "Qwen/Qwen4-35B-A3B",
+        "name": "Qwen4-35B-A3B",
+        "provider": "Qwen",
+        "url": "https://modelscope.cn/models/Qwen/Qwen4-35B-A3B",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-12-04",
         "is_new": false,
-        "url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning:free",
-        "description": "NVIDIA Nemotron 3.5 Lightning is an open mixture-of-experts model from NVIDIA, with 3B active parameters out of 30B total. It is suited for high-thro…"
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 92
       },
       {
         "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "name": "NVIDIA: Nemotron 3 Ultra (free)",
         "provider": "nvidia",
+        "url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
+        "source": "OpenRouter",
+        "sources": [
+          "OpenRouter",
+          "Kilo"
+        ],
         "context": 1000000,
-        "modality": "text->text",
-        "open_weight": true,
         "created": "2026-06-04",
         "is_new": false,
-        "url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
-        "description": "NVIDIA Nemotron 3 Ultra is an open frontier-reasoning and orchestration model from NVIDIA, with 55B active parameters out of 550B total (MoE). Built…"
+        "open_weight": true,
+        "reasoning": true,
+        "modality": "text->text",
+        "description": "NVIDIA Nemotron 3 Ultra is an open frontier-reasoning and orchestration model from NVIDIA, with 55B active parameters out of 550B total (MoE). Built…",
+        "power": 91
       },
       {
-        "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-        "name": "NVIDIA: Nemotron 3 Nano Omni (free)",
+        "id": "MiniMax/MiniMax-M3",
+        "name": "MiniMax-M3",
+        "provider": "MiniMax",
+        "url": "https://modelscope.cn/models/MiniMax/MiniMax-M3",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-06-12",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 90
+      },
+      {
+        "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "name": "DeepSeek-V4.1-Flash-1214",
+        "provider": "deepseek-ai",
+        "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-10-19",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 90
+      },
+      {
+        "id": "deepseek-ai/DeepSeek-V4.1-Flash",
+        "name": "DeepSeek-V4.1-Flash",
+        "provider": "deepseek-ai",
+        "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash",
+        "source": "魔搭",
+        "sources": [
+          "魔搭",
+          "OpenCode"
+        ],
+        "context": 200000,
+        "created": "2026-12-14",
+        "is_new": true,
+        "open_weight": true,
+        "reasoning": true,
+        "modality": "",
+        "description": "December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building",
+        "power": 90
+      },
+      {
+        "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "name": "DeepSeek-V4.1-Flash-1017",
+        "provider": "deepseek-ai",
+        "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-12-15",
+        "is_new": true,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 90
+      },
+      {
+        "id": "ZhipuAI/GLM-5.2",
+        "name": "GLM-5.2",
+        "provider": "ZhipuAI",
+        "url": "https://modelscope.cn/models/ZhipuAI/GLM-5.2",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-06-17",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 89
+      },
+      {
+        "id": "nvidia/nemotron-3.5-super-vl:free",
+        "name": "NVIDIA: Nemotron 3.5 Super VL (free)",
         "provider": "nvidia",
-        "context": 256000,
-        "modality": "text+image+audio+video->text",
-        "open_weight": true,
-        "created": "2026-04-28",
+        "url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free",
+        "source": "OpenRouter",
+        "sources": [
+          "OpenRouter",
+          "Kilo",
+          "OpenCode"
+        ],
+        "context": 1048576,
+        "created": "2026-10-15",
         "is_new": false,
-        "url": "https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-        "description": "NVIDIA Nemotron™ 3 Nano Omni is a 30B-A3B open multimodal model designed to function as a perception and context sub-agent in enterprise agent system…"
+        "open_weight": true,
+        "reasoning": true,
+        "modality": "text+image+video->text",
+        "description": "NVIDIA Nemotron 3.5 Super VL is an open multimodal mixture-of-experts model from NVIDIA, with 12B active parameters out of 120B total. It takes text…",
+        "power": 88
       },
       {
-        "id": "google/gemma-4-26b-a4b-it:free",
-        "name": "Google: Gemma 4 26B A4B  (free)",
-        "provider": "google",
-        "context": 262144,
-        "modality": "text+image+video->text",
-        "open_weight": true,
-        "created": "2026-04-03",
+        "id": "stepfun-ai/Step-5-Preview",
+        "name": "Step-5-Preview",
+        "provider": "stepfun-ai",
+        "url": "https://modelscope.cn/models/stepfun-ai/Step-5-Preview",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-10-14",
         "is_new": false,
-        "url": "https://openrouter.ai/google/gemma-4-26b-a4b-it:free",
-        "description": "Gemma 4 26B A4B IT is an instruction-tuned Mixture-of-Experts (MoE) model from Google DeepMind. Despite 25.2B total parameters, only 3.8B activate pe…"
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 87
+      },
+      {
+        "id": "Qwen/Qwen3.5-122B-A10B",
+        "name": "Qwen3.5-122B-A10B",
+        "provider": "Qwen",
+        "url": "https://modelscope.cn/models/Qwen/Qwen3.5-122B-A10B",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-02-25",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 86
+      },
+      {
+        "id": "muse-ember-1.1-free",
+        "name": "Muse Ember 1.1 Free",
+        "provider": "opencode",
+        "url": "https://opencode.ai/zen",
+        "source": "OpenCode",
+        "sources": [
+          "OpenCode"
+        ],
+        "context": 1048576,
+        "created": "2026-12-08",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": true,
+        "modality": "",
+        "description": "Muse Ember 1.1 is Meta's efficient reasoning model for agent work, free for a limited time",
+        "power": 86
+      },
+      {
+        "id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "name": "DeepSeek-V4-Flash-0731",
+        "provider": "deepseek-ai",
+        "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Flash-0731",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-08-03",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 85
+      },
+      {
+        "id": "XingChen-AGI/Xing4.1-Preview",
+        "name": "Xing4.1-Preview",
+        "provider": "XingChen-AGI",
+        "url": "https://modelscope.cn/models/XingChen-AGI/Xing4.1-Preview",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-11-30",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 85
+      },
+      {
+        "id": "big-pickle",
+        "name": "Big Pickle",
+        "provider": "opencode",
+        "url": "https://opencode.ai/zen",
+        "source": "OpenCode",
+        "sources": [
+          "OpenCode"
+        ],
+        "context": 200000,
+        "created": "2025-10-17",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": true,
+        "modality": "",
+        "description": "Reasoning model for deliberate analysis, multi-step problem solving, and tool use",
+        "power": 84
+      },
+      {
+        "id": "subquadratic/subq-savant-1.4",
+        "name": "SubQ Savant 1.4",
+        "provider": "subquadratic",
+        "url": "https://vercel.com/ai-gateway/models/subquadratic/subq-savant-1.4",
+        "source": "Vercel",
+        "sources": [
+          "Vercel",
+          "OpenCode"
+        ],
+        "context": 4194304,
+        "created": "2026-12-04",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": true,
+        "modality": "",
+        "description": "SubQ Savant 1.4 is Subquadratic's long-context reasoning model. It reads up to 4,194,304 tokens in one request, always reasons before it answers, and…",
+        "power": 84
+      },
+      {
+        "id": "nex-agi/Nex-N2.5-Pro",
+        "name": "Nex-N2.5-Pro",
+        "provider": "nex-agi",
+        "url": "https://modelscope.cn/models/nex-agi/Nex-N2.5-Pro",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-09-11",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 82
+      },
+      {
+        "id": "stealth/glyph-cluster",
+        "name": "Glyph Cluster",
+        "provider": "stealth",
+        "url": "https://vercel.com/ai-gateway/models/stealth/glyph-cluster",
+        "source": "Vercel",
+        "sources": [
+          "Vercel",
+          "Kilo"
+        ],
+        "context": 256000,
+        "created": "2026-10-07",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": true,
+        "modality": "",
+        "description": "Glyph Cluster is an anonymous reasoning model in early access. Prompts and outputs will be retained by the provider.",
+        "power": 82
+      },
+      {
+        "id": "Shanghai_AI_Laboratory/Intern-S2-Preview",
+        "name": "Intern-S2-Preview",
+        "provider": "Shanghai_AI_Laboratory",
+        "url": "https://modelscope.cn/models/Shanghai_AI_Laboratory/Intern-S2-Preview",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-05-15",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 81
+      },
+      {
+        "id": "iceman-free",
+        "name": "Iceman Free",
+        "provider": "opencode",
+        "url": "https://opencode.ai/zen",
+        "source": "OpenCode",
+        "sources": [
+          "OpenCode"
+        ],
+        "context": 262144,
+        "created": "2026-11-06",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": true,
+        "modality": "",
+        "description": "Stealth model, free for a limited time",
+        "power": 80
+      },
+      {
+        "id": "hy4-flash-free",
+        "name": "Hy4 flash Free",
+        "provider": "opencode",
+        "url": "https://opencode.ai/zen",
+        "source": "OpenCode",
+        "sources": [
+          "OpenCode"
+        ],
+        "context": 1048576,
+        "created": "2026-11-16",
+        "is_new": false,
+        "open_weight": true,
+        "reasoning": true,
+        "modality": "",
+        "description": "Tencent's lower-cost Hy4 tier for everyday agent and productivity tasks, with image understanding and a 1M-token context window.",
+        "power": 80
+      },
+      {
+        "id": "openai-fast",
+        "name": "openai-fast",
+        "provider": "pollinations",
+        "url": "https://pollinations.ai",
+        "source": "Pollinations",
+        "sources": [
+          "Pollinations"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": true,
+        "modality": "",
+        "description": "GPT-6 Luna, no reasoning (Azure)",
+        "power": 79
+      },
+      {
+        "id": "nvidia/nemotron-3.5-lightning:free",
+        "name": "NVIDIA: Nemotron 3.5 Lightning (free)",
+        "provider": "nvidia",
+        "url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning:free",
+        "source": "OpenRouter",
+        "sources": [
+          "OpenRouter",
+          "Vercel",
+          "Kilo",
+          "OpenCode"
+        ],
+        "context": 1000000,
+        "created": "2026-10-14",
+        "is_new": false,
+        "open_weight": true,
+        "reasoning": true,
+        "modality": "text->text",
+        "description": "NVIDIA Nemotron 3.5 Lightning is an open mixture-of-experts model from NVIDIA, with 3B active parameters out of 30B total. It is suited for high-thro…",
+        "power": 79
       },
       {
         "id": "google/gemma-4-31b-it:free",
         "name": "Google: Gemma 4 31B (free)",
         "provider": "google",
+        "url": "https://openrouter.ai/google/gemma-4-31b-it:free",
+        "source": "OpenRouter",
+        "sources": [
+          "OpenRouter"
+        ],
         "context": 262144,
-        "modality": "text+image+video->text",
-        "open_weight": true,
         "created": "2026-04-02",
         "is_new": false,
-        "url": "https://openrouter.ai/google/gemma-4-31b-it:free",
-        "description": "Gemma 4 31B Instruct is Google DeepMind's 30.7B dense multimodal model supporting text and image input with text output. Features a 256K token contex…"
+        "open_weight": true,
+        "reasoning": true,
+        "modality": "text+image+video->text",
+        "description": "Gemma 4 31B Instruct is Google DeepMind's 30.7B dense multimodal model supporting text and image input with text output. Features a 256K token contex…",
+        "power": 78
       },
       {
-        "id": "google/lyria-3-pro-preview",
-        "name": "Google: Lyria 3 Pro Preview",
-        "provider": "google",
-        "context": 1048576,
-        "modality": "text+image->text+audio",
-        "open_weight": false,
-        "created": "2026-03-30",
+        "id": "Qwen/Qwen3.8-27B",
+        "name": "Qwen3.8-27B",
+        "provider": "Qwen",
+        "url": "https://modelscope.cn/models/Qwen/Qwen3.8-27B",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-08-19",
         "is_new": false,
-        "url": "https://openrouter.ai/google/lyria-3-pro-preview",
-        "description": "Full-length songs are priced at $0.08 per song. Lyria 3 is Google's family of music generation models, available through the Gemini API. With Lyria 3…"
-      },
-      {
-        "id": "google/lyria-3-clip-preview",
-        "name": "Google: Lyria 3 Clip Preview",
-        "provider": "google",
-        "context": 1048576,
-        "modality": "text+image->text+audio",
         "open_weight": false,
-        "created": "2026-03-30",
-        "is_new": false,
-        "url": "https://openrouter.ai/google/lyria-3-clip-preview",
-        "description": "30 second duration clips are priced at $0.04 per clip. Lyria 3 is Google's family of music generation models, available through the Gemini API. With…"
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 78
       },
       {
-        "id": "openrouter/free",
-        "name": "Free Models Router",
-        "provider": "openrouter",
+        "id": "recursive/flint-v1.1:free",
+        "name": "Recursive: Flint 1.1 (free)",
+        "provider": "recursive",
+        "url": "https://openrouter.ai/recursive/flint-v1.1:free",
+        "source": "OpenRouter",
+        "sources": [
+          "OpenRouter",
+          "Vercel",
+          "Kilo",
+          "OpenCode"
+        ],
+        "context": 262144,
+        "created": "2026-12-02",
+        "is_new": false,
+        "open_weight": true,
+        "reasoning": true,
+        "modality": "text->text",
+        "description": "Flint 1.1 is an open-weight mixture-of-experts model from Recursive, with about 2.5B active parameters out of 39.8B total, built for coding agents. I…",
+        "power": 77
+      },
+      {
+        "id": "quiverai/arrow-2.5",
+        "name": "Arrow 2.5",
+        "provider": "quiverai",
+        "url": "https://vercel.com/ai-gateway/models/quiverai/arrow-2.5",
+        "source": "Vercel",
+        "sources": [
+          "Vercel"
+        ],
+        "context": 131072,
+        "created": "2026-12-15",
+        "is_new": true,
+        "open_weight": false,
+        "reasoning": true,
+        "modality": "",
+        "description": "Preview SVG generation model from QuiverAI that generates, edits, vectorizes and animates SVGs, including icon generation and editing, from text, ima…",
+        "power": 77
+      },
+      {
+        "id": "PaddlePaddle/ERNIE-4.5-300B-A47B-PT",
+        "name": "ERNIE-4.5-300B-A47B-PT",
+        "provider": "PaddlePaddle",
+        "url": "https://modelscope.cn/models/PaddlePaddle/ERNIE-4.5-300B-A47B-PT",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2025-06-29",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 76
+      },
+      {
+        "id": "google/gemma-4-26b-a4b-it:free",
+        "name": "Google: Gemma 4 26B A4B  (free)",
+        "provider": "google",
+        "url": "https://openrouter.ai/google/gemma-4-26b-a4b-it:free",
+        "source": "OpenRouter",
+        "sources": [
+          "OpenRouter"
+        ],
+        "context": 262144,
+        "created": "2026-04-03",
+        "is_new": false,
+        "open_weight": true,
+        "reasoning": true,
+        "modality": "text+image+video->text",
+        "description": "Gemma 4 26B A4B IT is an instruction-tuned Mixture-of-Experts (MoE) model from Google DeepMind. Despite 25.2B total parameters, only 3.8B activate pe…",
+        "power": 76
+      },
+      {
+        "id": "stepfun-ai/Step-3.7-Flash",
+        "name": "Step-3.7-Flash",
+        "provider": "stepfun-ai",
+        "url": "https://modelscope.cn/models/stepfun-ai/Step-3.7-Flash",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-05-29",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 76
+      },
+      {
+        "id": "Shanghai_AI_Laboratory/Intern-S1",
+        "name": "Intern-S1",
+        "provider": "Shanghai_AI_Laboratory",
+        "url": "https://modelscope.cn/models/Shanghai_AI_Laboratory/Intern-S1",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2025-09-29",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 75
+      },
+      {
+        "id": "mistralai/Mistral-Large-Instruct-2407",
+        "name": "Mistral-Large-Instruct-2407",
+        "provider": "mistralai",
+        "url": "https://modelscope.cn/models/mistralai/Mistral-Large-Instruct-2407",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2024-06-30",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 74
+      },
+      {
+        "id": "mistral-large-2512",
+        "name": "Mistral: mistral-large-2512",
+        "provider": "mistralai",
+        "url": "https://api.airforce",
+        "source": "AirForce",
+        "sources": [
+          "AirForce"
+        ],
+        "context": 0,
+        "created": "2025-12-01",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "Mistral 系免费档 · mistralai",
+        "power": 74
+      },
+      {
+        "id": "reflection/beam-contributor",
+        "name": "Beam 1.0 Contributor",
+        "provider": "reflection",
+        "url": "https://vercel.com/ai-gateway/models/reflection/beam-contributor",
+        "source": "Vercel",
+        "sources": [
+          "Vercel"
+        ],
+        "context": 1048576,
+        "created": "2026-12-01",
+        "is_new": false,
+        "open_weight": true,
+        "reasoning": true,
+        "modality": "",
+        "description": "Beam 1.0 Contributor is Reflection's Beam reasoning model for coding and agentic workflows, offered free under contributor terms: Reflection may use…",
+        "power": 74
+      },
+      {
+        "id": "OpenGVLab/InternVL3_5-241B-A28B",
+        "name": "InternVL3_5-241B-A28B",
+        "provider": "OpenGVLab",
+        "url": "https://modelscope.cn/models/OpenGVLab/InternVL3_5-241B-A28B",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2025-09-29",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 73
+      },
+      {
+        "id": "Qwen/Qwen3.5-27B",
+        "name": "Qwen3.5-27B",
+        "provider": "Qwen",
+        "url": "https://modelscope.cn/models/Qwen/Qwen3.5-27B",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-02-25",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 73
+      },
+      {
+        "id": "mimo-v2.6-flash-free",
+        "name": "MiMo-V2.6-Flash Free",
+        "provider": "opencode",
+        "url": "https://opencode.ai/zen",
+        "source": "OpenCode",
+        "sources": [
+          "OpenCode"
+        ],
         "context": 200000,
-        "modality": "text+image->text",
-        "open_weight": false,
-        "created": "2026-02-01",
+        "created": "2026-09-22",
         "is_new": false,
-        "url": "https://openrouter.ai/openrouter/free",
-        "description": "The simplest way to get free inference. openrouter/free is a router that selects free models at random from the models available on OpenRouter. The r…"
-      }
-    ],
-    "total": 472,
-    "free": 15,
-    "new": 2,
-    "fetched_at": "2026-12-18T14:09:50+00:00",
-    "domestic": {
-      "source": "魔搭 ModelScope 免费推理 API",
-      "endpoint": "https://api-inference.modelscope.cn/v1",
-      "items": [
-        {
-          "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-          "name": "DeepSeek-V4.1-Flash-1017",
-          "provider": "deepseek-ai",
-          "created": "2026-12-15",
-          "is_new": true,
-          "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017"
-        },
-        {
-          "id": "XingChen-AGI/Xing4.0-29B-A4B",
-          "name": "Xing4.0-29B-A4B",
-          "provider": "XingChen-AGI",
-          "created": "2026-12-09",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/XingChen-AGI/Xing4.0-29B-A4B"
-        },
-        {
-          "id": "XingChen-AGI/Xing4.0-29B-Intent",
-          "name": "Xing4.0-29B-Intent",
-          "provider": "XingChen-AGI",
-          "created": "2026-12-09",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/XingChen-AGI/Xing4.0-29B-Intent"
-        },
-        {
-          "id": "Qwen/Qwen4-35B-A3B",
-          "name": "Qwen4-35B-A3B",
-          "provider": "Qwen",
-          "created": "2026-12-04",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/Qwen/Qwen4-35B-A3B"
-        },
-        {
-          "id": "XingChen-AGI/Xing4.1-Preview",
-          "name": "Xing4.1-Preview",
-          "provider": "XingChen-AGI",
-          "created": "2026-11-30",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/XingChen-AGI/Xing4.1-Preview"
-        },
-        {
-          "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-          "name": "DeepSeek-V4.1-Flash-1214",
-          "provider": "deepseek-ai",
-          "created": "2026-10-19",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214"
-        },
-        {
-          "id": "stepfun-ai/Step-5-Preview",
-          "name": "Step-5-Preview",
-          "provider": "stepfun-ai",
-          "created": "2026-10-14",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/stepfun-ai/Step-5-Preview"
-        },
-        {
-          "id": "deepseek-ai/DeepSeek-V4.1-Flash",
-          "name": "DeepSeek-V4.1-Flash",
-          "provider": "deepseek-ai",
-          "created": "2026-09-14",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash"
-        },
-        {
-          "id": "nex-agi/Nex-N2.5-mini",
-          "name": "Nex-N2.5-mini",
-          "provider": "nex-agi",
-          "created": "2026-09-11",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/nex-agi/Nex-N2.5-mini"
-        },
-        {
-          "id": "nex-agi/Nex-N2.5-Pro",
-          "name": "Nex-N2.5-Pro",
-          "provider": "nex-agi",
-          "created": "2026-09-11",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/nex-agi/Nex-N2.5-Pro"
-        },
-        {
-          "id": "Qwen/Qwen3.8-Flash-Next",
-          "name": "Qwen3.8-Flash-Next",
-          "provider": "Qwen",
-          "created": "2026-08-26",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/Qwen/Qwen3.8-Flash-Next"
-        },
-        {
-          "id": "early-access/EA-29B-A4B",
-          "name": "EA-29B-A4B",
-          "provider": "early-access",
-          "created": "2026-08-21",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/early-access/EA-29B-A4B"
-        },
-        {
-          "id": "Qwen/Qwen3.8-27B",
-          "name": "Qwen3.8-27B",
-          "provider": "Qwen",
-          "created": "2026-08-19",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/Qwen/Qwen3.8-27B"
-        },
-        {
-          "id": "deepseek-ai/DeepSeek-V4-Pro-0813",
-          "name": "DeepSeek-V4-Pro-0813",
-          "provider": "deepseek-ai",
-          "created": "2026-08-18",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Pro-0813"
-        },
-        {
-          "id": "deepseek-ai/DeepSeek-V4-Flash-0731",
-          "name": "DeepSeek-V4-Flash-0731",
-          "provider": "deepseek-ai",
-          "created": "2026-08-03",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Flash-0731"
-        },
-        {
-          "id": "moonshotai/Kimi-K3.1-Pro",
-          "name": "Kimi-K3.1-Pro",
-          "provider": "moonshotai",
-          "created": "2026-07-28",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/moonshotai/Kimi-K3.1-Pro"
-        },
-        {
-          "id": "deepseek-ai/DeepSeek-V4-Pro",
-          "name": "DeepSeek-V4-Pro",
-          "provider": "deepseek-ai",
-          "created": "2026-06-24",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Pro"
-        },
-        {
-          "id": "ZhipuAI/GLM-5.2",
-          "name": "GLM-5.2",
-          "provider": "ZhipuAI",
-          "created": "2026-06-17",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/ZhipuAI/GLM-5.2"
-        },
-        {
-          "id": "MiniMax/MiniMax-M3",
-          "name": "MiniMax-M3",
-          "provider": "MiniMax",
-          "created": "2026-06-12",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/MiniMax/MiniMax-M3"
-        },
-        {
-          "id": "stepfun-ai/Step-3.7-Flash",
-          "name": "Step-3.7-Flash",
-          "provider": "stepfun-ai",
-          "created": "2026-05-29",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/stepfun-ai/Step-3.7-Flash"
-        },
-        {
-          "id": "Shanghai_AI_Laboratory/Intern-S2-Preview",
-          "name": "Intern-S2-Preview",
-          "provider": "Shanghai_AI_Laboratory",
-          "created": "2026-05-15",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/Shanghai_AI_Laboratory/Intern-S2-Preview"
-        },
-        {
-          "id": "MedAIBase/AntAngelMed",
-          "name": "AntAngelMed",
-          "provider": "MedAIBase",
-          "created": "2026-05-11",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/MedAIBase/AntAngelMed"
-        },
-        {
-          "id": "Qwen/Qwen3.5-122B-A10B",
-          "name": "Qwen3.5-122B-A10B",
-          "provider": "Qwen",
-          "created": "2026-02-25",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/Qwen/Qwen3.5-122B-A10B"
-        },
-        {
-          "id": "Qwen/Qwen3.5-27B",
-          "name": "Qwen3.5-27B",
-          "provider": "Qwen",
-          "created": "2026-02-25",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/Qwen/Qwen3.5-27B"
-        },
-        {
-          "id": "Qwen/Qwen3.5-35B-A3B",
-          "name": "Qwen3.5-35B-A3B",
-          "provider": "Qwen",
-          "created": "2026-02-25",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/Qwen/Qwen3.5-35B-A3B"
-        },
-        {
-          "id": "Qwen/Qwen3.5-397B-A17B",
-          "name": "Qwen3.5-397B-A17B",
-          "provider": "Qwen",
-          "created": "2026-02-16",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/Qwen/Qwen3.5-397B-A17B"
-        },
-        {
-          "id": "meituan-longcat/LongCat-Flash-Lite",
-          "name": "LongCat-Flash-Lite",
-          "provider": "meituan-longcat",
-          "created": "2026-02-06",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/meituan-longcat/LongCat-Flash-Lite"
-        },
-        {
-          "id": "stepfun-ai/Step-3.5-Flash",
-          "name": "Step-3.5-Flash",
-          "provider": "stepfun-ai",
-          "created": "2026-02-04",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/stepfun-ai/Step-3.5-Flash"
-        },
-        {
-          "id": "ZhipuAI/GLM-4.7-Flash",
-          "name": "GLM-4.7-Flash",
-          "provider": "ZhipuAI",
-          "created": "2026-01-19",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/ZhipuAI/GLM-4.7-Flash"
-        },
-        {
-          "id": "MusePublic/Qwen-Image-Edit",
-          "name": "Qwen-Image-Edit",
-          "provider": "MusePublic",
-          "created": "2025-10-10",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/MusePublic/Qwen-Image-Edit"
-        },
-        {
-          "id": "Qwen/Qwen-Image-Edit",
-          "name": "Qwen-Image-Edit",
-          "provider": "Qwen",
-          "created": "2025-10-10",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/Qwen/Qwen-Image-Edit"
-        },
-        {
-          "id": "OpenGVLab/InternVL3_5-241B-A28B",
-          "name": "InternVL3_5-241B-A28B",
-          "provider": "OpenGVLab",
-          "created": "2025-09-29",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/OpenGVLab/InternVL3_5-241B-A28B"
-        },
-        {
-          "id": "Shanghai_AI_Laboratory/Intern-S1",
-          "name": "Intern-S1",
-          "provider": "Shanghai_AI_Laboratory",
-          "created": "2025-09-29",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/Shanghai_AI_Laboratory/Intern-S1"
-        },
-        {
-          "id": "Shanghai_AI_Laboratory/Intern-S1-mini",
-          "name": "Intern-S1-mini",
-          "provider": "Shanghai_AI_Laboratory",
-          "created": "2025-09-29",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/Shanghai_AI_Laboratory/Intern-S1-mini"
-        },
-        {
-          "id": "MiniMax/MiniMax-M1-80k",
-          "name": "MiniMax-M1-80k",
-          "provider": "MiniMax",
-          "created": "2025-06-29",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/MiniMax/MiniMax-M1-80k"
-        },
-        {
-          "id": "PaddlePaddle/ERNIE-4.5-0.3B-PT",
-          "name": "ERNIE-4.5-0.3B-PT",
-          "provider": "PaddlePaddle",
-          "created": "2025-06-29",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/PaddlePaddle/ERNIE-4.5-0.3B-PT"
-        },
-        {
-          "id": "PaddlePaddle/ERNIE-4.5-21B-A3B-PT",
-          "name": "ERNIE-4.5-21B-A3B-PT",
-          "provider": "PaddlePaddle",
-          "created": "2025-06-29",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/PaddlePaddle/ERNIE-4.5-21B-A3B-PT"
-        },
-        {
-          "id": "PaddlePaddle/ERNIE-4.5-300B-A47B-PT",
-          "name": "ERNIE-4.5-300B-A47B-PT",
-          "provider": "PaddlePaddle",
-          "created": "2025-06-29",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/PaddlePaddle/ERNIE-4.5-300B-A47B-PT"
-        },
-        {
-          "id": "PaddlePaddle/ERNIE-4.5-VL-28B-A3B-PT",
-          "name": "ERNIE-4.5-VL-28B-A3B-PT",
-          "provider": "PaddlePaddle",
-          "created": "2025-06-29",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/PaddlePaddle/ERNIE-4.5-VL-28B-A3B-PT"
-        },
-        {
-          "id": "opencompass/CompassJudger-1-32B-Instruct",
-          "name": "CompassJudger-1-32B-Instruct",
-          "provider": "opencompass",
-          "created": "2024-12-05",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/opencompass/CompassJudger-1-32B-Instruct"
-        },
-        {
-          "id": "XGenerationLab/XiYanSQL-QwenCoder-32B-2412",
-          "name": "XiYanSQL-QwenCoder-32B-2412",
-          "provider": "XGenerationLab",
-          "created": "2024-11-25",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/XGenerationLab/XiYanSQL-QwenCoder-32B-2412"
-        },
-        {
-          "id": "XGenerationLab/XiYanSQL-QwenCoder-32B-2504",
-          "name": "XiYanSQL-QwenCoder-32B-2504",
-          "provider": "XGenerationLab",
-          "created": "2024-11-25",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/XGenerationLab/XiYanSQL-QwenCoder-32B-2504"
-        },
-        {
-          "id": "mistralai/Mistral-Large-Instruct-2407",
-          "name": "Mistral-Large-Instruct-2407",
-          "provider": "mistralai",
-          "created": "2024-06-30",
-          "is_new": false,
-          "url": "https://modelscope.cn/models/mistralai/Mistral-Large-Instruct-2407"
-        }
-      ],
-      "count": 43,
-      "new": 1,
-      "fetched_at": "2026-12-18T14:09:50+00:00"
-    }
-  },
-  "pool_diff": {
-    "added": [
+        "open_weight": true,
+        "reasoning": true,
+        "modality": "",
+        "description": "MiMo Flash model for multimodal coding agents and long-context automation",
+        "power": 73
+      },
       {
-        "id": "google/lyria-4",
-        "name": "Google: Lyria 4",
-        "url": "https://openrouter.ai/google/lyria-4"
+        "id": "MedAIBase/AntAngelMed",
+        "name": "AntAngelMed",
+        "provider": "MedAIBase",
+        "url": "https://modelscope.cn/models/MedAIBase/AntAngelMed",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-05-11",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 72
+      },
+      {
+        "id": "Qwen/Qwen3.8-Flash-Next",
+        "name": "Qwen3.8-Flash-Next",
+        "provider": "Qwen",
+        "url": "https://modelscope.cn/models/Qwen/Qwen3.8-Flash-Next",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-08-26",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 72
+      },
+      {
+        "id": "scaledown/toolcall:free",
+        "name": "ScaleDown: Toolcall (free)",
+        "provider": "scaledown",
+        "url": "https://openrouter.ai/scaledown/toolcall:free",
+        "source": "OpenRouter",
+        "sources": [
+          "OpenRouter",
+          "Vercel",
+          "Kilo"
+        ],
+        "context": 1000000,
+        "created": "2026-12-01",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "text->text",
+        "description": "Toolcall is a Constrained Decoding Model (CDM) from ScaleDown. ScaleDown Toolcall is constrained to the tools you supply, so it never generates text…",
+        "power": 72
       },
       {
         "id": "scaledown/toolcall-fast:free",
         "name": "ScaleDown: Toolcall Fast (free)",
-        "url": "https://openrouter.ai/scaledown/toolcall-fast:free"
+        "provider": "scaledown",
+        "url": "https://openrouter.ai/scaledown/toolcall-fast:free",
+        "source": "OpenRouter",
+        "sources": [
+          "OpenRouter",
+          "Kilo"
+        ],
+        "context": 100000,
+        "created": "2026-12-15",
+        "is_new": true,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "text->text",
+        "description": "Toolcall-Fast is the same Constrained Decoding Model (CDM) as ScaleDown Toolcall, with input capped at 100k tokens so it responds with lower latency…",
+        "power": 72
+      },
+      {
+        "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "name": "NVIDIA: Nemotron 3 Nano Omni (free)",
+        "provider": "nvidia",
+        "url": "https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "source": "OpenRouter",
+        "sources": [
+          "OpenRouter",
+          "Kilo"
+        ],
+        "context": 256000,
+        "created": "2026-04-28",
+        "is_new": false,
+        "open_weight": true,
+        "reasoning": true,
+        "modality": "text+image+audio+video->text",
+        "description": "NVIDIA Nemotron™ 3 Nano Omni is a 30B-A3B open multimodal model designed to function as a perception and context sub-agent in enterprise agent system…",
+        "power": 69
+      },
+      {
+        "id": "XingChen-AGI/Xing4.0-29B-A4B",
+        "name": "Xing4.0-29B-A4B",
+        "provider": "XingChen-AGI",
+        "url": "https://modelscope.cn/models/XingChen-AGI/Xing4.0-29B-A4B",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-12-09",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 69
+      },
+      {
+        "id": "XingChen-AGI/Xing4.0-29B-Intent",
+        "name": "Xing4.0-29B-Intent",
+        "provider": "XingChen-AGI",
+        "url": "https://modelscope.cn/models/XingChen-AGI/Xing4.0-29B-Intent",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-12-09",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 69
+      },
+      {
+        "id": "Qwen/Qwen3.5-35B-A3B",
+        "name": "Qwen3.5-35B-A3B",
+        "provider": "Qwen",
+        "url": "https://modelscope.cn/models/Qwen/Qwen3.5-35B-A3B",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-02-25",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 68
+      },
+      {
+        "id": "MiniMax/MiniMax-M1-80k",
+        "name": "MiniMax-M1-80k",
+        "provider": "MiniMax",
+        "url": "https://modelscope.cn/models/MiniMax/MiniMax-M1-80k",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2025-06-29",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 66
+      },
+      {
+        "id": "meituan-longcat/LongCat-Flash-Lite",
+        "name": "LongCat-Flash-Lite",
+        "provider": "meituan-longcat",
+        "url": "https://modelscope.cn/models/meituan-longcat/LongCat-Flash-Lite",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-02-06",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 66
+      },
+      {
+        "id": "codestral-2508",
+        "name": "Mistral: codestral-2508",
+        "provider": "mistralai",
+        "url": "https://api.airforce",
+        "source": "AirForce",
+        "sources": [
+          "AirForce"
+        ],
+        "context": 0,
+        "created": "2025-08-01",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "Mistral 系免费档 · mistralai",
+        "power": 65
+      },
+      {
+        "id": "stepfun-ai/Step-3.5-Flash",
+        "name": "Step-3.5-Flash",
+        "provider": "stepfun-ai",
+        "url": "https://modelscope.cn/models/stepfun-ai/Step-3.5-Flash",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-02-04",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 65
+      },
+      {
+        "id": "PaddlePaddle/ERNIE-4.5-VL-28B-A3B-PT",
+        "name": "ERNIE-4.5-VL-28B-A3B-PT",
+        "provider": "PaddlePaddle",
+        "url": "https://modelscope.cn/models/PaddlePaddle/ERNIE-4.5-VL-28B-A3B-PT",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2025-06-29",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 63
+      },
+      {
+        "id": "ZhipuAI/GLM-4.7-Flash",
+        "name": "GLM-4.7-Flash",
+        "provider": "ZhipuAI",
+        "url": "https://modelscope.cn/models/ZhipuAI/GLM-4.7-Flash",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-01-19",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 63
+      },
+      {
+        "id": "upstage/solar-mini-4-5-free",
+        "name": "Upstage: Solar Mini 4.5 (free)",
+        "provider": "upstage",
+        "url": "https://kilocode.ai/models/upstage/solar-mini-4-5-free",
+        "source": "Kilo",
+        "sources": [
+          "Kilo"
+        ],
+        "context": 524288,
+        "created": "2025-08-26",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": true,
+        "modality": "",
+        "description": "Solar Mini 4.5 is Upstage's compact mixture-of-experts language model (34B total, 3B active parameters) with a 524K context window, provided free of…",
+        "power": 62
+      },
+      {
+        "id": "opencompass/CompassJudger-1-32B-Instruct",
+        "name": "CompassJudger-1-32B-Instruct",
+        "provider": "opencompass",
+        "url": "https://modelscope.cn/models/opencompass/CompassJudger-1-32B-Instruct",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2024-12-05",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 61
+      },
+      {
+        "id": "XGenerationLab/XiYanSQL-QwenCoder-32B-2412",
+        "name": "XiYanSQL-QwenCoder-32B-2412",
+        "provider": "XGenerationLab",
+        "url": "https://modelscope.cn/models/XGenerationLab/XiYanSQL-QwenCoder-32B-2412",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2024-11-25",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 60
+      },
+      {
+        "id": "XGenerationLab/XiYanSQL-QwenCoder-32B-2504",
+        "name": "XiYanSQL-QwenCoder-32B-2504",
+        "provider": "XGenerationLab",
+        "url": "https://modelscope.cn/models/XGenerationLab/XiYanSQL-QwenCoder-32B-2504",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2024-11-25",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 60
+      },
+      {
+        "id": "PaddlePaddle/ERNIE-4.5-21B-A3B-PT",
+        "name": "ERNIE-4.5-21B-A3B-PT",
+        "provider": "PaddlePaddle",
+        "url": "https://modelscope.cn/models/PaddlePaddle/ERNIE-4.5-21B-A3B-PT",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2025-06-29",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 60
+      },
+      {
+        "id": "early-access/EA-29B-A4B",
+        "name": "EA-29B-A4B",
+        "provider": "early-access",
+        "url": "https://modelscope.cn/models/early-access/EA-29B-A4B",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-08-21",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 59
+      },
+      {
+        "id": "Shanghai_AI_Laboratory/Intern-S1-mini",
+        "name": "Intern-S1-mini",
+        "provider": "Shanghai_AI_Laboratory",
+        "url": "https://modelscope.cn/models/Shanghai_AI_Laboratory/Intern-S1-mini",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2025-09-29",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 58
+      },
+      {
+        "id": "ministral-14b-2512",
+        "name": "Mistral: ministral-14b-2512",
+        "provider": "mistralai",
+        "url": "https://api.airforce",
+        "source": "AirForce",
+        "sources": [
+          "AirForce"
+        ],
+        "context": 0,
+        "created": "2025-12-01",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "Mistral 系免费档 · mistralai",
+        "power": 58
+      },
+      {
+        "id": "nex-agi/Nex-N2.5-mini",
+        "name": "Nex-N2.5-mini",
+        "provider": "nex-agi",
+        "url": "https://modelscope.cn/models/nex-agi/Nex-N2.5-mini",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-09-11",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 58
+      },
+      {
+        "id": "ministral-8b-2512",
+        "name": "Mistral: ministral-8b-2512",
+        "provider": "mistralai",
+        "url": "https://api.airforce",
+        "source": "AirForce",
+        "sources": [
+          "AirForce"
+        ],
+        "context": 0,
+        "created": "2025-12-01",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "Mistral 系免费档 · mistralai",
+        "power": 54
+      },
+      {
+        "id": "open-mistral-nemo-2407",
+        "name": "Mistral: open-mistral-nemo-2407",
+        "provider": "mistralai",
+        "url": "https://api.airforce",
+        "source": "AirForce",
+        "sources": [
+          "AirForce"
+        ],
+        "context": 0,
+        "created": "2024-07-01",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "Mistral 系免费档 · mistralai",
+        "power": 52
+      },
+      {
+        "id": "voxtral-small-2507",
+        "name": "Mistral: voxtral-small-2507",
+        "provider": "mistralai",
+        "url": "https://api.airforce",
+        "source": "AirForce",
+        "sources": [
+          "AirForce"
+        ],
+        "context": 0,
+        "created": "2025-07-01",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "Mistral 系免费档 · mistralai",
+        "power": 52
+      },
+      {
+        "id": "ministral-3b-2512",
+        "name": "Mistral: ministral-3b-2512",
+        "provider": "mistralai",
+        "url": "https://api.airforce",
+        "source": "AirForce",
+        "sources": [
+          "AirForce"
+        ],
+        "context": 0,
+        "created": "2025-12-01",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "Mistral 系免费档 · mistralai",
+        "power": 46
+      },
+      {
+        "id": "mistral-tiny-2407",
+        "name": "Mistral: mistral-tiny-2407",
+        "provider": "mistralai",
+        "url": "https://api.airforce",
+        "source": "AirForce",
+        "sources": [
+          "AirForce"
+        ],
+        "context": 0,
+        "created": "2024-07-01",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "Mistral 系免费档 · mistralai",
+        "power": 42
+      },
+      {
+        "id": "liquid/lfm-3-1.7b:free",
+        "name": "LiquidAI: LFM3-1.7B (free)",
+        "provider": "liquid",
+        "url": "https://openrouter.ai/liquid/lfm-3-1.7b:free",
+        "source": "OpenRouter",
+        "sources": [
+          "OpenRouter"
+        ],
+        "context": 262144,
+        "created": "2026-11-06",
+        "is_new": false,
+        "open_weight": true,
+        "reasoning": true,
+        "modality": "text->text",
+        "description": "A compact 1.7B-parameter text model with a 256K-token context, post-trained for agents, tool calling, and structured outputs. It reasons before it an…",
+        "power": 39
+      },
+      {
+        "id": "PaddlePaddle/ERNIE-4.5-0.3B-PT",
+        "name": "ERNIE-4.5-0.3B-PT",
+        "provider": "PaddlePaddle",
+        "url": "https://modelscope.cn/models/PaddlePaddle/ERNIE-4.5-0.3B-PT",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2025-06-29",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": "",
+        "power": 34
+      }
+    ]
+  },
+  "pool_diff": {
+    "added": [
+      {
+        "id": "deepseek-ai/DeepSeek-V4.1-Flash",
+        "name": "DeepSeek-V4.1-Flash",
+        "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash",
+        "sources": [
+          "魔搭",
+          "OpenCode"
+        ]
+      },
+      {
+        "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "name": "DeepSeek-V4.1-Flash-1017",
+        "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "sources": [
+          "魔搭"
+        ]
+      },
+      {
+        "id": "quiverai/arrow-2.5",
+        "name": "Arrow 2.5",
+        "url": "https://vercel.com/ai-gateway/models/quiverai/arrow-2.5",
+        "sources": [
+          "Vercel"
+        ]
+      },
+      {
+        "id": "scaledown/toolcall-fast:free",
+        "name": "ScaleDown: Toolcall Fast (free)",
+        "url": "https://openrouter.ai/scaledown/toolcall-fast:free",
+        "sources": [
+          "OpenRouter",
+          "Kilo"
+        ]
       }
     ],
     "removed": [],
     "domestic": {
-      "added": [
-        {
-          "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-          "name": "DeepSeek-V4.1-Flash-1017",
-          "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017"
-        }
-      ],
+      "added": [],
       "removed": []
     }
   },
+  "news": {
+    "items": [
+      {
+        "title": "Google DeepMind Releases EmbeddingGemma for Biomedicine Embedding Model",
+        "url": "https://www.marktechpost.com/2026/12/18/google-deepmind-embeddinggemma-for-biomedicine-open-medical-embedding-model/",
+        "source": "MarkTechPost",
+        "region": "海外",
+        "tag": "新模型",
+        "published": "2026-12-18T14:43:28+00:00",
+        "summary": "Google DeepMind released EmbeddingGemma for Biomedicine, an open 740M-parameter embedding model (440M active) that maps medical images, clinical text and single-cell data into 1 space, beating MedSigLIP on 26 of 27 tasks. The post Google DeepMind Releases EmbeddingGemma for Biomedicine Embedding Model appeared first on"
+      },
+      {
+        "title": "RTX 4060 8GB 跑 350 亿参数大模型：加州大学伯克利分校推出 FreeToken，RTX 5090 速度 83 Token/s",
+        "url": "https://www.ithome.com/1/044/304.htm",
+        "source": "IT之家",
+        "region": "国内",
+        "tag": "新模型",
+        "published": "2026-12-18T12:07:54+00:00",
+        "summary": "IT之家 12 月 18 日消息，据 Wccftech 今日报道，加州大学伯克利分校（UC Berkeley）研究团队推出了一种开源 AI 推理系统 FreeToken。 该系统能够在单张工作站 GPU 上运行拥有 7530 亿参数的 MoE 大模型 GLM-5.2，同时还能让仅配备 8GB 显存的 RTX 4060 运行 350 亿参数的 MoE 模型，生成速度达 39.3 Token/s。 FreeToken 的核心思路，是将 GPU 显存、CPU、系统内存以及 PCIe 总线视为一个协同工作的整体，而不是简单地将无法装入显存的模型层卸载到系统内存中。对于传统推理框架而言，当模型超出 GPU 显存容量时，频繁的数据传输可能造成性"
+      },
+      {
+        "title": "DeepSeek 上线“语音助手”，支持四种音色切换",
+        "url": "https://www.oschina.net/news/504393",
+        "source": "开源中国",
+        "region": "国内",
+        "tag": "新模型",
+        "published": "2026-12-18T08:40:21+00:00",
+        "summary": "DeepSeek 已正式上线语音助手功能，支持陪聊、回答问题、查信息、帮写、帮分析，并提供四种音色，全部用海洋意象命名：贝壳、白浪、海星、暗潮。官方给的描述分别是百变活泼、明朗坚定、俏皮甜美、低沉浑厚——跟它那头鲸鱼标识是对得上的。 这件事不算突然。2026 年 9 月 12 日就已经开了灰度测试，当时拿到资格的用户能..."
+      },
+      {
+        "title": "Mistral AI Releases Mistral 5 Flash and Nano Open-Weight MoE Models",
+        "url": "https://www.marktechpost.com/2026/12/18/mistral-5-flash-nano-open-weight-moe/",
+        "source": "MarkTechPost",
+        "region": "海外",
+        "tag": "新模型",
+        "published": "2026-12-18T08:24:50+00:00",
+        "summary": "Mistral AI released Mistral 5 Flash (422B total, 24B active) and Mistral 5 Nano (95B total, 6.7B active), open-weight MoE previews with 1M-token context, co-pretrained with NVIDIA. The post Mistral AI Releases Mistral 5 Flash and Nano Open-Weight MoE Models appeared first on MarkTechPost ."
+      },
+      {
+        "title": "CopilotKit Releases OpenBot: A Free Grok Bot alternative for Enterprises",
+        "url": "https://www.marktechpost.com/2026/12/17/copilotkit-openbot-open-source-grok-bot-alternative/",
+        "source": "MarkTechPost",
+        "region": "海外",
+        "tag": "免费",
+        "published": "2026-12-18T02:26:21+00:00",
+        "summary": "CopilotKit released OpenBot, an open-source agent workspace where every Bot gets its own sandboxed computer. Teams can self-host it on Kubernetes, bring their own LangChain, ADK or Mastra agents, and white-label it. The post CopilotKit Releases OpenBot: A Free Grok Bot alternative for Enterprises appeared first on Mark"
+      },
+      {
+        "title": "Thinking Machines launches its real-time AI model in limited preview",
+        "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+        "source": "TechCrunch AI",
+        "region": "海外",
+        "tag": "新模型",
+        "published": "2026-12-18T01:32:25+00:00",
+        "summary": "After a bumpy year, Murati's Thinking Machines delivered a small but real win -- the real-time AI model it said was coming."
+      },
+      {
+        "title": "谷歌突然发布两款语音大模型！Gemini首次实现边看、边听、边说",
+        "url": "https://www.infoq.cn/article/ID6JaD188Bir1ildILN4?utm_source=rss&utm_medium=article",
+        "source": "InfoQ 中文",
+        "region": "国内",
+        "tag": "新模型",
+        "published": "2026-12-17T23:39:47+00:00",
+        "summary": ""
+      },
+      {
+        "title": "豆包座舱助手“双擎版”发布：新增端侧多模态能力，AIVA ME7首发搭载",
+        "url": "https://www.infoq.cn/article/pzKoB3DY4xykHSHE4YgK?utm_source=rss&utm_medium=article",
+        "source": "InfoQ 中文",
+        "region": "国内",
+        "tag": "新模型",
+        "published": "2026-12-17T20:16:22+00:00",
+        "summary": ""
+      },
+      {
+        "title": "Mistral takes aim at China’s open AI dominance with two new models",
+        "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
+        "source": "TechCrunch AI",
+        "region": "海外",
+        "tag": "新模型",
+        "published": "2026-12-17T18:29:37+00:00",
+        "summary": "French AI startup Mistral has released two smaller, highly capable open-weight models that rival Chinese competitors on performance and efficiency, as it sets its sights on leading the AI frontier."
+      },
+      {
+        "title": "Comfy Tatami: Open-Weight PBR Material Estimation, Free for Commercial Use",
+        "url": "https://blog.comfy.org/p/comfy-tatami-open-weight-pbr-material",
+        "source": "Hacker News",
+        "region": "海外",
+        "tag": "免费",
+        "published": "2026-12-17T17:39:55+00:00",
+        "summary": "Hacker News 讨论 0 条，3 分。"
+      },
+      {
+        "title": "推理成本不到7分钱！36B国产具身模型刷新榜单，现免费开放API",
+        "url": "https://www.qbitai.com/2026/12/517829.html",
+        "source": "量子位",
+        "region": "国内",
+        "tag": "免费",
+        "published": "2026-12-17T11:50:19+00:00",
+        "summary": "跨本体跨任务零样本泛化"
+      },
+      {
+        "title": "DeepSeek开源昇腾推理代码之后，轮到用国产大模型反过来优化国产芯片",
+        "url": "https://www.qbitai.com/2026/12/517805.html",
+        "source": "量子位",
+        "region": "国内",
+        "tag": "新模型",
+        "published": "2026-12-17T10:54:26+00:00",
+        "summary": "国产算力生态迎来新变量"
+      },
+      {
+        "title": "腾讯混元发布Hy Image3.5，支撑精准可控的专业创作工作流",
+        "url": "https://www.qbitai.com/2026/12/517675.html",
+        "source": "量子位",
+        "region": "国内",
+        "tag": "新模型",
+        "published": "2026-12-17T03:24:00+00:00",
+        "summary": "内部盲测显示，Hy Image3.5较上一代Hy Image3.5 preview综合能力提升超过30%"
+      },
+      {
+        "title": "AI free tier will be abused. Here's what we did about it",
+        "url": "https://trytex.ai/blog/free-credit-is-cash",
+        "source": "Hacker News",
+        "region": "海外",
+        "tag": "免费",
+        "published": "2026-12-17T03:06:26+00:00",
+        "summary": "Hacker News 讨论 1 条，4 分。"
+      },
+      {
+        "title": "派早报：Google 发布决策模型 Gemini Decision 2 等",
+        "url": "https://sspai.com/post/120876",
+        "source": "少数派",
+        "region": "国内",
+        "tag": "新模型",
+        "published": "2026-12-17T00:40:09+00:00",
+        "summary": "字节跳动发布新款模型、微软推出多款小型 AI 模型等。 查看全文"
+      },
+      {
+        "title": "刚刚，Gemini 又发新模型，但这次不敢给你用",
+        "url": "https://www.ifanr.com/1702019?utm_source=rss&utm_medium=rss&utm_campaign",
+        "source": "爱范儿",
+        "region": "国内",
+        "tag": "新模型",
+        "published": "2026-12-16T22:55:08+00:00",
+        "summary": "当「强到不能公开」成为 AI 厂商的新营销话术 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。"
+      }
+    ],
+    "count": 16,
+    "window_hours": 72,
+    "sources": {
+      "量子位": 3,
+      "InfoQ 中文": 2,
+      "开源中国": 1,
+      "IT之家": 1,
+      "爱范儿": 1,
+      "少数派": 1,
+      "TechCrunch AI": 2,
+      "MarkTechPost": 5,
+      "Hacker News": 4
+    },
+    "fetched_at": "2026-12-18T14:53:03+00:00"
+  },
   "sources": {
-    "OpenRouter 模型总数": 472,
-    "OpenRouter 免费模型": 15,
-    "魔搭免费模型": 43,
-    "清单渠道数": 13
+    "model_sources": {
+      "OpenRouter": {
+        "total": 472,
+        "free": 11,
+        "new": 1
+      },
+      "魔搭": {
+        "total": 43,
+        "free": 41,
+        "new": 1
+      },
+      "Vercel": {
+        "total": 549,
+        "free": 7,
+        "new": 1
+      },
+      "Kilo": {
+        "total": 471,
+        "free": 10,
+        "new": 1
+      },
+      "OpenCode": {
+        "total": 132,
+        "free": 10,
+        "new": 1
+      },
+      "AirForce": {
+        "total": 673,
+        "free": 8,
+        "new": 0
+      },
+      "Pollinations": {
+        "total": 1,
+        "free": 1,
+        "new": 0
+      }
+    },
+    "model_total": 2341,
+    "model_merged": 71,
+    "model_raw": 88,
+    "free_channels": 18,
+    "news_sources": {
+      "量子位": 3,
+      "InfoQ 中文": 2,
+      "开源中国": 1,
+      "IT之家": 1,
+      "爱范儿": 1,
+      "少数派": 1,
+      "TechCrunch AI": 2,
+      "MarkTechPost": 5,
+      "Hacker News": 4
+    },
+    "news_count": 16
   },
   "history": [
     {
       "date": "2026-12-18",
-      "title": "免费 AI API 清单：13 个渠道、58 个免费模型",
-      "channels": 13,
-      "openrouter_free": 15,
-      "modelscope_free": 43
+      "title": "免费 AI API 清单：18 个渠道、71 个免费模型",
+      "channels": 18,
+      "models": 71,
+      "new_models": 4,
+      "news": 16
     }
   ]
 }

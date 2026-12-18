@@ -1,6 +1,7 @@
 """入口：免费 AI API 清单 → output/ai.html / ai.md / ai.json。
 
-只列免费渠道、免费模型、免费方式、免费量，不整理新闻、不调用模型。
+列出免费渠道、实时免费模型（多来源合并、按强度估算排序）与最新免费 / 新模型动态，
+不调用任何大模型，消息全部由公开接口与 RSS 规则筛选。
 
 用法：
     python ai_news.py                 # 生成最新一期
@@ -20,7 +21,7 @@ from wn.config import OUTPUT_DIR
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="免费 AI API 清单：免费渠道 / 免费模型 / 免费方式 / 免费量")
+    parser = argparse.ArgumentParser(description="免费 AI API 清单：免费渠道 / 实时免费模型 / 最新动态")
     parser.add_argument("--date", default="", help="日期 YYYY-MM-DD，默认今天（东八区）")
     return parser.parse_args()
 
@@ -44,27 +45,35 @@ def main() -> int:
     started = time.time()
     log(f"===== 生成 {date_str} 的免费 AI API 清单 =====")
 
-    # 1. 实时接口：OpenRouter / 魔搭 免费模型池
+    # 1. 实时模型接口：多来源合并后的免费模型池
     pool, stats = freeai.fetch_pools()
 
-    # 2. 人工清单：免费渠道
+    # 2. 最新动态：RSS / HN / Google News / OpenRouter 公告（规则筛选，不调用模型）
+    news = freeai.fetch_news(max_age_hours=72, limit=30)
+    stats["news_sources"] = news.get("sources") or {}
+    stats["news_count"] = news.get("count", 0)
+
+    # 3. 人工清单：免费渠道
     channels = freeai.catalog()
 
-    # 3. 与上期对比、历史
+    # 4. 与上期对比、历史
     prev = freeai.previous_report()
     generated_at = datetime.now().isoformat(timespec="seconds")
     pool_diff = freeai.diff_pool(prev, pool)
     models = freeai.unified_models(pool, pool_diff)
-    dom = pool.get("domestic") or {}
     total_channels = sum(len(v or []) for v in channels.values())
-    title = f"免费 AI API 清单：{total_channels} 个渠道、{pool.get('free', 0) + dom.get('count', 0)} 个免费模型"
+    model_sources = pool.get("sources") or {}
+    active_sources = sum(1 for info in model_sources.values() if (info or {}).get("free"))
+    news_count = int(news.get("count") or 0)
+
+    title = f"免费 AI API 清单：{total_channels} 个渠道、{len(models)} 个免费模型"
     digest = (
         f"国内 {len(channels.get('国内') or [])} 家、海外 {len(channels.get('海外') or [])} 家免费 AI API 渠道，"
-        f"按免费方式列清免费模型与免费量；实时接口另有 OpenRouter 免费文本模型 {pool.get('free', 0)} 个"
-        f"（近 7 天新增 {pool.get('new', 0)} 个）、魔搭免费推理模型 {dom.get('count', 0)} 个"
-        f"（近 7 天新增 {dom.get('new', 0)} 个）。"
+        f"按免费方式列清免费模型与免费量；实时接口从 {active_sources} 个聚合网关 / 社区代理筛出并去重合并 "
+        f"{len(models)} 个免费文本模型（近 7 天新增 {pool.get('new', 0)} 个），按能力强度估算由高到低排列；"
+        f"另有近 72 小时 {news_count} 条免费 / 新模型 / 调价动态。全部规则抓取，不调用模型。"
     )
-    history = freeai.history_entry(date_str, title, channels, pool, prev)
+    history = freeai.history_entry(date_str, title, channels, models, news, prev)
 
     payload = {
         "kind": "freeai",
@@ -76,6 +85,7 @@ def main() -> int:
         "models": models,
         "free_models": pool,
         "pool_diff": pool_diff,
+        "news": news,
         "sources": stats,
         "history": history,
     }
@@ -91,9 +101,8 @@ def main() -> int:
     log(f"HTML: {OUTPUT_DIR / 'ai.html'}（{len(html_text.encode('utf-8')) / 1024:.0f} KB）")
     log(f"标题: {title}")
     log(
-        f"免费渠道 {total_channels} 家；"
-        f"OpenRouter 免费 {pool.get('free', 0)}（新增 {pool.get('new', 0)}）；"
-        f"魔搭 {dom.get('count', 0)}（新增 {dom.get('new', 0)}）"
+        f"免费渠道 {total_channels} 家；免费模型 {len(models)} 个（新增 {pool.get('new', 0)}，"
+        f"合并来源 {active_sources} 个）；动态 {news_count} 条"
     )
     return 0
 
