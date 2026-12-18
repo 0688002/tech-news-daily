@@ -102,4 +102,4 @@ OpenRouter 共 472 个模型中筛出 15 个免费文本模型，魔搭免费推
 | [XGenerationLab/XiYanSQL-QwenCoder-32B-2504](https://modelscope.cn/models/XGenerationLab/XiYanSQL-QwenCoder-32B-2504) | 魔搭 | — | 2024-11-25 | — |
 | [mistralai/Mistral-Large-Instruct-2407](https://modelscope.cn/models/mistralai/Mistral-Large-Instruct-2407) | 魔搭 | — | 2024-06-30 | — |
 
-*本期由程序抓取 OpenRouter / 魔搭公开接口，并合并人工维护的免费渠道清单生成；免费额度、限速与条款随时调整，请以各平台官网控制台为准。生成时间 2026-12-18T22:08:57。*
+*本期由程序抓取 OpenRouter / 魔搭公开接口，并合并人工维护的免费渠道清单生成；免费额度、限速与条款随时调整，请以各平台官网控制台为准。生成时间 2026-12-18T14:09:51。*
