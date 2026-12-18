@@ -1,34 +1,27 @@
-"""入口：免费 AI API 日报 → output/ai.html / ai.md / ai.json。
+"""入口：免费 AI API 清单 → output/ai.html / ai.md / ai.json。
+
+只列免费渠道、免费模型、免费方式、免费量，不整理新闻、不调用模型。
 
 用法：
     python ai_news.py                 # 生成最新一期
-    python ai_news.py --mock          # 不调模型，只验证抓取与排版
-    python ai_news.py --date 2026-12-18 --top 6
+    python ai_news.py --date 2026-12-18
 """
 from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 import time
 from datetime import datetime
 
-from wn import freeai, freeai_ai, freeai_render
+from wn import freeai, freeai_render
 from wn.common import log, today_cst
-from wn.config import OUTPUT_DIR, load_settings
-
-DEFAULT_TOP = 7
-DEFAULT_POOL = 18
+from wn.config import OUTPUT_DIR
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="免费 AI API 日报：国内外免费额度 / 免费模型消息")
+    parser = argparse.ArgumentParser(description="免费 AI API 清单：免费渠道 / 免费模型 / 免费方式 / 免费量")
     parser.add_argument("--date", default="", help="日期 YYYY-MM-DD，默认今天（东八区）")
-    parser.add_argument("--mock", action="store_true", help="不调用 AI，用规则摘录稿")
-    parser.add_argument("--top", type=int, default=0, help=f"消息条数，默认 {DEFAULT_TOP}")
-    parser.add_argument("--pool", type=int, default=0, help=f"送给模型的候选条数，默认 {DEFAULT_POOL}")
-    parser.add_argument("--quiet", action="store_true", help="减少日志")
     return parser.parse_args()
 
 
@@ -40,69 +33,55 @@ def main() -> int:
     except Exception:
         pass
 
-    settings = load_settings()
-    settings.date = args.date or today_cst()
-    settings.mock = settings.mock or args.mock
+    date_str = args.date or today_cst()
     try:
-        datetime.strptime(settings.date, "%Y-%m-%d")
+        datetime.strptime(date_str, "%Y-%m-%d")
     except ValueError:
-        log(f"日期格式不对：{settings.date}，应为 YYYY-MM-DD")
+        log(f"日期格式不对：{date_str}，应为 YYYY-MM-DD")
         return 2
-
-    top_n = args.top or DEFAULT_TOP
-    pool_limit = args.pool or max(DEFAULT_POOL, top_n * 3)
-    try:
-        env_age = float(os.environ.get("FREEAUTO_MAX_AGE_HOURS") or 0)
-    except ValueError:
-        env_age = 0.0
-    settings.max_age_hours = env_age or max(settings.max_age_hours, 72.0)
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     started = time.time()
-    log(f"===== 生成 {settings.date} 的免费 AI API 日报 =====")
-    if not settings.ai_ready and not settings.mock:
-        log(f"[警告] AI 配置不完整（缺少 {', '.join(settings.missing_ai_fields)}），将输出规则摘录稿")
+    log(f"===== 生成 {date_str} 的免费 AI API 清单 =====")
 
-    # 1. 抓取：相关消息 + OpenRouter 免费模型池
-    raw_items, pool, stats = freeai.collect(settings)
-    candidates = freeai.rank(raw_items, pool_limit)
-    log(f"候选 {len(candidates)} 条")
+    # 1. 实时接口：OpenRouter / 魔搭 免费模型池
+    pool, stats = freeai.fetch_pools()
 
-    # 2. 写作
-    catalog = freeai.catalog()
-    log("整理日报 ...")
-    report = freeai_ai.compose(settings, candidates, pool, catalog, top_n)
+    # 2. 人工清单：免费渠道 + 按免费方式归类
+    channels = freeai.catalog()
+    methods = freeai.methods_index(channels)
 
-    # 3. 汇总：模型池、与上期对比、历史
+    # 3. 与上期对比、历史
     prev = freeai.previous_report()
     generated_at = datetime.now().isoformat(timespec="seconds")
-    report["free_models"] = pool
-    report["pool_diff"] = freeai.diff_pool(prev, pool)
-    report["catalog"] = catalog
-    history = freeai.history_entry(settings.date, report, prev)
+    pool_diff = freeai.diff_pool(prev, pool)
+    dom = pool.get("domestic") or {}
+    total_channels = sum(len(v or []) for v in channels.values())
+    title = f"免费 AI API 清单：{total_channels} 个渠道、{pool.get('free', 0) + dom.get('count', 0)} 个免费模型"
+    digest = (
+        f"国内 {len(channels.get('国内') or [])} 家、海外 {len(channels.get('海外') or [])} 家免费 AI API 渠道，"
+        f"按免费方式列清免费模型与免费量；实时接口另有 OpenRouter 免费文本模型 {pool.get('free', 0)} 个"
+        f"（近 7 天新增 {pool.get('new', 0)} 个）、魔搭免费推理模型 {dom.get('count', 0)} 个"
+        f"（近 7 天新增 {dom.get('new', 0)} 个）。"
+    )
+    history = freeai.history_entry(date_str, title, channels, pool, prev)
 
     payload = {
         "kind": "freeai",
-        "date": settings.date,
+        "date": date_str,
         "generated_at": generated_at,
-        "degraded": bool(report.get("degraded")),
-        "aigc": True,
-        "title": report.get("title", ""),
-        "digest": report.get("digest", ""),
-        "intro": report.get("intro", ""),
-        "highlights": report.get("highlights", []),
-        "tips": report.get("tips", []),
-        "closing": report.get("closing", ""),
+        "title": title,
+        "digest": digest,
+        "channels": channels,
+        "methods": methods,
         "free_models": pool,
-        "pool_diff": report["pool_diff"],
-        "catalog": catalog,
+        "pool_diff": pool_diff,
         "sources": stats,
-        "review_flags": report.get("review_flags") or [],
         "history": history,
     }
 
-    html_text = freeai_render.build_html(payload, settings.date, generated_at, stats)
-    md_text = freeai_render.build_markdown(payload, settings.date, generated_at)
+    html_text = freeai_render.build_html(payload, date_str, generated_at)
+    md_text = freeai_render.build_markdown(payload, date_str, generated_at)
     json_text = json.dumps(payload, ensure_ascii=False, indent=2)
 
     for name, text in (("ai.html", html_text), ("ai.md", md_text), ("ai.json", json_text)):
@@ -110,10 +89,12 @@ def main() -> int:
 
     log(f"===== 完成，用时 {time.time() - started:.1f}s =====")
     log(f"HTML: {OUTPUT_DIR / 'ai.html'}（{len(html_text.encode('utf-8')) / 1024:.0f} KB）")
-    log(f"标题: {payload['title']}")
-    log(f"消息: {len(payload['highlights'])} 条；免费模型: {pool.get('free', 0)} 个（新增 {pool.get('new', 0)}）")
-    if payload.get("degraded"):
-        log("[注意] 本次是规则摘录稿，不是 AI 精编")
+    log(f"标题: {title}")
+    log(
+        f"免费渠道 {total_channels} 家（{len(methods)} 类方式）；"
+        f"OpenRouter 免费 {pool.get('free', 0)}（新增 {pool.get('new', 0)}）；"
+        f"魔搭 {dom.get('count', 0)}（新增 {dom.get('new', 0)}）"
+    )
     return 0
 
 

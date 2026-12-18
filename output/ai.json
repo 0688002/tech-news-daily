@@ -1,120 +1,399 @@
 {
   "kind": "freeai",
   "date": "2026-12-18",
-  "generated_at": "2026-12-18T13:22:15",
-  "degraded": false,
-  "aigc": true,
-  "title": "国产具身模型与OpenRouter免费额度更新",
-  "digest": "本期聚焦国内36B具身模型免费开放API，以及OpenRouter新增Lyria 4和魔搭推理模型。重点梳理免费Token领取避坑与混合思考模型调用策略，兼顾海外Gemini Live语音体验。",
-  "intro": "近期国内大模型平台免费策略调整频繁，涵盖具身智能、混合思考及语音模型。开发者需关注免费窗期的具体限制与数据合规要求，结合多平台冗余架构优化开发成本，避免单一依赖带来的服务风险。",
-  "highlights": [
+  "generated_at": "2026-12-18T21:43:59",
+  "title": "免费 AI API 清单：22 个渠道、58 个免费模型",
+  "digest": "国内 10 家、海外 12 家免费 AI API 渠道，按免费方式列清免费模型与免费量；实时接口另有 OpenRouter 免费文本模型 15 个（近 7 天新增 2 个）、魔搭免费推理模型 43 个（近 7 天新增 1 个）。",
+  "channels": {
+    "国内": [
+      {
+        "name": "智谱开放平台",
+        "region": "国内",
+        "group": "长期免费模型",
+        "method": "免费模型",
+        "models": "GLM-4-Flash / GLM-4V-Flash 等 Flash 系列",
+        "quota": "免费模型按并发限速，不按 token 计费",
+        "api_base": "https://open.bigmodel.cn/api/paas/v4",
+        "console": "https://open.bigmodel.cn",
+        "note": ""
+      },
+      {
+        "name": "阿里云百炼（通义千问）",
+        "region": "国内",
+        "group": "周期免费额度",
+        "method": "新用户免费额度",
+        "models": "通义千问全系",
+        "quota": "新用户每个模型有免费 token 额度，有效期约 180 天",
+        "api_base": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "console": "https://bailian.console.aliyun.com",
+        "note": "兼容 OpenAI 协议，改 base_url 即可"
+      },
+      {
+        "name": "百度千帆（文心）",
+        "region": "国内",
+        "group": "长期免费模型",
+        "method": "免费模型",
+        "models": "ERNIE-Speed / ERNIE-Lite 等轻量模型",
+        "quota": "轻量模型免费，旗舰模型按量计费",
+        "api_base": "https://qianfan.baidubce.com/v2",
+        "console": "https://console.bce.baidu.com/qianfan/",
+        "note": ""
+      },
+      {
+        "name": "火山方舟（豆包）",
+        "region": "国内",
+        "group": "周期免费额度",
+        "method": "新用户免费额度",
+        "models": "豆包系列模型",
+        "quota": "新用户每个模型有免费 token 额度，可用于推理与 Agent",
+        "api_base": "https://ark.cn-beijing.volces.com/api/v3",
+        "console": "https://console.volcengine.com/ark",
+        "note": "需要先在控制台创建推理接入点"
+      },
+      {
+        "name": "腾讯混元",
+        "region": "国内",
+        "group": "长期免费模型",
+        "method": "免费模型",
+        "models": "hunyuan-lite 等轻量模型",
+        "quota": "轻量模型免费，高阶模型按量计费",
+        "api_base": "https://api.hunyuan.cloud.tencent.com/v1",
+        "console": "https://console.cloud.tencent.com/hunyuan",
+        "note": ""
+      },
+      {
+        "name": "讯飞星火",
+        "region": "国内",
+        "group": "长期免费模型",
+        "method": "免费模型",
+        "models": "Spark Lite",
+        "quota": "Lite 版免费，按并发限速",
+        "api_base": "https://spark-api-open.xf-yun.com/v1",
+        "console": "https://console.xfyun.cn",
+        "note": ""
+      },
+      {
+        "name": "硅基流动 SiliconFlow",
+        "region": "国内",
+        "group": "新用户额度 / 体验金",
+        "method": "注册体验金 + 部分模型免费",
+        "models": "部分开源模型（Qwen / DeepSeek 蒸馏版等）",
+        "quota": "注册送体验金，部分小参数开源模型长期免费",
+        "api_base": "https://api.siliconflow.cn/v1",
+        "console": "https://cloud.siliconflow.cn",
+        "note": ""
+      },
+      {
+        "name": "魔搭 ModelScope",
+        "region": "国内",
+        "group": "周期免费额度",
+        "method": "每日免费推理额度",
+        "models": "社区托管模型（见下方实时清单）",
+        "quota": "社区版推理 API 有每日调用次数上限，适合低频率验证",
+        "api_base": "https://api-inference.modelscope.cn/v1",
+        "console": "https://modelscope.cn",
+        "note": "需要绑定阿里云账号并实名"
+      },
+      {
+        "name": "MiniMax 开放平台",
+        "region": "国内",
+        "group": "新用户额度 / 体验金",
+        "method": "注册体验金",
+        "models": "abab / MiniMax 系列",
+        "quota": "新用户注册赠送体验额度，之后按量计费",
+        "api_base": "https://api.minimax.chat/v1",
+        "console": "https://platform.minimaxi.com",
+        "note": ""
+      },
+      {
+        "name": "月之暗面 Kimi",
+        "region": "国内",
+        "group": "新用户额度 / 体验金",
+        "method": "注册体验金",
+        "models": "Kimi 系列",
+        "quota": "开放平台新用户赠送额度，无长期免费模型",
+        "api_base": "https://api.moonshot.cn/v1",
+        "console": "https://platform.moonshot.cn",
+        "note": ""
+      }
+    ],
+    "海外": [
+      {
+        "name": "OpenRouter",
+        "region": "海外",
+        "group": "长期免费模型",
+        "method": "免费模型池（:free 后缀）",
+        "models": "带 :free 后缀的模型 + openrouter/free 路由（见下方实时清单）",
+        "quota": "免费模型池按账号余额限速，日调用上限随充值变化",
+        "api_base": "https://openrouter.ai/api/v1",
+        "console": "https://openrouter.ai/models?max_price=0",
+        "note": "免费额度可能被用于改进服务，别喂敏感数据"
+      },
+      {
+        "name": "Google AI Studio（Gemini API）",
+        "region": "海外",
+        "group": "免费层（限速）",
+        "method": "免费层",
+        "models": "Gemini Flash / Flash-Lite 系列",
+        "quota": "免费层按 RPM / RPD 限速，额度随模型调整",
+        "api_base": "https://generativelanguage.googleapis.com/v1beta/openai/",
+        "console": "https://aistudio.google.com/apikey",
+        "note": "兼容 OpenAI 协议的端点"
+      },
+      {
+        "name": "Groq",
+        "region": "海外",
+        "group": "免费层（限速）",
+        "method": "免费层",
+        "models": "Llama / Qwen / GPT-OSS 等开源模型",
+        "quota": "免费层按 RPM / RPD / TPM 限速",
+        "api_base": "https://api.groq.com/openai/v1",
+        "console": "https://console.groq.com/keys",
+        "note": ""
+      },
+      {
+        "name": "Mistral La Plateforme",
+        "region": "海外",
+        "group": "免费层（限速）",
+        "method": "免费实验层",
+        "models": "Mistral 系列 + 部分开源模型",
+        "quota": "免费实验层限速，适合开发测试",
+        "api_base": "https://api.mistral.ai/v1",
+        "console": "https://console.mistral.ai",
+        "note": ""
+      },
+      {
+        "name": "Cerebras",
+        "region": "海外",
+        "group": "免费层（限速）",
+        "method": "免费层",
+        "models": "Llama / Qwen 等高速推理模型",
+        "quota": "免费层按每分钟 token 数与日上限限速",
+        "api_base": "https://api.cerebras.ai/v1",
+        "console": "https://cloud.cerebras.ai",
+        "note": ""
+      },
+      {
+        "name": "GitHub Models",
+        "region": "海外",
+        "group": "周期免费额度",
+        "method": "每日免费请求",
+        "models": "OpenAI / Llama / Mistral 等模型集市",
+        "quota": "按模型给出每日免费请求数，用 GitHub 账号即可换 Token",
+        "api_base": "https://models.github.ai/inference",
+        "console": "https://github.com/marketplace/models",
+        "note": ""
+      },
+      {
+        "name": "Cloudflare Workers AI",
+        "region": "海外",
+        "group": "周期免费额度",
+        "method": "每日免费额度",
+        "models": "托管开源模型 + 图像/语音模型",
+        "quota": "每天赠送免费推理额度，超出按量计费",
+        "api_base": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1",
+        "console": "https://dash.cloudflare.com",
+        "note": "需要替换 {account_id}"
+      },
+      {
+        "name": "Together AI",
+        "region": "海外",
+        "group": "新用户额度 / 体验金",
+        "method": "免费模型 + 试用金",
+        "models": "部分开源模型免费端点 + 新用户试用金",
+        "quota": "免费端点限速，试用金按量消耗",
+        "api_base": "https://api.together.xyz/v1",
+        "console": "https://api.together.ai",
+        "note": ""
+      },
+      {
+        "name": "Hugging Face Inference Providers",
+        "region": "海外",
+        "group": "周期免费额度",
+        "method": "每月免费额度",
+        "models": "托管开源模型（路由到各家推理商）",
+        "quota": "每月赠送额度，PRO 账号更高",
+        "api_base": "https://router.huggingface.co/v1",
+        "console": "https://huggingface.co/settings/tokens",
+        "note": ""
+      },
+      {
+        "name": "Cohere",
+        "region": "海外",
+        "group": "新用户额度 / 体验金",
+        "method": "免费试用 Key",
+        "models": "Command / Embed / Rerank 系列",
+        "quota": "Trial Key 限速且仅限非商用评估",
+        "api_base": "https://api.cohere.com/v2",
+        "console": "https://dashboard.cohere.com/api-keys",
+        "note": ""
+      },
+      {
+        "name": "NVIDIA NIM",
+        "region": "海外",
+        "group": "新用户额度 / 体验金",
+        "method": "免费 API Credits",
+        "models": "NVIDIA 托管开源模型",
+        "quota": "注册赠送 API credits，用完按量计费",
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "console": "https://build.nvidia.com",
+        "note": ""
+      },
+      {
+        "name": "Ollama（本地部署）",
+        "region": "海外",
+        "group": "本地部署",
+        "method": "本地运行，无 API 费用",
+        "models": "Llama / Qwen / Gemma 等开源模型",
+        "quota": "跑在自己机器上，不产生 API 费用，只耗本地算力",
+        "api_base": "http://localhost:11434/v1",
+        "console": "https://ollama.com/download",
+        "note": "兼容 OpenAI 协议，适合离线/隐私场景"
+      }
+    ]
+  },
+  "methods": [
     {
-      "ref": 3,
-      "headline": "36B国产具身模型API免费开放",
-      "summary": "国内某36B具身模型刷新榜单且推理成本极低，现免费开放API接口。支持跨本体跨任务零样本泛化，适合机器人及具身智能开发者快速集成。具体调用限额、QPS及是否需实名认证请以官网最新公告为准，建议关注文档更新。",
-      "why": "低成本验证具身智能场景，适合硬件开发者",
-      "region": "国内",
-      "source": "量子位",
-      "url": "https://www.qbitai.com/2026/12/517829.html",
-      "tags": [
-        "具身智能",
-        "免费API"
-      ],
-      "title_original": "推理成本不到7分钱！36B国产具身模型刷新榜单，现免费开放API"
+      "group": "长期免费模型",
+      "count": 5,
+      "items": [
+        {
+          "name": "智谱开放平台",
+          "region": "国内",
+          "method": "免费模型"
+        },
+        {
+          "name": "百度千帆（文心）",
+          "region": "国内",
+          "method": "免费模型"
+        },
+        {
+          "name": "腾讯混元",
+          "region": "国内",
+          "method": "免费模型"
+        },
+        {
+          "name": "讯飞星火",
+          "region": "国内",
+          "method": "免费模型"
+        },
+        {
+          "name": "OpenRouter",
+          "region": "海外",
+          "method": "免费模型池（:free 后缀）"
+        }
+      ]
     },
     {
-      "ref": 11,
-      "headline": "OpenRouter新增Lyria4与魔搭模型",
-      "summary": "OpenRouter新增Google Lyria 4（百万上下文）及魔搭DeepSeek-V4.1免费推理。魔搭当前可用43个免费模型。海外服务可能受网络波动影响，建议使用合规节点访问。免费额度具有时效性，具体限制需查阅各模型提供商页面，适合跨国多模态应用开发测试。",
-      "why": "获取长上下文与多模型混合调用能力",
-      "region": "海外",
-      "source": "Google News·OrcaRouter",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBGNHExLWMtTTA1VVY4UjVQN1pLUjFyUm9EYWtZUHFBWVVmNFp2aGR5ODVaZjdyYTJGTnRVM0gxenVENTB1ZnJTY25UVVA3YTh1U2Q4ZFRIV3pSRE1uYmlzVHJaa28wZmt5YW1HQXh5UQ?oc=5",
-      "tags": [
-        "OpenRouter",
-        "多模态"
-      ],
-      "title_original": "Gemini Live 1 vs Sesame Preview: Two Free Voices, One API"
+      "group": "免费层（限速）",
+      "count": 4,
+      "items": [
+        {
+          "name": "Google AI Studio（Gemini API）",
+          "region": "海外",
+          "method": "免费层"
+        },
+        {
+          "name": "Groq",
+          "region": "海外",
+          "method": "免费层"
+        },
+        {
+          "name": "Mistral La Plateforme",
+          "region": "海外",
+          "method": "免费实验层"
+        },
+        {
+          "name": "Cerebras",
+          "region": "海外",
+          "method": "免费层"
+        }
+      ]
     },
     {
-      "ref": 5,
-      "headline": "DSH免Key体验9款免费模型",
-      "summary": "通过DSH平台可免API Key体验9款免费模型，提供AI Agent开发工具链入门环境。无需复杂注册流程即可快速验证Prompt效果，降低初期开发门槛。注意该模式可能存在严格并发限制或数据不保存策略，仅适用于原型验证，正式生产环境需申请独立Key并评估限流。",
-      "why": "零门槛验证Agent逻辑，适合学生党",
-      "region": "国内",
-      "source": "Google News·CSDN",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1OTHQ4VUpjRnNKZXViWERqWEtqb1dBby1SWVlsU3RENE9HblFJNE01cUtQaWFyYVZQX2tJVHBfSWZTNG82VURuWlZaUzZ6TThZUXNiN3hjMXdLS2RVOXVr?oc=5",
-      "tags": [
-        "Agent",
-        "免Key"
-      ],
-      "title_original": "DSH免API Key体验9款免费模型：AI Agent开发工具链入门指南"
+      "group": "周期免费额度",
+      "count": 6,
+      "items": [
+        {
+          "name": "阿里云百炼（通义千问）",
+          "region": "国内",
+          "method": "新用户免费额度"
+        },
+        {
+          "name": "火山方舟（豆包）",
+          "region": "国内",
+          "method": "新用户免费额度"
+        },
+        {
+          "name": "魔搭 ModelScope",
+          "region": "国内",
+          "method": "每日免费推理额度"
+        },
+        {
+          "name": "GitHub Models",
+          "region": "海外",
+          "method": "每日免费请求"
+        },
+        {
+          "name": "Cloudflare Workers AI",
+          "region": "海外",
+          "method": "每日免费额度"
+        },
+        {
+          "name": "Hugging Face Inference Providers",
+          "region": "海外",
+          "method": "每月免费额度"
+        }
+      ]
     },
     {
-      "ref": 8,
-      "headline": "混合思考模型开源与免费调用",
-      "summary": "百度千帆等平台推动混合思考模型开源及免费API调用，重塑开发者生态。用户可结合思考与非思考模式优化Token消耗，平衡响应速度与复杂推理能力。具体免费窗口期及模型版本更新频率需参考官方开发者社区公告，适合对推理链路有精细化控制需求的团队。",
-      "why": "平衡成本与推理深度，适合复杂任务",
-      "region": "国内",
-      "source": "Google News·Baidu AI Cloud",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE4yOXlEU0VpLXZWcmlEc1M4bGpVbUtpTjJTaHVVbXQ1cGpFYzlLRHVQd2ExSmYzOWgxS25TNGgxZlQ4NnZtM2JjWHAtei01enJNRlhNQ0U1RzhWRTQ?oc=5",
-      "tags": [
-        "混合思考",
-        "开源"
-      ],
-      "title_original": "混合思考模型开源与免费API调用：重塑AI开发者生态的技术实践"
+      "group": "新用户额度 / 体验金",
+      "count": 6,
+      "items": [
+        {
+          "name": "硅基流动 SiliconFlow",
+          "region": "国内",
+          "method": "注册体验金 + 部分模型免费"
+        },
+        {
+          "name": "MiniMax 开放平台",
+          "region": "国内",
+          "method": "注册体验金"
+        },
+        {
+          "name": "月之暗面 Kimi",
+          "region": "国内",
+          "method": "注册体验金"
+        },
+        {
+          "name": "Together AI",
+          "region": "海外",
+          "method": "免费模型 + 试用金"
+        },
+        {
+          "name": "Cohere",
+          "region": "海外",
+          "method": "免费试用 Key"
+        },
+        {
+          "name": "NVIDIA NIM",
+          "region": "海外",
+          "method": "免费 API Credits"
+        }
+      ]
     },
     {
-      "ref": 2,
-      "headline": "主流AI平台免费Token领取避坑",
-      "summary": "整理主流国内AI平台免费Token的领取与验证流程，指出常见避坑点。部分平台免费额度存在有效期、日常重置或仅限特定模型的限制。建议开发者在领取前核对账号绑定手机状态，确认数据是否用于模型训练，并建立多Key轮询机制以应对单一平台限流或停服风险。",
-      "why": "防止额度浪费，确保开发连续性",
-      "region": "国内",
-      "source": "Google News·CSDN",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5nTjU4ekE1MVJST2NleldkbXhvOE5oejhCRHZBQUE2R0xUcmhhMDhiaXR2Nl9JTS1BdWN0eTQxbE1GeDNwcm9kRFFUMXFJZmVXdVJSaU5ldGxZaUlSOUpj?oc=5",
-      "tags": [
-        "避坑",
-        "多平台"
-      ],
-      "title_original": "主流AI平台免费Token盘点：领取、验证与避坑指南"
-    },
-    {
-      "ref": 7,
-      "headline": "Gemini Live语音免费开放指南",
-      "summary": "Gemini Live 1在应用中免费开放，而Duplex 1仅限API调用。海外用户可免费体验高质量语音交互，但需关注数据隐私政策及地区访问限制。国内用户调用海外API需注意网络稳定性及合规性。适合语音交互类App开发者进行功能原型验证与竞品分析。",
-      "why": "体验顶级语音交互，适合出海团队",
-      "region": "国内",
-      "source": "Google News·OrcaRouter",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPS2V1R1V6OTgwX0NtM1VKR2liWXZoY2Y4VktqWlFONFBLYVVIdDhVWUhrempFMFFwQnIta091dTZpbmtmNGdrREM3NnNrek04aTlrVHdtOHQ5MnkyeFBvazFCaFZlY2JNTUJBTHkxRU5rUFVMM09mTmtETnN4cWFSZm9SZWYxZw?oc=5",
-      "tags": [
-        "语音",
-        "Gemini"
-      ],
-      "title_original": "Gemini Live 1 在 Gemini 应用中免费开放：Duplex 1 仍仅限 API 使用"
-    },
-    {
-      "ref": 9,
-      "headline": "看懂大模型免费形态与评估方法",
-      "summary": "解析大模型限时免费的真实形态，区分“永久免费”、“新注册用户专享”及“限时促销”三类。提供评估免费资源性价比的方法论，提醒开发者关注免费服务的SLA差异。避免盲目囤积即将失效的额度，应建立基于实际业务需求的动态资源调度策略，避免资源闲置。",
-      "why": "理性规划资源，避免额度失效损失",
-      "region": "国内",
-      "source": "Google News·CSDN",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9CWkFoNWhwci1yTk1vY2hwMG9BNTIxenh5MjRhczFWVFNSbXNjZGM5b2ExYzRyVlNqNTExV1pINV9xelY1NzlxSzduYVhqTmJrdWtickZQM2tqQzEyYVJJ?oc=5",
-      "tags": [
-        "资源管理",
-        "策略"
-      ],
-      "title_original": "大模型限时免费别急着领：先看懂免费形态与评估方法"
+      "group": "本地部署",
+      "count": 1,
+      "items": [
+        {
+          "name": "Ollama（本地部署）",
+          "region": "海外",
+          "method": "本地运行，无 API 费用"
+        }
+      ]
     }
   ],
-  "tips": [
-    "注册多平台账号并分散调用，避免单点限流",
-    "确认免费API数据是否用于模型训练及隐私政策",
-    "定期校验免费额度有效期，设置自动监控预警",
-    "海外API调用需评估网络延迟与合规风险",
-    "生产环境务必配置备用Provider与熔断机制"
-  ],
-  "closing": "免费额度是试错资本而非长期依赖，建议将验证通过的模型平滑迁移至付费稳定套餐，确保业务连续性。",
   "free_models": {
     "items": [
       {
@@ -301,7 +580,7 @@
     "total": 472,
     "free": 15,
     "new": 2,
-    "fetched_at": "2026-12-18T13:22:06+00:00",
+    "fetched_at": "2026-12-18T13:43:56+00:00",
     "domestic": {
       "source": "魔搭 ModelScope 免费推理 API",
       "endpoint": "https://api-inference.modelscope.cn/v1",
@@ -653,7 +932,7 @@
       ],
       "count": 43,
       "new": 1,
-      "fetched_at": "2026-12-18T13:22:06+00:00"
+      "fetched_at": "2026-12-18T13:43:58+00:00"
     }
   },
   "pool_diff": {
@@ -681,281 +960,19 @@
       "removed": []
     }
   },
-  "catalog": {
-    "国内": [
-      {
-        "name": "智谱开放平台",
-        "region": "国内",
-        "kind": "免费模型",
-        "models": "GLM-4-Flash / GLM-4V-Flash 等 Flash 系列",
-        "quota": "免费模型按并发限速，不按 token 计费",
-        "api_base": "https://open.bigmodel.cn/api/paas/v4",
-        "console": "https://open.bigmodel.cn",
-        "note": ""
-      },
-      {
-        "name": "阿里云百炼（通义千问）",
-        "region": "国内",
-        "kind": "免费额度",
-        "models": "通义千问全系",
-        "quota": "新用户每个模型有免费 token 额度，有效期约 180 天",
-        "api_base": "https://dashscope.aliyuncs.com/compatible-mode/v1",
-        "console": "https://bailian.console.aliyun.com",
-        "note": "兼容 OpenAI 协议，改 base_url 即可"
-      },
-      {
-        "name": "百度千帆（文心）",
-        "region": "国内",
-        "kind": "免费模型",
-        "models": "ERNIE-Speed / ERNIE-Lite 等轻量模型",
-        "quota": "轻量模型免费，旗舰模型按量计费",
-        "api_base": "https://qianfan.baidubce.com/v2",
-        "console": "https://console.bce.baidu.com/qianfan/",
-        "note": ""
-      },
-      {
-        "name": "火山方舟（豆包）",
-        "region": "国内",
-        "kind": "免费额度",
-        "models": "豆包系列模型",
-        "quota": "新用户每个模型有免费 token 额度，可用于推理与 Agent",
-        "api_base": "https://ark.cn-beijing.volces.com/api/v3",
-        "console": "https://console.volcengine.com/ark",
-        "note": "需要先在控制台创建推理接入点"
-      },
-      {
-        "name": "腾讯混元",
-        "region": "国内",
-        "kind": "免费模型",
-        "models": "hunyuan-lite 等轻量模型",
-        "quota": "轻量模型免费，高阶模型按量计费",
-        "api_base": "https://api.hunyuan.cloud.tencent.com/v1",
-        "console": "https://console.cloud.tencent.com/hunyuan",
-        "note": ""
-      },
-      {
-        "name": "讯飞星火",
-        "region": "国内",
-        "kind": "免费模型",
-        "models": "Spark Lite",
-        "quota": "Lite 版免费，按并发限速",
-        "api_base": "https://spark-api-open.xf-yun.com/v1",
-        "console": "https://console.xfyun.cn",
-        "note": ""
-      },
-      {
-        "name": "硅基流动 SiliconFlow",
-        "region": "国内",
-        "kind": "免费模型 + 体验金",
-        "models": "部分开源模型（Qwen / DeepSeek 蒸馏版等）",
-        "quota": "注册送体验金，部分小参数开源模型长期免费",
-        "api_base": "https://api.siliconflow.cn/v1",
-        "console": "https://cloud.siliconflow.cn",
-        "note": ""
-      },
-      {
-        "name": "魔搭 ModelScope",
-        "region": "国内",
-        "kind": "免费推理 API",
-        "models": "社区托管模型",
-        "quota": "社区版推理 API 有每日调用次数上限，适合低频率验证",
-        "api_base": "https://api-inference.modelscope.cn/v1",
-        "console": "https://modelscope.cn",
-        "note": "需要绑定阿里云账号并实名"
-      },
-      {
-        "name": "MiniMax 开放平台",
-        "region": "国内",
-        "kind": "体验金",
-        "models": "abab / MiniMax 系列",
-        "quota": "新用户注册赠送体验额度，之后按量计费",
-        "api_base": "https://api.minimax.chat/v1",
-        "console": "https://platform.minimaxi.com",
-        "note": ""
-      },
-      {
-        "name": "月之暗面 Kimi",
-        "region": "国内",
-        "kind": "体验金",
-        "models": "Kimi 系列",
-        "quota": "开放平台新用户赠送额度，无长期免费模型",
-        "api_base": "https://api.moonshot.cn/v1",
-        "console": "https://platform.moonshot.cn",
-        "note": ""
-      }
-    ],
-    "海外": [
-      {
-        "name": "OpenRouter",
-        "region": "海外",
-        "kind": "免费模型池",
-        "models": "带 :free 后缀的模型 + openrouter/free 路由",
-        "quota": "免费模型池按账号余额限速，日调用上限随充值变化",
-        "api_base": "https://openrouter.ai/api/v1",
-        "console": "https://openrouter.ai/models?max_price=0",
-        "note": "免费额度可能被用于改进服务，别喂敏感数据"
-      },
-      {
-        "name": "Google AI Studio（Gemini API）",
-        "region": "海外",
-        "kind": "免费层",
-        "models": "Gemini Flash / Flash-Lite 系列",
-        "quota": "免费层按 RPM / RPD 限速，额度随模型调整",
-        "api_base": "https://generativelanguage.googleapis.com/v1beta/openai/",
-        "console": "https://aistudio.google.com/apikey",
-        "note": "兼容 OpenAI 协议的端点"
-      },
-      {
-        "name": "Groq",
-        "region": "海外",
-        "kind": "免费层",
-        "models": "Llama / Qwen / GPT-OSS 等开源模型",
-        "quota": "免费层按 RPM / RPD / TPM 限速",
-        "api_base": "https://api.groq.com/openai/v1",
-        "console": "https://console.groq.com/keys",
-        "note": ""
-      },
-      {
-        "name": "Mistral La Plateforme",
-        "region": "海外",
-        "kind": "免费实验层",
-        "models": "Mistral 系列 + 部分开源模型",
-        "quota": "免费实验层限速，适合开发测试",
-        "api_base": "https://api.mistral.ai/v1",
-        "console": "https://console.mistral.ai",
-        "note": ""
-      },
-      {
-        "name": "Cerebras",
-        "region": "海外",
-        "kind": "免费层",
-        "models": "Llama / Qwen 等高速推理模型",
-        "quota": "免费层按每分钟 token 数与日上限限速",
-        "api_base": "https://api.cerebras.ai/v1",
-        "console": "https://cloud.cerebras.ai",
-        "note": ""
-      },
-      {
-        "name": "GitHub Models",
-        "region": "海外",
-        "kind": "免费额度",
-        "models": "OpenAI / Llama / Mistral 等模型集市",
-        "quota": "按模型给出每日免费请求数，用 GitHub 账号即可换 Token",
-        "api_base": "https://models.github.ai/inference",
-        "console": "https://github.com/marketplace/models",
-        "note": ""
-      },
-      {
-        "name": "Cloudflare Workers AI",
-        "region": "海外",
-        "kind": "每日免费额度",
-        "models": "托管开源模型 + 图像/语音模型",
-        "quota": "每天赠送免费推理额度，超出按量计费",
-        "api_base": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1",
-        "console": "https://dash.cloudflare.com",
-        "note": "需要替换 {account_id}"
-      },
-      {
-        "name": "Together AI",
-        "region": "海外",
-        "kind": "免费模型 + 体验金",
-        "models": "部分开源模型免费端点 + 新用户试用金",
-        "quota": "免费端点限速，试用金按量消耗",
-        "api_base": "https://api.together.xyz/v1",
-        "console": "https://api.together.ai",
-        "note": ""
-      },
-      {
-        "name": "Hugging Face Inference Providers",
-        "region": "海外",
-        "kind": "每月免费额度",
-        "models": "托管开源模型（路由到各家推理商）",
-        "quota": "每月赠送额度，PRO 账号更高",
-        "api_base": "https://router.huggingface.co/v1",
-        "console": "https://huggingface.co/settings/tokens",
-        "note": ""
-      },
-      {
-        "name": "Cohere",
-        "region": "海外",
-        "kind": "免费试用 Key",
-        "models": "Command / Embed / Rerank 系列",
-        "quota": "Trial Key 限速且仅限非商用评估",
-        "api_base": "https://api.cohere.com/v2",
-        "console": "https://dashboard.cohere.com/api-keys",
-        "note": ""
-      },
-      {
-        "name": "NVIDIA NIM",
-        "region": "海外",
-        "kind": "免费 API Credits",
-        "models": "NVIDIA 托管开源模型",
-        "quota": "注册赠送 API credits，用完按量计费",
-        "api_base": "https://integrate.api.nvidia.com/v1",
-        "console": "https://build.nvidia.com",
-        "note": ""
-      },
-      {
-        "name": "Ollama（本地部署）",
-        "region": "海外",
-        "kind": "本地免费",
-        "models": "Llama / Qwen / Gemma 等开源模型",
-        "quota": "跑在自己机器上，不产生 API 费用，只耗本地算力",
-        "api_base": "http://localhost:11434/v1",
-        "console": "https://ollama.com/download",
-        "note": "兼容 OpenAI 协议，适合离线/隐私场景"
-      }
-    ]
-  },
   "sources": {
-    "量子位": 1,
-    "量子位·资讯": 1,
-    "InfoQ 中文": 0,
-    "开源中国": 0,
-    "雷峰网": 0,
-    "钛媒体": 0,
-    "IT之家": 0,
-    "爱范儿": 0,
-    "掘金": 0,
-    "少数派": 0,
-    "TechCrunch AI": 0,
-    "VentureBeat AI": 0,
-    "Google AI Blog": 0,
-    "OpenAI News": 0,
-    "Ollama Blog": 0,
-    "Simon Willison": 0,
-    "GitHub Blog · AI": 0,
-    "Cloudflare Blog": 0,
-    "NVIDIA Blog": 0,
-    "AWS ML Blog": 0,
-    "KDnuggets": 0,
-    "MarkTechPost": 0,
-    "Hugging Face Blog": 0,
-    "The Verge AI": 0,
-    "Mistral News": 0,
-    "r/LocalLLaMA": 0,
-    "Hacker News": 3,
-    "Google News": 12,
+    "OpenRouter 模型总数": 472,
     "OpenRouter 免费模型": 15,
-    "魔搭免费模型": 43
+    "魔搭免费模型": 43,
+    "清单渠道数": 22
   },
-  "review_flags": [
-    "广告法风险：绝对化用语（顶级）",
-    "广告法风险：绝对化承诺（永久）"
-  ],
   "history": [
     {
       "date": "2026-12-18",
-      "title": "国产具身模型与OpenRouter免费额度更新",
-      "highlights": [
-        "36B国产具身模型API免费开放",
-        "OpenRouter新增Lyria4与魔搭模型",
-        "DSH免Key体验9款免费模型",
-        "混合思考模型开源与免费调用",
-        "主流AI平台免费Token领取避坑",
-        "Gemini Live语音免费开放指南",
-        "看懂大模型免费形态与评估方法"
-      ]
+      "title": "免费 AI API 清单：22 个渠道、58 个免费模型",
+      "channels": 22,
+      "openrouter_free": 15,
+      "modelscope_free": 43
     }
   ]
 }

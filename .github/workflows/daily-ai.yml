@@ -2,7 +2,7 @@ name: daily-free-ai-api
 
 on:
   schedule:
-    # 主刊 06:42–07:27 出稿，免费 AI API 日报排在后面，避开同一时段抢 push。
+    # 主刊 06:42–07:27 出稿，免费 AI API 清单排在后面，避开同一时段抢 push。
     # 同样排「主跑 + 多次补跑」：GitHub 的 schedule 会延迟，高峰期甚至会直接丢队列里的运行。
     - cron: "45 7 * * *"
       timezone: "Asia/Shanghai"
@@ -18,10 +18,6 @@ on:
         description: "日期 YYYY-MM-DD（留空 = 北京时间今天）"
         required: false
         default: ""
-      mock:
-        description: "只验证抓取与排版，不调用模型"
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -59,25 +55,17 @@ jobs:
           if [ "${{ github.event_name }}" = "schedule" ] && [ -f "output/ai.json" ]; then
             OLD=$(python -c "import json;print(json.load(open('output/ai.json',encoding='utf-8')).get('date',''))")
             if [ "$OLD" = "$DATE" ]; then
-              echo "output/ai.json 已是 $DATE 的日报，本次跳过"
+              echo "output/ai.json 已是 $DATE 的清单，本次跳过"
               SKIP=true
             fi
           fi
           echo "skip=$SKIP" >> "$GITHUB_OUTPUT"
 
-      - name: 生成日报
+      - name: 生成清单
         if: steps.plan.outputs.skip != 'true'
-        env:
-          AI_BASE_URL: ${{ secrets.AI_BASE_URL }}
-          AI_API_KEY: ${{ secrets.AI_API_KEY }}
-          AI_MODEL: ${{ secrets.AI_MODEL }}
-          AI_TIMEOUT: "180"
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          FLAGS=""
-          if [ "${{ github.event.inputs.mock }}" = "true" ]; then FLAGS="--mock"; fi
-          echo "生成 ${{ steps.plan.outputs.date }} 的免费 AI API 日报"
-          python ai_news.py --date "${{ steps.plan.outputs.date }}" $FLAGS
+          echo "生成 ${{ steps.plan.outputs.date }} 的免费 AI API 清单"
+          python ai_news.py --date "${{ steps.plan.outputs.date }}"
 
       - name: 提交产物
         if: success()
