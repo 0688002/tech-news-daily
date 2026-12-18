@@ -1,7 +1,7 @@
 {
   "kind": "freeai",
   "date": "2026-12-19",
-  "generated_at": "2026-12-18T16:41:20",
+  "generated_at": "2026-12-19T00:49:00",
   "title": "免费 AI API 清单：18 个渠道、70 个免费模型",
   "digest": "",
   "channels": {
@@ -1416,8 +1416,8 @@
     }
   ],
   "free_models": {
-    "fetched_at": "2026-12-18T16:41:08+00:00",
-    "total": 2338,
+    "fetched_at": "2026-12-18T16:48:57+00:00",
+    "total": 2340,
     "free": 70,
     "new": 2,
     "raw": 85,
@@ -1433,12 +1433,12 @@
         "new": 1
       },
       "Vercel": {
-        "total": 549,
+        "total": 550,
         "free": 6,
         "new": 0
       },
       "Kilo": {
-        "total": 468,
+        "total": 469,
         "free": 8,
         "new": 0
       },
@@ -2706,12 +2706,12 @@
         "new": 1
       },
       "Vercel": {
-        "total": 549,
+        "total": 550,
         "free": 6,
         "new": 0
       },
       "Kilo": {
-        "total": 468,
+        "total": 469,
         "free": 8,
         "new": 0
       },
@@ -2731,7 +2731,7 @@
         "new": 0
       }
     },
-    "model_total": 2338,
+    "model_total": 2340,
     "model_merged": 70,
     "model_raw": 85,
     "free_channels": 18

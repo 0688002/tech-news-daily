@@ -88,7 +88,7 @@ Windows 下也可以直接双击 `run.bat`。
 
 ## 免费 AI API 清单（ai.html / ai.md / ai.json）
 
-第二条独立产物：只列**免费渠道、实时免费模型**（按上架时间由新到旧），不调用任何大模型。固定输出 `output/ai.html`、`output/ai.md`、`output/ai.json`（文件每次覆盖为最新一期，`ai.json` 里保留最近 14 天记录）。
+第二条独立产物：只列**免费渠道、实时免费模型**（按上架时间由新到旧），不调用任何大模型。固定输出 `output/ai.html`、`output/ai.md`、`output/ai.json`、`output/ai-cover.png`（文件每次覆盖为最新一期，`ai.json` 里保留最近 14 天记录）。
 
 ```bash
 python ai_news.py                # 生成最新一期
@@ -112,7 +112,7 @@ Windows 双击 `run-ai.bat`；Actions 是 `.github/workflows/daily-ai.yml`，北
 
 所有额度、限速与条款以各平台官网控制台为准。
 
-相关文件：`ai_news.py`（入口）、`wn/freeai_sources.py`（接口地址 + 免费渠道清单）、`wn/freeai.py`（多来源模型池、日期修正、合并对比）、`wn/freeai_render.py`（HTML / Markdown）。
+相关文件：`ai_news.py`（入口）、`wn/freeai_sources.py`（接口地址 + 免费渠道清单）、`wn/freeai.py`（多来源模型池、日期修正、合并对比）、`wn/freeai_cover.py`（头图）、`wn/freeai_render.py`（HTML / Markdown）。每次运行生成 `output/ai-cover.png`（1200x630 亮色头图）并内联到 `ai.html` 顶部、作为首图写进 `ai.md`。
 
 ## 栏目切换（按星期）
 
@@ -224,6 +224,7 @@ wn/
   freeai_sources.py      免费 AI API 清单：模型接口 / 免费渠道清单
   freeai.py              免费 AI API 清单：多来源模型池、上架时间修正、合并对比
   freeai_render.py       免费 AI API 清单：HTML / Markdown
+  freeai_cover.py        免费 AI API 清单：头图（1200x630）
   common.py              HTTP、清洗、URL 规范化
 SKILL.md                 去 AI 味技能（可直接编辑）
 output/                  每天文章、new.* 最新副本、ai.html/md/json、封面图与归档页

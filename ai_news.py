@@ -10,12 +10,13 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import sys
 import time
 from datetime import datetime
 
-from wn import freeai, freeai_render
+from wn import freeai, freeai_cover, freeai_render
 from wn.common import log, today_cst
 from wn.config import OUTPUT_DIR
 
@@ -78,8 +79,20 @@ def main() -> int:
         "history": history,
     }
 
-    html_text = freeai_render.build_html(payload, date_str, generated_at)
-    md_text = freeai_render.build_markdown(payload, date_str, generated_at)
+    # 4. 头图：程序绘制 1200x630 亮色封面，内联进 HTML、作为首图写进 Markdown
+    cover_name = "ai-cover.png"
+    cover_src = ""
+    try:
+        cover_path = OUTPUT_DIR / cover_name
+        freeai_cover.create_freeai_cover(title, cover_path, date_str)
+        cover_src = "data:image/png;base64," + base64.b64encode(cover_path.read_bytes()).decode("ascii")
+        log(f"头图: {cover_path.stat().st_size / 1024:.0f} KB")
+    except Exception as exc:
+        cover_name = ""
+        log(f"[提示] 头图生成失败，继续输出: {type(exc).__name__}: {exc}")
+
+    html_text = freeai_render.build_html(payload, date_str, generated_at, cover_src=cover_src)
+    md_text = freeai_render.build_markdown(payload, date_str, generated_at, cover_path=cover_name)
     json_text = json.dumps(payload, ensure_ascii=False, indent=2)
 
     for name, text in (("ai.html", html_text), ("ai.md", md_text), ("ai.json", json_text)):

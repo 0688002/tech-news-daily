@@ -243,7 +243,7 @@ def _pool_html(pool: dict, diff: dict, models: list[dict]) -> str:
 </section>"""
 
 
-def build_html(payload: dict, date_str: str, generated_at: str) -> str:
+def build_html(payload: dict, date_str: str, generated_at: str, cover_src: str = "") -> str:
     title = payload.get("title") or "免费 AI API 清单"
     channels = payload.get("channels") or {}
     pool = payload.get("free_models") or {}
@@ -253,6 +253,12 @@ def build_html(payload: dict, date_str: str, generated_at: str) -> str:
     meta = (
         f"{date_str}　·　免费渠道 {total_channels} 家　·　"
         f"免费模型 {len(models)} 个　·　以官网为准"
+    )
+    cover_html = (
+        f'<div style="padding:0 10px 14px;"><img src="{esc(cover_src)}" alt="{esc(title)}" '
+        f'style="display:block;width:100%;height:auto;border-radius:14px;border:1px solid {HAIR};"></div>'
+        if cover_src
+        else ""
     )
 
     return f"""<!DOCTYPE html>
@@ -267,7 +273,8 @@ def build_html(payload: dict, date_str: str, generated_at: str) -> str:
 <body style="margin:0;padding:0;background:{PAGE_BG};">
 <!-- 免费 AI API 清单：全内联样式，可直接复制粘贴 -->
 <div id="freeai-report" style="max-width:720px;margin:0 auto;padding:0 0 8px;background:{PAPER};font-family:{FONT};color:{BODY};-webkit-font-smoothing:antialiased;">
-  <div style="padding:26px 18px 14px;">
+  {cover_html}
+  <div style="padding:8px 18px 14px;">
     <p style="margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:3px;color:{ACCENT};">FREE AI API LIST</p>
     <h1 style="margin:0;font-size:25px;line-height:1.45;font-weight:700;letter-spacing:-0.3px;color:{INK};">{esc(title)}</h1>
     <p style="margin:10px 0 0;font-size:12px;line-height:1.8;color:{FAINT};font-family:{MONO};letter-spacing:0.2px;">{esc(meta)}</p>
@@ -290,13 +297,16 @@ def _md_cell(text: str) -> str:
     return str(text or "").replace("|", "／").replace("\n", " ").strip()
 
 
-def build_markdown(payload: dict, date_str: str, generated_at: str) -> str:
+def build_markdown(payload: dict, date_str: str, generated_at: str, cover_path: str = "") -> str:
     title = payload.get("title") or "免费 AI API 清单"
     channels = payload.get("channels") or {}
     models = payload.get("models") or []
     total_channels = sum(len(v or []) for v in channels.values())
 
-    lines: list[str] = [f"# {title}", ""]
+    lines: list[str] = []
+    if cover_path:
+        lines.extend([f"![{title}]({cover_path})", ""])
+    lines.extend([f"# {title}", ""])
     lines.append(
         f"`{date_str}`　·　免费渠道 {total_channels} 家　·　"
         f"免费模型 {len(models)} 个　·　以官网为准"
