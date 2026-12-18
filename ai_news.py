@@ -55,6 +55,7 @@ def main() -> int:
     prev = freeai.previous_report()
     generated_at = datetime.now().isoformat(timespec="seconds")
     pool_diff = freeai.diff_pool(prev, pool)
+    models = freeai.unified_models(pool, pool_diff)
     dom = pool.get("domestic") or {}
     total_channels = sum(len(v or []) for v in channels.values())
     title = f"免费 AI API 清单：{total_channels} 个渠道、{pool.get('free', 0) + dom.get('count', 0)} 个免费模型"
@@ -74,6 +75,7 @@ def main() -> int:
         "digest": digest,
         "channels": channels,
         "methods": methods,
+        "models": models,
         "free_models": pool,
         "pool_diff": pool_diff,
         "sources": stats,

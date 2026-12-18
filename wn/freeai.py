@@ -269,6 +269,43 @@ def diff_pool(prev: dict, pool: dict) -> dict:
     }
 
 
+def unified_models(pool: dict, diff: dict | None = None) -> list[dict]:
+    """把 OpenRouter 与魔搭的免费模型合成一张列表，按上架时间倒序（最近更新的在前）。"""
+    added_ids = set()
+    if diff:
+        added_ids = {e.get("id") for e in (diff.get("added") or [])}
+        added_ids |= {e.get("id") for e in ((diff.get("domestic") or {}).get("added") or [])}
+    rows: list[dict] = []
+    for item in pool.get("items") or []:
+        rows.append(
+            {
+                "id": item.get("id", ""),
+                "url": item.get("url", ""),
+                "source": "OpenRouter",
+                "context": int(item.get("context") or 0),
+                "created": item.get("created", ""),
+                "is_new": bool(item.get("is_new")) or item.get("id") in added_ids,
+                "open_weight": bool(item.get("open_weight")),
+                "modality": str(item.get("modality") or ""),
+            }
+        )
+    for item in ((pool.get("domestic") or {}).get("items")) or []:
+        rows.append(
+            {
+                "id": item.get("id", ""),
+                "url": item.get("url", ""),
+                "source": "魔搭",
+                "context": 0,
+                "created": item.get("created", ""),
+                "is_new": bool(item.get("is_new")) or item.get("id") in added_ids,
+                "open_weight": False,
+                "modality": "",
+            }
+        )
+    rows.sort(key=lambda r: (r["created"], r["is_new"], r["context"]), reverse=True)
+    return rows
+
+
 def history_entry(date_str: str, title: str, channels: dict, pool: dict, prev: dict) -> list[dict]:
     """把上一期 history 并进来，按日期倒序保留最近 14 天。"""
     total_channels = sum(len(v or []) for v in channels.values())

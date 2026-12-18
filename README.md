@@ -99,12 +99,9 @@ Windows 双击 `run-ai.bat`；Actions 是 `.github/workflows/daily-ai.yml`，北
 
 每期只有三块：
 
-1. **免费渠道**（人工维护，按国内 / 海外分组）：每家一行写清「免费方式 + 免费模型 + 免费量 + API base / 控制台入口」。国内（智谱、阿里百炼、百度千帆、火山方舟、腾讯混元、讯飞星火、硅基流动、魔搭、MiniMax、Kimi）与海外（OpenRouter、Google AI Studio、Groq、Mistral、Cerebras、GitHub Models、Cloudflare Workers AI、Together、Hugging Face、Cohere、NVIDIA NIM、Ollama）共 22 家。改 `wn/freeai_sources.py` 的 `FREE_TIERS` 即可增删。
-2. **免费模型（实时接口）**：
-   - OpenRouter 模型表 `https://openrouter.ai/api/v1/models`，筛出 prompt / completion 都为 0 的文本模型，标注上下文、上架时间、开源权重、近 7 天新增；
-   - 魔搭 ModelScope 免费推理 API `https://api-inference.modelscope.cn/v1/models`，列出当前可用的国内免费推理模型（实名注册即可调用）；
-   - 与上一期 `ai.json` 对比，自动标出「新增」「下架 / 转收费」。
-3. **免费方式速查**：把渠道按「长期免费模型 / 免费层（限速）/ 周期免费额度 / 新用户额度·体验金 / 本地部署」五类归好，一眼看清哪类方式有哪些平台。
+1. **免费渠道**（人工维护，按国内 / 海外分组）：每家一行写清「免费方式 + 免费模型 + 免费量 + API base / 控制台入口」。只收可长期或周期性免费调用的 API：国内（智谱、百度千帆、腾讯混元、讯飞星火、魔搭）与海外（OpenRouter、Google AI Studio、Groq、Mistral、Cerebras、GitHub Models、Cloudflare Workers AI、Hugging Face）共 13 家；不收「本地部署」和「新用户额度 / 体验金」类渠道。改 `wn/freeai_sources.py` 的 `FREE_TIERS` 即可增删。
+2. **免费模型（实时接口）**：把 OpenRouter（`https://openrouter.ai/api/v1/models`，筛 prompt / completion 都为 0 的文本模型）与魔搭 ModelScope 免费推理 API（`https://api-inference.modelscope.cn/v1/models`，实名注册即可调用）合并成一张统一列表，同一格式展示，按上架时间由新到旧排列，标注来源、上下文、开源权重、近 7 天新增；并与上一期 `ai.json` 对比，标出「新增」「下架 / 转收费」。
+3. **免费方式速查**：把渠道按「长期免费模型 / 免费层（限速）/ 周期免费额度」三类归好，一眼看清哪类方式有哪些平台。
 
 所有额度、限速与条款以各平台官网控制台为准。
 

@@ -1,9 +1,9 @@
 {
   "kind": "freeai",
   "date": "2026-12-18",
-  "generated_at": "2026-12-18T13:45:11",
-  "title": "免费 AI API 清单：22 个渠道、58 个免费模型",
-  "digest": "国内 10 家、海外 12 家免费 AI API 渠道，按免费方式列清免费模型与免费量；实时接口另有 OpenRouter 免费文本模型 15 个（近 7 天新增 2 个）、魔搭免费推理模型 43 个（近 7 天新增 1 个）。",
+  "generated_at": "2026-12-18T21:55:03",
+  "title": "免费 AI API 清单：13 个渠道、58 个免费模型",
+  "digest": "国内 5 家、海外 8 家免费 AI API 渠道，按免费方式列清免费模型与免费量；实时接口另有 OpenRouter 免费文本模型 15 个（近 7 天新增 2 个）、魔搭免费推理模型 43 个（近 7 天新增 1 个）。",
   "channels": {
     "国内": [
       {
@@ -18,17 +18,6 @@
         "note": ""
       },
       {
-        "name": "阿里云百炼（通义千问）",
-        "region": "国内",
-        "group": "周期免费额度",
-        "method": "新用户免费额度",
-        "models": "通义千问全系",
-        "quota": "新用户每个模型有免费 token 额度，有效期约 180 天",
-        "api_base": "https://dashscope.aliyuncs.com/compatible-mode/v1",
-        "console": "https://bailian.console.aliyun.com",
-        "note": "兼容 OpenAI 协议，改 base_url 即可"
-      },
-      {
         "name": "百度千帆（文心）",
         "region": "国内",
         "group": "长期免费模型",
@@ -38,17 +27,6 @@
         "api_base": "https://qianfan.baidubce.com/v2",
         "console": "https://console.bce.baidu.com/qianfan/",
         "note": ""
-      },
-      {
-        "name": "火山方舟（豆包）",
-        "region": "国内",
-        "group": "周期免费额度",
-        "method": "新用户免费额度",
-        "models": "豆包系列模型",
-        "quota": "新用户每个模型有免费 token 额度，可用于推理与 Agent",
-        "api_base": "https://ark.cn-beijing.volces.com/api/v3",
-        "console": "https://console.volcengine.com/ark",
-        "note": "需要先在控制台创建推理接入点"
       },
       {
         "name": "腾讯混元",
@@ -73,17 +51,6 @@
         "note": ""
       },
       {
-        "name": "硅基流动 SiliconFlow",
-        "region": "国内",
-        "group": "新用户额度 / 体验金",
-        "method": "注册体验金 + 部分模型免费",
-        "models": "部分开源模型（Qwen / DeepSeek 蒸馏版等）",
-        "quota": "注册送体验金，部分小参数开源模型长期免费",
-        "api_base": "https://api.siliconflow.cn/v1",
-        "console": "https://cloud.siliconflow.cn",
-        "note": ""
-      },
-      {
         "name": "魔搭 ModelScope",
         "region": "国内",
         "group": "周期免费额度",
@@ -93,28 +60,6 @@
         "api_base": "https://api-inference.modelscope.cn/v1",
         "console": "https://modelscope.cn",
         "note": "需要绑定阿里云账号并实名"
-      },
-      {
-        "name": "MiniMax 开放平台",
-        "region": "国内",
-        "group": "新用户额度 / 体验金",
-        "method": "注册体验金",
-        "models": "abab / MiniMax 系列",
-        "quota": "新用户注册赠送体验额度，之后按量计费",
-        "api_base": "https://api.minimax.chat/v1",
-        "console": "https://platform.minimaxi.com",
-        "note": ""
-      },
-      {
-        "name": "月之暗面 Kimi",
-        "region": "国内",
-        "group": "新用户额度 / 体验金",
-        "method": "注册体验金",
-        "models": "Kimi 系列",
-        "quota": "开放平台新用户赠送额度，无长期免费模型",
-        "api_base": "https://api.moonshot.cn/v1",
-        "console": "https://platform.moonshot.cn",
-        "note": ""
       }
     ],
     "海外": [
@@ -196,17 +141,6 @@
         "note": "需要替换 {account_id}"
       },
       {
-        "name": "Together AI",
-        "region": "海外",
-        "group": "新用户额度 / 体验金",
-        "method": "免费模型 + 试用金",
-        "models": "部分开源模型免费端点 + 新用户试用金",
-        "quota": "免费端点限速，试用金按量消耗",
-        "api_base": "https://api.together.xyz/v1",
-        "console": "https://api.together.ai",
-        "note": ""
-      },
-      {
         "name": "Hugging Face Inference Providers",
         "region": "海外",
         "group": "周期免费额度",
@@ -216,39 +150,6 @@
         "api_base": "https://router.huggingface.co/v1",
         "console": "https://huggingface.co/settings/tokens",
         "note": ""
-      },
-      {
-        "name": "Cohere",
-        "region": "海外",
-        "group": "新用户额度 / 体验金",
-        "method": "免费试用 Key",
-        "models": "Command / Embed / Rerank 系列",
-        "quota": "Trial Key 限速且仅限非商用评估",
-        "api_base": "https://api.cohere.com/v2",
-        "console": "https://dashboard.cohere.com/api-keys",
-        "note": ""
-      },
-      {
-        "name": "NVIDIA NIM",
-        "region": "海外",
-        "group": "新用户额度 / 体验金",
-        "method": "免费 API Credits",
-        "models": "NVIDIA 托管开源模型",
-        "quota": "注册赠送 API credits，用完按量计费",
-        "api_base": "https://integrate.api.nvidia.com/v1",
-        "console": "https://build.nvidia.com",
-        "note": ""
-      },
-      {
-        "name": "Ollama（本地部署）",
-        "region": "海外",
-        "group": "本地部署",
-        "method": "本地运行，无 API 费用",
-        "models": "Llama / Qwen / Gemma 等开源模型",
-        "quota": "跑在自己机器上，不产生 API 费用，只耗本地算力",
-        "api_base": "http://localhost:11434/v1",
-        "console": "https://ollama.com/download",
-        "note": "兼容 OpenAI 协议，适合离线/隐私场景"
       }
     ]
   },
@@ -312,18 +213,8 @@
     },
     {
       "group": "周期免费额度",
-      "count": 6,
+      "count": 4,
       "items": [
-        {
-          "name": "阿里云百炼（通义千问）",
-          "region": "国内",
-          "method": "新用户免费额度"
-        },
-        {
-          "name": "火山方舟（豆包）",
-          "region": "国内",
-          "method": "新用户免费额度"
-        },
         {
           "name": "魔搭 ModelScope",
           "region": "国内",
@@ -345,53 +236,588 @@
           "method": "每月免费额度"
         }
       ]
+    }
+  ],
+  "models": [
+    {
+      "id": "google/lyria-4",
+      "url": "https://openrouter.ai/google/lyria-4",
+      "source": "OpenRouter",
+      "context": 1048576,
+      "created": "2026-12-15",
+      "is_new": true,
+      "open_weight": false,
+      "modality": "text+audio->text+audio"
     },
     {
-      "group": "新用户额度 / 体验金",
-      "count": 6,
-      "items": [
-        {
-          "name": "硅基流动 SiliconFlow",
-          "region": "国内",
-          "method": "注册体验金 + 部分模型免费"
-        },
-        {
-          "name": "MiniMax 开放平台",
-          "region": "国内",
-          "method": "注册体验金"
-        },
-        {
-          "name": "月之暗面 Kimi",
-          "region": "国内",
-          "method": "注册体验金"
-        },
-        {
-          "name": "Together AI",
-          "region": "海外",
-          "method": "免费模型 + 试用金"
-        },
-        {
-          "name": "Cohere",
-          "region": "海外",
-          "method": "免费试用 Key"
-        },
-        {
-          "name": "NVIDIA NIM",
-          "region": "海外",
-          "method": "免费 API Credits"
-        }
-      ]
+      "id": "scaledown/toolcall-fast:free",
+      "url": "https://openrouter.ai/scaledown/toolcall-fast:free",
+      "source": "OpenRouter",
+      "context": 100000,
+      "created": "2026-12-15",
+      "is_new": true,
+      "open_weight": false,
+      "modality": "text->text"
     },
     {
-      "group": "本地部署",
-      "count": 1,
-      "items": [
-        {
-          "name": "Ollama（本地部署）",
-          "region": "海外",
-          "method": "本地运行，无 API 费用"
-        }
-      ]
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-12-15",
+      "is_new": true,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "XingChen-AGI/Xing4.0-29B-A4B",
+      "url": "https://modelscope.cn/models/XingChen-AGI/Xing4.0-29B-A4B",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-12-09",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "XingChen-AGI/Xing4.0-29B-Intent",
+      "url": "https://modelscope.cn/models/XingChen-AGI/Xing4.0-29B-Intent",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-12-09",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "Qwen/Qwen4-35B-A3B",
+      "url": "https://modelscope.cn/models/Qwen/Qwen4-35B-A3B",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-12-04",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "recursive/flint-v1.1:free",
+      "url": "https://openrouter.ai/recursive/flint-v1.1:free",
+      "source": "OpenRouter",
+      "context": 262144,
+      "created": "2026-12-02",
+      "is_new": false,
+      "open_weight": true,
+      "modality": "text->text"
+    },
+    {
+      "id": "scaledown/toolcall:free",
+      "url": "https://openrouter.ai/scaledown/toolcall:free",
+      "source": "OpenRouter",
+      "context": 1000000,
+      "created": "2026-12-01",
+      "is_new": false,
+      "open_weight": false,
+      "modality": "text->text"
+    },
+    {
+      "id": "XingChen-AGI/Xing4.1-Preview",
+      "url": "https://modelscope.cn/models/XingChen-AGI/Xing4.1-Preview",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-11-30",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "liquid/lfm-3-1.7b:free",
+      "url": "https://openrouter.ai/liquid/lfm-3-1.7b:free",
+      "source": "OpenRouter",
+      "context": 262144,
+      "created": "2026-11-06",
+      "is_new": false,
+      "open_weight": true,
+      "modality": "text->text"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-10-19",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "nvidia/nemotron-3.5-super-vl:free",
+      "url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free",
+      "source": "OpenRouter",
+      "context": 1000000,
+      "created": "2026-10-15",
+      "is_new": false,
+      "open_weight": true,
+      "modality": "text+image+video->text"
+    },
+    {
+      "id": "stepfun-ai/Step-5-Preview",
+      "url": "https://modelscope.cn/models/stepfun-ai/Step-5-Preview",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-10-14",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-09-14",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "nex-agi/Nex-N2.5-mini",
+      "url": "https://modelscope.cn/models/nex-agi/Nex-N2.5-mini",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-09-11",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "nex-agi/Nex-N2.5-Pro",
+      "url": "https://modelscope.cn/models/nex-agi/Nex-N2.5-Pro",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-09-11",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "Qwen/Qwen3.8-Flash-Next",
+      "url": "https://modelscope.cn/models/Qwen/Qwen3.8-Flash-Next",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-08-26",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "early-access/EA-29B-A4B",
+      "url": "https://modelscope.cn/models/early-access/EA-29B-A4B",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-08-21",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "Qwen/Qwen3.8-27B",
+      "url": "https://modelscope.cn/models/Qwen/Qwen3.8-27B",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-08-19",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "z-ai/glm-5.3:free",
+      "url": "https://openrouter.ai/z-ai/glm-5.3:free",
+      "source": "OpenRouter",
+      "context": 1048576,
+      "created": "2026-08-18",
+      "is_new": false,
+      "open_weight": true,
+      "modality": "text->text"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4-Pro-0813",
+      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Pro-0813",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-08-18",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "nvidia/nemotron-3.5-lightning:free",
+      "url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning:free",
+      "source": "OpenRouter",
+      "context": 1000000,
+      "created": "2026-08-11",
+      "is_new": false,
+      "open_weight": true,
+      "modality": "text->text"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Flash-0731",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-08-03",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "moonshotai/Kimi-K3.1-Pro",
+      "url": "https://modelscope.cn/models/moonshotai/Kimi-K3.1-Pro",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-07-28",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4-Pro",
+      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Pro",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-06-24",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "ZhipuAI/GLM-5.2",
+      "url": "https://modelscope.cn/models/ZhipuAI/GLM-5.2",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-06-17",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "MiniMax/MiniMax-M3",
+      "url": "https://modelscope.cn/models/MiniMax/MiniMax-M3",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-06-12",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "source": "OpenRouter",
+      "context": 1000000,
+      "created": "2026-06-04",
+      "is_new": false,
+      "open_weight": true,
+      "modality": "text->text"
+    },
+    {
+      "id": "stepfun-ai/Step-3.7-Flash",
+      "url": "https://modelscope.cn/models/stepfun-ai/Step-3.7-Flash",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-05-29",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "Shanghai_AI_Laboratory/Intern-S2-Preview",
+      "url": "https://modelscope.cn/models/Shanghai_AI_Laboratory/Intern-S2-Preview",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-05-15",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "MedAIBase/AntAngelMed",
+      "url": "https://modelscope.cn/models/MedAIBase/AntAngelMed",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-05-11",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "url": "https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "source": "OpenRouter",
+      "context": 256000,
+      "created": "2026-04-28",
+      "is_new": false,
+      "open_weight": true,
+      "modality": "text+image+audio+video->text"
+    },
+    {
+      "id": "google/gemma-4-26b-a4b-it:free",
+      "url": "https://openrouter.ai/google/gemma-4-26b-a4b-it:free",
+      "source": "OpenRouter",
+      "context": 262144,
+      "created": "2026-04-03",
+      "is_new": false,
+      "open_weight": true,
+      "modality": "text+image+video->text"
+    },
+    {
+      "id": "google/gemma-4-31b-it:free",
+      "url": "https://openrouter.ai/google/gemma-4-31b-it:free",
+      "source": "OpenRouter",
+      "context": 262144,
+      "created": "2026-04-02",
+      "is_new": false,
+      "open_weight": true,
+      "modality": "text+image+video->text"
+    },
+    {
+      "id": "google/lyria-3-pro-preview",
+      "url": "https://openrouter.ai/google/lyria-3-pro-preview",
+      "source": "OpenRouter",
+      "context": 1048576,
+      "created": "2026-03-30",
+      "is_new": false,
+      "open_weight": false,
+      "modality": "text+image->text+audio"
+    },
+    {
+      "id": "google/lyria-3-clip-preview",
+      "url": "https://openrouter.ai/google/lyria-3-clip-preview",
+      "source": "OpenRouter",
+      "context": 1048576,
+      "created": "2026-03-30",
+      "is_new": false,
+      "open_weight": false,
+      "modality": "text+image->text+audio"
+    },
+    {
+      "id": "Qwen/Qwen3.5-122B-A10B",
+      "url": "https://modelscope.cn/models/Qwen/Qwen3.5-122B-A10B",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-02-25",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "Qwen/Qwen3.5-27B",
+      "url": "https://modelscope.cn/models/Qwen/Qwen3.5-27B",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-02-25",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "Qwen/Qwen3.5-35B-A3B",
+      "url": "https://modelscope.cn/models/Qwen/Qwen3.5-35B-A3B",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-02-25",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "Qwen/Qwen3.5-397B-A17B",
+      "url": "https://modelscope.cn/models/Qwen/Qwen3.5-397B-A17B",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-02-16",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "meituan-longcat/LongCat-Flash-Lite",
+      "url": "https://modelscope.cn/models/meituan-longcat/LongCat-Flash-Lite",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-02-06",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "stepfun-ai/Step-3.5-Flash",
+      "url": "https://modelscope.cn/models/stepfun-ai/Step-3.5-Flash",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-02-04",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "openrouter/free",
+      "url": "https://openrouter.ai/openrouter/free",
+      "source": "OpenRouter",
+      "context": 200000,
+      "created": "2026-02-01",
+      "is_new": false,
+      "open_weight": false,
+      "modality": "text+image->text"
+    },
+    {
+      "id": "ZhipuAI/GLM-4.7-Flash",
+      "url": "https://modelscope.cn/models/ZhipuAI/GLM-4.7-Flash",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2026-01-19",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "MusePublic/Qwen-Image-Edit",
+      "url": "https://modelscope.cn/models/MusePublic/Qwen-Image-Edit",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2025-10-10",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "Qwen/Qwen-Image-Edit",
+      "url": "https://modelscope.cn/models/Qwen/Qwen-Image-Edit",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2025-10-10",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "OpenGVLab/InternVL3_5-241B-A28B",
+      "url": "https://modelscope.cn/models/OpenGVLab/InternVL3_5-241B-A28B",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2025-09-29",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "Shanghai_AI_Laboratory/Intern-S1",
+      "url": "https://modelscope.cn/models/Shanghai_AI_Laboratory/Intern-S1",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2025-09-29",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "Shanghai_AI_Laboratory/Intern-S1-mini",
+      "url": "https://modelscope.cn/models/Shanghai_AI_Laboratory/Intern-S1-mini",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2025-09-29",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "MiniMax/MiniMax-M1-80k",
+      "url": "https://modelscope.cn/models/MiniMax/MiniMax-M1-80k",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2025-06-29",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "PaddlePaddle/ERNIE-4.5-0.3B-PT",
+      "url": "https://modelscope.cn/models/PaddlePaddle/ERNIE-4.5-0.3B-PT",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2025-06-29",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "PaddlePaddle/ERNIE-4.5-21B-A3B-PT",
+      "url": "https://modelscope.cn/models/PaddlePaddle/ERNIE-4.5-21B-A3B-PT",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2025-06-29",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "PaddlePaddle/ERNIE-4.5-300B-A47B-PT",
+      "url": "https://modelscope.cn/models/PaddlePaddle/ERNIE-4.5-300B-A47B-PT",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2025-06-29",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "PaddlePaddle/ERNIE-4.5-VL-28B-A3B-PT",
+      "url": "https://modelscope.cn/models/PaddlePaddle/ERNIE-4.5-VL-28B-A3B-PT",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2025-06-29",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "opencompass/CompassJudger-1-32B-Instruct",
+      "url": "https://modelscope.cn/models/opencompass/CompassJudger-1-32B-Instruct",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2024-12-05",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "XGenerationLab/XiYanSQL-QwenCoder-32B-2412",
+      "url": "https://modelscope.cn/models/XGenerationLab/XiYanSQL-QwenCoder-32B-2412",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2024-11-25",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "XGenerationLab/XiYanSQL-QwenCoder-32B-2504",
+      "url": "https://modelscope.cn/models/XGenerationLab/XiYanSQL-QwenCoder-32B-2504",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2024-11-25",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
+    },
+    {
+      "id": "mistralai/Mistral-Large-Instruct-2407",
+      "url": "https://modelscope.cn/models/mistralai/Mistral-Large-Instruct-2407",
+      "source": "魔搭",
+      "context": 0,
+      "created": "2024-06-30",
+      "is_new": false,
+      "open_weight": false,
+      "modality": ""
     }
   ],
   "free_models": {
@@ -580,7 +1006,7 @@
     "total": 472,
     "free": 15,
     "new": 2,
-    "fetched_at": "2026-12-18T13:45:09+00:00",
+    "fetched_at": "2026-12-18T13:54:59+00:00",
     "domestic": {
       "source": "魔搭 ModelScope 免费推理 API",
       "endpoint": "https://api-inference.modelscope.cn/v1",
@@ -932,7 +1358,7 @@
       ],
       "count": 43,
       "new": 1,
-      "fetched_at": "2026-12-18T13:45:09+00:00"
+      "fetched_at": "2026-12-18T13:55:03+00:00"
     }
   },
   "pool_diff": {
@@ -964,13 +1390,13 @@
     "OpenRouter 模型总数": 472,
     "OpenRouter 免费模型": 15,
     "魔搭免费模型": 43,
-    "清单渠道数": 22
+    "清单渠道数": 13
   },
   "history": [
     {
       "date": "2026-12-18",
-      "title": "免费 AI API 清单：22 个渠道、58 个免费模型",
-      "channels": 22,
+      "title": "免费 AI API 清单：13 个渠道、58 个免费模型",
+      "channels": 13,
       "openrouter_free": 15,
       "modelscope_free": 43
     }
