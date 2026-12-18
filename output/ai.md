@@ -32,7 +32,7 @@
 
 ## 免费模型（按上架时间排序）
 
-> 相比上期新增 2 个：ScaleDown: Toolcall Fast (free)、DeepSeek-V4.1-Flash-1214；下架 / 转收费 1 个：Arrow 2.5
+> 相比上期新增 2 个：ScaleDown: Toolcall Fast (free)、DeepSeek-V4.1-Flash-1214
 
 | 模型 | 上架 | 来源 | 上下文 | 备注 |
 | --- | --- | --- | --- | --- |
