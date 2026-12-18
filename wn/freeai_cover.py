@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import glob
 import random
 import re
 from pathlib import Path
@@ -16,20 +17,26 @@ WIDTH, HEIGHT = 1200, 630
 
 FONT_PATHS = (
     "C:/Windows/Fonts/msyh.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
     "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
     "/usr/share/fonts/opentype/noto/NotoSansCJKsc-Regular.otf",
     "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
+    "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc",
+    "/usr/share/fonts/truetype/arphic/uming.ttc",
 )
 BOLD_FONT_PATHS = (
     "C:/Windows/Fonts/msyhbd.ttc",
     "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+    "/usr/share/fonts/truetype/noto/NotoSansCJK-Bold.ttc",
     "/usr/share/fonts/opentype/noto/NotoSansCJKsc-Bold.otf",
     "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
+    "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc",
     "C:/Windows/Fonts/simhei.ttf",
 )
 LATIN_BOLD_PATHS = (
     "C:/Windows/Fonts/arialbd.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
 )
 
 INK = (15, 18, 24)
@@ -63,13 +70,26 @@ _QUANTITY = ("个", "款", "家", "条")
 
 
 def _font(size: int, bold: bool = True, latin: bool = False):
-    paths = LATIN_BOLD_PATHS if latin else (BOLD_FONT_PATHS if bold else FONT_PATHS)
+    paths = list(LATIN_BOLD_PATHS if latin else (BOLD_FONT_PATHS if bold else FONT_PATHS))
+    # Linux 上字体路径因发行版而异：补一批常见目录下的 CJK 字体
+    if not latin:
+        paths.extend(sorted(glob.glob("/usr/share/fonts/**/NotoSansCJK*.tt[co]", recursive=True)))
+        paths.extend(sorted(glob.glob("/usr/share/fonts/**/Noto*CJK*.otf", recursive=True)))
+        paths.extend(sorted(glob.glob("/usr/share/fonts/**/wqy-*.tt[co]", recursive=True)))
+        paths.extend(sorted(glob.glob("/usr/share/fonts/**/*CJK*.tt[co]", recursive=True)))
+        paths.extend(sorted(glob.glob("/usr/share/fonts/**/*CJK*.otf", recursive=True)))
     for font_path in paths:
         try:
             return ImageFont.truetype(font_path, size)
         except OSError:
             continue
-    return ImageFont.truetype("arial.ttf", size)
+    if latin:
+        for font_path in ("C:/Windows/Fonts/arial.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"):
+            try:
+                return ImageFont.truetype(font_path, size)
+            except OSError:
+                continue
+    return ImageFont.load_default(size)
 
 
 def _seed(text: str) -> int:
