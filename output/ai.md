@@ -102,10 +102,4 @@ OpenRouter 共 472 个模型中筛出 15 个免费文本模型，魔搭免费推
 | [XGenerationLab/XiYanSQL-QwenCoder-32B-2504](https://modelscope.cn/models/XGenerationLab/XiYanSQL-QwenCoder-32B-2504) | 魔搭 | — | 2024-11-25 | — |
 | [mistralai/Mistral-Large-Instruct-2407](https://modelscope.cn/models/mistralai/Mistral-Large-Instruct-2407) | 魔搭 | — | 2024-06-30 | — |
 
-## 免费方式速查
-
-- **长期免费模型**（5 家）：国内：智谱开放平台、百度千帆（文心）、腾讯混元、讯飞星火；海外：OpenRouter
-- **免费层（限速）**（4 家）：海外：Google AI Studio（Gemini API）、Groq、Mistral La Plateforme、Cerebras
-- **周期免费额度**（4 家）：国内：魔搭 ModelScope；海外：GitHub Models、Cloudflare Workers AI、Hugging Face Inference Providers
-
-*本期由程序抓取 OpenRouter / 魔搭公开接口，并合并人工维护的免费渠道清单生成；免费额度、限速与条款随时调整，请以各平台官网控制台为准。生成时间 2026-12-18T13:56:19。*
+*本期由程序抓取 OpenRouter / 魔搭公开接口，并合并人工维护的免费渠道清单生成；免费额度、限速与条款随时调整，请以各平台官网控制台为准。生成时间 2026-12-18T22:08:57。*

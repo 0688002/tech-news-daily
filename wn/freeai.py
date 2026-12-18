@@ -12,7 +12,6 @@ from .common import clean_html, get, log, truncate
 from .config import OUTPUT_DIR
 from .freeai_sources import (
     FREE_TIERS,
-    METHOD_GROUPS,
     MODELSCOPE_MODELS,
     OPENROUTER_MODELS,
 )
@@ -155,29 +154,6 @@ def catalog() -> dict[str, list[dict]]:
             }
         )
     return groups
-
-
-def methods_index(channels: dict[str, list[dict]]) -> list[dict]:
-    """按免费方式大类汇总渠道，方便速查。"""
-    rows: list[dict] = []
-    for group in METHOD_GROUPS:
-        items: list[dict] = []
-        for region in ("国内", "海外"):
-            for ch in channels.get(region) or []:
-                if ch.get("group") == group:
-                    items.append({"name": ch.get("name", ""), "region": region, "method": ch.get("method", "")})
-        if items:
-            rows.append({"group": group, "count": len(items), "items": items})
-    # 清单里出现但 METHOD_GROUPS 没列到的方式，兜底追加不丢
-    known = {row["group"] for row in rows}
-    for region in ("国内", "海外"):
-        for ch in channels.get(region) or []:
-            group = ch.get("group") or "其他"
-            if group in known or not group:
-                continue
-            known.add(group)
-            rows.append({"group": group, "count": 1, "items": [{"name": ch.get("name", ""), "region": region, "method": ch.get("method", "")}]})
-    return rows
 
 
 def fetch_pools() -> tuple[dict, dict]:

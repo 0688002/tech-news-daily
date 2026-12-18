@@ -1,7 +1,7 @@
 {
   "kind": "freeai",
   "date": "2026-12-18",
-  "generated_at": "2026-12-18T13:56:19",
+  "generated_at": "2026-12-18T22:08:57",
   "title": "免费 AI API 清单：13 个渠道、58 个免费模型",
   "digest": "国内 5 家、海外 8 家免费 AI API 渠道，按免费方式列清免费模型与免费量；实时接口另有 OpenRouter 免费文本模型 15 个（近 7 天新增 2 个）、魔搭免费推理模型 43 个（近 7 天新增 1 个）。",
   "channels": {
@@ -153,91 +153,6 @@
       }
     ]
   },
-  "methods": [
-    {
-      "group": "长期免费模型",
-      "count": 5,
-      "items": [
-        {
-          "name": "智谱开放平台",
-          "region": "国内",
-          "method": "免费模型"
-        },
-        {
-          "name": "百度千帆（文心）",
-          "region": "国内",
-          "method": "免费模型"
-        },
-        {
-          "name": "腾讯混元",
-          "region": "国内",
-          "method": "免费模型"
-        },
-        {
-          "name": "讯飞星火",
-          "region": "国内",
-          "method": "免费模型"
-        },
-        {
-          "name": "OpenRouter",
-          "region": "海外",
-          "method": "免费模型池（:free 后缀）"
-        }
-      ]
-    },
-    {
-      "group": "免费层（限速）",
-      "count": 4,
-      "items": [
-        {
-          "name": "Google AI Studio（Gemini API）",
-          "region": "海外",
-          "method": "免费层"
-        },
-        {
-          "name": "Groq",
-          "region": "海外",
-          "method": "免费层"
-        },
-        {
-          "name": "Mistral La Plateforme",
-          "region": "海外",
-          "method": "免费实验层"
-        },
-        {
-          "name": "Cerebras",
-          "region": "海外",
-          "method": "免费层"
-        }
-      ]
-    },
-    {
-      "group": "周期免费额度",
-      "count": 4,
-      "items": [
-        {
-          "name": "魔搭 ModelScope",
-          "region": "国内",
-          "method": "每日免费推理额度"
-        },
-        {
-          "name": "GitHub Models",
-          "region": "海外",
-          "method": "每日免费请求"
-        },
-        {
-          "name": "Cloudflare Workers AI",
-          "region": "海外",
-          "method": "每日免费额度"
-        },
-        {
-          "name": "Hugging Face Inference Providers",
-          "region": "海外",
-          "method": "每月免费额度"
-        }
-      ]
-    }
-  ],
   "models": [
     {
       "id": "google/lyria-4",
@@ -1006,7 +921,7 @@
     "total": 472,
     "free": 15,
     "new": 2,
-    "fetched_at": "2026-12-18T13:56:18+00:00",
+    "fetched_at": "2026-12-18T14:08:52+00:00",
     "domestic": {
       "source": "魔搭 ModelScope 免费推理 API",
       "endpoint": "https://api-inference.modelscope.cn/v1",
@@ -1358,7 +1273,7 @@
       ],
       "count": 43,
       "new": 1,
-      "fetched_at": "2026-12-18T13:56:18+00:00"
+      "fetched_at": "2026-12-18T14:08:57+00:00"
     }
   },
   "pool_diff": {

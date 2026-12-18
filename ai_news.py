@@ -47,9 +47,8 @@ def main() -> int:
     # 1. 实时接口：OpenRouter / 魔搭 免费模型池
     pool, stats = freeai.fetch_pools()
 
-    # 2. 人工清单：免费渠道 + 按免费方式归类
+    # 2. 人工清单：免费渠道
     channels = freeai.catalog()
-    methods = freeai.methods_index(channels)
 
     # 3. 与上期对比、历史
     prev = freeai.previous_report()
@@ -74,7 +73,6 @@ def main() -> int:
         "title": title,
         "digest": digest,
         "channels": channels,
-        "methods": methods,
         "models": models,
         "free_models": pool,
         "pool_diff": pool_diff,
@@ -93,7 +91,7 @@ def main() -> int:
     log(f"HTML: {OUTPUT_DIR / 'ai.html'}（{len(html_text.encode('utf-8')) / 1024:.0f} KB）")
     log(f"标题: {title}")
     log(
-        f"免费渠道 {total_channels} 家（{len(methods)} 类方式）；"
+        f"免费渠道 {total_channels} 家；"
         f"OpenRouter 免费 {pool.get('free', 0)}（新增 {pool.get('new', 0)}）；"
         f"魔搭 {dom.get('count', 0)}（新增 {dom.get('new', 0)}）"
     )

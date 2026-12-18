@@ -98,10 +98,15 @@ def _stats_html(payload: dict) -> str:
     channels = payload.get("channels") or {}
     pool = payload.get("free_models") or {}
     dom = pool.get("domestic") or {}
-    methods = payload.get("methods") or []
+    groups = {
+        str(ch.get("group") or "")
+        for rows in channels.values()
+        for ch in (rows or [])
+        if ch.get("group")
+    }
     tiles = [
         ("免费渠道", str(sum(len(v or []) for v in channels.values())), f"国内 {len(channels.get('国内') or [])} · 海外 {len(channels.get('海外') or [])}"),
-        ("免费方式", str(len(methods)), "按获取方式分类"),
+        ("免费方式", str(len(groups)), "按获取方式分类"),
         ("OpenRouter 免费模型", str(pool.get("free", 0)), f"近 7 天新增 {pool.get('new', 0)}"),
         ("魔搭免费推理模型", str(dom.get("count", 0)), f"近 7 天新增 {dom.get('new', 0)}"),
     ]
@@ -214,45 +219,11 @@ def _pool_html(pool: dict, diff: dict, models: list[dict]) -> str:
 </section>"""
 
 
-def _methods_html(methods: list[dict]) -> str:
-    if not methods:
-        return ""
-    rows = []
-    for entry in methods:
-        items = entry.get("items") or []
-        by_region: dict[str, list[str]] = {"国内": [], "海外": []}
-        for item in items:
-            by_region.setdefault(item.get("region") or "其他", []).append(item.get("name", ""))
-        lines = []
-        for region in ("国内", "海外"):
-            names = [n for n in by_region.get(region) or [] if n]
-            if names:
-                lines.append(
-                    f'<p style="margin:3px 0 0;font-size:12px;line-height:1.85;color:{BODY};">'
-                    f'<span style="display:inline-block;min-width:34px;color:{MUTED};">{esc(region)}</span>'
-                    f'{"、".join(esc(n) for n in names)}</p>'
-                )
-        count = entry.get("count", len(items))
-        rows.append(
-            f'<div style="padding:10px 0;border-top:1px solid {HAIR};">'
-            f'<p style="margin:0;font-size:13px;line-height:1.8;color:{INK};">'
-            f'<span style="font-weight:700;">{esc(entry.get("group", ""))}</span>'
-            f'<span style="display:inline-block;margin-left:8px;">{_badge(f"{count} 家")}</span></p>'
-            f'{"".join(lines)}</div>'
-        )
-    return f"""
-<section style="margin:22px 0 0;padding:18px 16px 12px;background:{PAPER};border:1px solid {HAIR};border-radius:14px;">
-  {_section_head("免费方式速查", "按获取方式归类")}
-  {''.join(rows)}
-</section>"""
-
-
 def build_html(payload: dict, date_str: str, generated_at: str) -> str:
     title = payload.get("title") or "免费 AI API 清单"
     channels = payload.get("channels") or {}
     pool = payload.get("free_models") or {}
     dom = pool.get("domestic") or {}
-    methods = payload.get("methods") or []
     models = payload.get("models") or []
 
     total_channels = sum(len(v or []) for v in channels.values())
@@ -290,7 +261,6 @@ def build_html(payload: dict, date_str: str, generated_at: str) -> str:
   <div style="padding:0 10px;">
     {_channels_html(channels)}
     {_pool_html(pool, payload.get("pool_diff") or {}, models)}
-    {_methods_html(methods)}
   </div>
 
   <div style="padding:20px 18px 26px;">
@@ -315,8 +285,13 @@ def build_markdown(payload: dict, date_str: str, generated_at: str) -> str:
     channels = payload.get("channels") or {}
     pool = payload.get("free_models") or {}
     dom = pool.get("domestic") or {}
-    methods = payload.get("methods") or []
     models = payload.get("models") or []
+    groups = {
+        str(ch.get("group") or "")
+        for rows in channels.values()
+        for ch in (rows or [])
+        if ch.get("group")
+    }
     total_channels = sum(len(v or []) for v in channels.values())
 
     lines: list[str] = [f"# {title}", ""]
@@ -331,7 +306,7 @@ def build_markdown(payload: dict, date_str: str, generated_at: str) -> str:
     lines.extend(
         [
             f"- 免费渠道：{total_channels} 家（国内 {len(channels.get('国内') or [])} · 海外 {len(channels.get('海外') or [])}）",
-            f"- 免费方式：{len(methods)} 类",
+            f"- 免费方式：{len(groups)} 类",
             f"- OpenRouter 免费模型：{pool.get('free', 0)} 个（近 7 天新增 {pool.get('new', 0)}）",
             f"- 魔搭免费推理模型：{dom.get('count', 0)} 个（近 7 天新增 {dom.get('new', 0)}）",
             "",
@@ -404,21 +379,6 @@ def build_markdown(payload: dict, date_str: str, generated_at: str) -> str:
                 f"| [{_md_cell(model.get('id'))}]({model.get('url', '')}) | {_md_cell(model.get('source'))} | "
                 f"{_ctx(model.get('context'))} | {_md_cell(model.get('created'))} | {'、'.join(notes) or '—'} |"
             )
-        lines.append("")
-
-    if methods:
-        lines.extend(["## 免费方式速查", ""])
-        for entry in methods:
-            items = entry.get("items") or []
-            by_region: dict[str, list[str]] = {"国内": [], "海外": []}
-            for item in items:
-                by_region.setdefault(item.get("region") or "其他", []).append(item.get("name", ""))
-            parts = []
-            for region in ("国内", "海外"):
-                names = [n for n in by_region.get(region) or [] if n]
-                if names:
-                    parts.append(f"{region}：{'、'.join(names)}")
-            lines.append(f"- **{entry.get('group', '')}**（{entry.get('count', len(items))} 家）：{'；'.join(parts)}")
         lines.append("")
 
     lines.append(
