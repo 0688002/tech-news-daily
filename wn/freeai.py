@@ -165,6 +165,24 @@ def fetch_openrouter_free(new_days: int = 7) -> dict:
     return _finish_pool(result, "OpenRouter", len(models), items, new_days)
 
 
+def _modelscope_id_date(model_id: str) -> str:
+    """从模型 ID 末尾的 MMDD 版本日期取上架日，如 DeepSeek-V4.1-Flash-1214 → 12-14。"""
+    match = re.search(r"-(\d{2})(\d{2})$", model_id or "")
+    if not match:
+        return ""
+    month, day = int(match.group(1)), int(match.group(2))
+    if not (1 <= month <= 12 and 1 <= day <= 31):
+        return ""
+    now = datetime.now(timezone.utc)
+    try:
+        value = datetime(now.year, month, day, tzinfo=timezone.utc)
+    except ValueError:
+        return ""
+    if value > now:
+        value = value.replace(year=now.year - 1)
+    return value.strftime("%Y-%m-%d")
+
+
 def _modelscope_created(model_id: str) -> str:
     """ModelScope 模型页的真实创建时间（/v1/models 的 created 与模型实际时间不一致）。"""
     url = MODELSCOPE_MODEL_DETAIL.format(model_id=quote(model_id, safe="/"))
@@ -196,8 +214,12 @@ def fetch_modelscope_free(new_days: int = 7) -> dict:
             continue
         candidates.append((model_id, model.get("created") or 0))
 
+    # ID 自带 MMDD 版本日期的以 ID 为准（模型页 CreatedTime 可能早于实际发布日）
+    id_dates = [_modelscope_id_date(model_id) for model_id, _ in candidates]
+    need_web = [pair for pair, date in zip(candidates, id_dates) if not date]
     with futures.ThreadPoolExecutor(max_workers=8) as pool:
-        web_dates = list(pool.map(lambda pair: _modelscope_created(pair[0]), candidates))
+        fetched = iter(pool.map(lambda pair: _modelscope_created(pair[0]), need_web))
+    web_dates = [date or next(fetched, "") for date in id_dates]
     missing = sum(1 for date in web_dates if not date)
     if missing:
         log(f"  魔搭：{missing} 个模型未取到模型页创建时间，回退接口时间")

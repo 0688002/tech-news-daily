@@ -29,7 +29,7 @@ FONT = (
 MONO = "'SF Mono',Menlo,Consolas,'Courier New',monospace"
 CST = timezone(timedelta(hours=8))
 
-MAX_MODEL_ROWS = 100
+MAX_MODEL_ROWS = 10
 
 
 def esc(text: str | None) -> str:
@@ -223,7 +223,7 @@ def _pool_html(pool: dict, diff: dict, models: list[dict]) -> str:
     if len(models) > MAX_MODEL_ROWS:
         rows.append(
             f'<p style="margin:8px 0 0;font-size:12px;line-height:1.8;color:{FAINT};">'
-            f"其余 {len(models) - MAX_MODEL_ROWS} 个见 ai.json / ai.md。</p>"
+            f"其余 {len(models) - MAX_MODEL_ROWS} 个见 ai.json。</p>"
         )
 
     diff_bits = []
@@ -390,7 +390,7 @@ def build_markdown(payload: dict, date_str: str, generated_at: str) -> str:
                 "| --- | --- | --- | --- | --- |",
             ]
         )
-        for model in models:
+        for model in models[:MAX_MODEL_ROWS]:
             notes = []
             if model.get("is_new"):
                 notes.append("新增")
@@ -406,6 +406,8 @@ def build_markdown(payload: dict, date_str: str, generated_at: str) -> str:
                 f"{_md_cell(' / '.join(str(s) for s in sources))} | "
                 f"{_ctx(model.get('context'))} | {'、'.join(notes) or '—'} |"
             )
+        if len(models) > MAX_MODEL_ROWS:
+            lines.extend(["", f"其余 {len(models) - MAX_MODEL_ROWS} 个见 ai.json。"])
         lines.append("")
 
     lines.append(

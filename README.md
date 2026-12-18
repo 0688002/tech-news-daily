@@ -108,7 +108,7 @@ Windows 双击 `run-ai.bat`；Actions 是 `.github/workflows/daily-ai.yml`，北
    - OpenCode Zen（`https://opencode.ai/zen/v1/models`，`type=chat` 且 cost 中所有 price 为 0）
    - AirForce（`https://api.airforce/v1/models`，`tier=free` 的对话模型）
    - Pollinations（`https://text.pollinations.ai/models`，匿名免费档）
-   合并后按**上架时间**由新到旧排列：OpenRouter / Kilo 取接口 `created`，魔搭取模型页创建时间（`/api/v1/models/{id}` 的 `CreatedTime`，接口 `created` 与实际不符时回退），Vercel 取 `released`，OpenCode 取 `release_date`，AirForce 取官方发布日期（接口 `created` 为请求时间，不可用），Pollinations 接口未提供日期则标「—」；同一模型多来源时取最早日期。标注来源、上架时间、上下文、开源权重、推理、新增；并与上一期 `ai.json` 对比，标出「新增」「下架 / 转收费」。
+   合并后按**上架时间**由新到旧排列：页面上只展示最新 10 个，完整列表见 `ai.json`。时间来源：OpenRouter / Kilo 取接口 `created`，魔搭优先取模型 ID 末尾的 MMDD 版本日期（如 `DeepSeek-V4.1-Flash-1214` → 2026-12-14），再取模型页创建时间（`/api/v1/models/{id}` 的 `CreatedTime`），接口 `created` 仅作回退，Vercel 取 `released`，OpenCode 取 `release_date`，AirForce 取官方发布日期（接口 `created` 为请求时间，不可用），Pollinations 接口未提供日期则标「—」；同一模型多来源时取最早日期。标注来源、上架时间、上下文、开源权重、推理、新增；并与上一期 `ai.json` 对比，标出「新增」「下架 / 转收费」。
 
 所有额度、限速与条款以各平台官网控制台为准。
 
