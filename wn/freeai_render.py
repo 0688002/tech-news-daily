@@ -1,7 +1,7 @@
 """免费 AI API 清单的渲染：单页 HTML（全内联样式）、Markdown。
 
-三块内容：免费渠道、实时免费模型（多来源合并、强度估算排序）、最新免费 / 新模型动态；
-新闻由规则筛选，不调用模型。沿用主刊的设计基调（白纸、细线、极浅底色），强调色用青色。
+两块内容：免费渠道、实时免费模型（多来源合并、按上架时间由新到旧）。
+沿用主刊的设计基调（白纸、细线、极浅底色），强调色用青色。
 """
 from __future__ import annotations
 
@@ -21,8 +21,6 @@ ACCENT = "#0b7285"
 ACCENT_SOFT = "#e6f4f7"
 GREEN = "#2b8a3e"
 GREEN_SOFT = "#ebfbee"
-AMBER = "#b45309"
-AMBER_SOFT = "#fff4e6"
 
 FONT = (
     "-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB',"
@@ -32,14 +30,6 @@ MONO = "'SF Mono',Menlo,Consolas,'Courier New',monospace"
 CST = timezone(timedelta(hours=8))
 
 MAX_MODEL_ROWS = 100
-MAX_NEWS_ROWS = 24
-
-TAG_STYLES = {
-    "免费": (GREEN, GREEN_SOFT),
-    "新模型": (ACCENT, ACCENT_SOFT),
-    "调价": (AMBER, AMBER_SOFT),
-    "动态": (MUTED, "#f1f3f5"),
-}
 
 
 def esc(text: str | None) -> str:
@@ -60,29 +50,11 @@ def _ctx(n) -> str:
     return str(value)
 
 
-def _time_cn(iso: str) -> str:
-    try:
-        dt = datetime.fromisoformat(str(iso))
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=timezone.utc)
-        return dt.astimezone(CST).strftime("%m-%d %H:%M")
-    except (TypeError, ValueError):
-        return str(iso or "")[:16].replace("T", " ")
-
-
 def _badge(text: str, color: str = ACCENT, bg: str = ACCENT_SOFT) -> str:
     return (
         f'<span style="display:inline-block;padding:2px 8px;font-size:11px;font-weight:600;'
         f'line-height:1.7;letter-spacing:0.4px;color:{color};background:{bg};border-radius:4px;">'
         f"{esc(text)}</span>"
-    )
-
-
-def _tag_badge(tag: str) -> str:
-    color, bg = TAG_STYLES.get(tag, TAG_STYLES["动态"])
-    return (
-        f'<span style="display:inline-block;margin-right:6px;padding:1px 7px;font-size:10px;font-weight:700;'
-        f'line-height:1.7;color:{color};background:{bg};border-radius:4px;vertical-align:1px;">{esc(tag)}</span>'
     )
 
 
@@ -93,14 +65,11 @@ def _new_badge() -> str:
     )
 
 
-def _power_badge(power) -> str:
-    try:
-        value = int(power or 0)
-    except (TypeError, ValueError):
-        value = 0
+def _date_badge(created: str) -> str:
+    text = f"上架 {created}" if created else "上架 —"
     return (
-        f'<span style="display:inline-block;padding:1px 6px;font-family:{MONO};font-size:11px;font-weight:700;'
-        f'line-height:1.7;color:{ACCENT};background:{ACCENT_SOFT};border-radius:4px;vertical-align:1px;">强度 {value}</span>'
+        f'<span style="display:inline-block;padding:1px 6px;font-family:{MONO};font-size:11px;font-weight:600;'
+        f'line-height:1.7;color:{ACCENT};background:{ACCENT_SOFT};border-radius:4px;vertical-align:1px;">{esc(text)}</span>'
     )
 
 
@@ -133,8 +102,6 @@ def _model_meta(model: dict) -> str:
         parts.append("来源 " + " / ".join(str(s) for s in sources))
     if model.get("context"):
         parts.append(f"上下文 {_ctx(model['context'])}")
-    if model.get("created"):
-        parts.append(f"上架 {model['created']}")
     tags = []
     if model.get("open_weight"):
         tags.append("开源权重")
@@ -156,10 +123,8 @@ def _names(entries: list[dict], limit: int = 6) -> str:
 def _stats_html(payload: dict) -> str:
     channels = payload.get("channels") or {}
     pool = payload.get("free_models") or {}
-    news = payload.get("news") or {}
     models = payload.get("models") or []
     active_sources = sum(1 for info in (pool.get("sources") or {}).values() if (info or {}).get("free"))
-    news_sources = len(news.get("sources") or {})
     tiles = [
         (
             "免费渠道",
@@ -169,7 +134,7 @@ def _stats_html(payload: dict) -> str:
         (
             "免费模型",
             str(len(models)),
-            f"合并自 {active_sources} 个实时接口 · 近 7 天新增 {pool.get('new', 0)}",
+            f"合并自 {active_sources} 个实时接口",
         ),
         (
             "模型来源",
@@ -177,9 +142,9 @@ def _stats_html(payload: dict) -> str:
             "聚合网关 / 社区代理 / 官方 API",
         ),
         (
-            "最新动态",
-            str(news.get("count", 0)),
-            f"近 {news.get('window_hours', 72)} 小时 · {news_sources} 个消息源有命中",
+            "近 7 天新增",
+            str(pool.get("new", 0)),
+            "按上架时间由新到旧",
         ),
     ]
     cells = "".join(
@@ -250,7 +215,7 @@ def _pool_html(pool: dict, diff: dict, models: list[dict]) -> str:
         meta = _model_meta(model)
         rows.append(
             f'<div style="padding:9px 0;border-top:1px solid {HAIR};">'
-            f'<div>{_power_badge(model.get("power"))}'
+            f'<div>{_date_badge(str(model.get("created") or ""))}'
             f'<a href="{esc(model.get("url", ""))}" style="margin-left:8px;font-size:13px;font-weight:600;line-height:1.7;color:{INK};text-decoration:none;font-family:{MONO};">{esc(model.get("id", ""))}</a>{badge}</div>'
             f'<p style="margin:3px 0 0;font-size:12px;line-height:1.8;color:{MUTED};">{esc(meta)}</p>'
             f"</div>"
@@ -275,51 +240,12 @@ def _pool_html(pool: dict, diff: dict, models: list[dict]) -> str:
 
     return f"""
 <section style="margin:22px 0 0;padding:18px 16px 12px;background:{PAPER};border:1px solid {HAIR};border-radius:14px;">
-  {_section_head("免费模型", "实时接口 · 多来源合并 · 强度估算排序")}
-  <p style="margin:0 0 4px;font-size:12px;line-height:1.8;color:{MUTED};">从 {active_sources} 个公开模型接口共 {pool.get('total', 0)} 个模型中筛出 {pool.get('raw', 0)} 条免费记录，按模型名去重合并为 {len(models)} 个免费文本模型，按强度估算分由高到低排列（近 7 天新增 {pool.get('new', 0)} 个）。</p>
+  {_section_head("免费模型", "实时接口 · 多来源合并 · 按上架时间由新到旧")}
+  <p style="margin:0 0 4px;font-size:12px;line-height:1.8;color:{MUTED};">从 {active_sources} 个公开模型接口共 {pool.get('total', 0)} 个模型中筛出 {pool.get('raw', 0)} 条免费记录，按模型名去重合并为 {len(models)} 个免费文本模型，按上架时间由新到旧排列（近 7 天新增 {pool.get('new', 0)} 个）。</p>
   <p style="margin:6px 0 0;font-size:11px;line-height:1.8;color:{FAINT};">各来源免费模型：{esc("　·　".join(f"{name} {count}" for name, count in source_bits))}</p>
   <p style="margin:4px 0 0;font-size:11px;line-height:1.8;color:{FAINT};">接口：OpenRouter / 魔搭 / Vercel AI Gateway / Kilo Code / OpenCode Zen / AirForce / Pollinations（公开模型列表，无需 Key；调用时以各平台控制台规则为准）</p>
-  <p style="margin:4px 0 0;font-size:11px;line-height:1.8;color:{FAINT};">强度分为参数规模、版本代次、Pro/Flash 等档位与上下文的启发式估算，仅用于排序，不代表官方评测结论。</p>
+  <p style="margin:4px 0 0;font-size:11px;line-height:1.8;color:{FAINT};">上架时间取各来源中最早上架日期：OpenRouter / Kilo 取接口 created，魔搭取模型页创建时间，Vercel 取 released，OpenCode 取 release_date，AirForce 取官方发布日期；接口未提供日期的标「—」。</p>
   {diff_line}
-  <div style="margin:8px 0 0;">{''.join(rows)}</div>
-</section>"""
-
-
-def _news_html(news: dict) -> str:
-    items = news.get("items") or []
-    if not items:
-        return ""
-    rows = []
-    for item in items[:MAX_NEWS_ROWS]:
-        summary = str(item.get("summary") or "").strip()
-        if summary:
-            summary = summary[:140] + ("…" if len(summary) > 140 else "")
-        summary_html = (
-            f'<p style="margin:2px 0 0;font-size:12px;line-height:1.75;color:{BODY};">{esc(summary)}</p>'
-            if summary
-            else ""
-        )
-        meta_parts = [str(item.get("source") or "")]
-        if item.get("published"):
-            meta_parts.append(_time_cn(item.get("published", "")))
-        if item.get("region"):
-            meta_parts.append(str(item["region"]))
-        rows.append(
-            f'<div style="padding:10px 0;border-top:1px solid {HAIR};">'
-            f'<p style="margin:0;font-size:13px;line-height:1.75;">{_tag_badge(str(item.get("tag") or "动态"))}'
-            f'<a href="{esc(item.get("url", ""))}" style="font-weight:600;color:{INK};text-decoration:none;">{esc(item.get("title", ""))}</a></p>'
-            f'<p style="margin:3px 0 0;font-size:11px;line-height:1.7;color:{FAINT};">{esc(" · ".join(part for part in meta_parts if part))}</p>'
-            f"{summary_html}</div>"
-        )
-    if len(items) > MAX_NEWS_ROWS:
-        rows.append(
-            f'<p style="margin:8px 0 0;font-size:12px;line-height:1.8;color:{FAINT};">'
-            f"其余 {len(items) - MAX_NEWS_ROWS} 条见 ai.json / ai.md。</p>"
-        )
-    return f"""
-<section style="margin:22px 0 0;padding:18px 16px 12px;background:{PAPER};border:1px solid {HAIR};border-radius:14px;">
-  {_section_head("最新动态", f"近 {news.get('window_hours', 72)} 小时 · RSS / HN / Google News · 规则筛选")}
-  <p style="margin:0;font-size:12px;line-height:1.8;color:{MUTED};">由模型厂商官方博客、科技媒体、Hacker News、Google News 与 OpenRouter 公告自动筛出免费额度、新模型、调价相关消息，按发布时间倒序；不调用模型，点击标题直达原文。</p>
   <div style="margin:8px 0 0;">{''.join(rows)}</div>
 </section>"""
 
@@ -328,13 +254,12 @@ def build_html(payload: dict, date_str: str, generated_at: str) -> str:
     title = payload.get("title") or "免费 AI API 清单"
     channels = payload.get("channels") or {}
     pool = payload.get("free_models") or {}
-    news = payload.get("news") or {}
     models = payload.get("models") or []
 
     total_channels = sum(len(v or []) for v in channels.values())
     meta = (
         f"{date_str}　·　免费渠道 {total_channels} 家　·　"
-        f"免费模型 {len(models)} 个　·　最新动态 {news.get('count', 0)} 条　·　以官网为准"
+        f"免费模型 {len(models)} 个　·　以官网为准"
     )
     digest = payload.get("digest") or ""
     digest_html = (
@@ -366,12 +291,11 @@ def build_html(payload: dict, date_str: str, generated_at: str) -> str:
   <div style="padding:0 10px;">
     {_channels_html(channels)}
     {_pool_html(pool, payload.get("pool_diff") or {}, models)}
-    {_news_html(news)}
   </div>
 
   <div style="padding:20px 18px 26px;">
     <p style="margin:0;font-size:11px;line-height:1.9;color:{FAINT};">
-      本期由程序抓取 OpenRouter、魔搭、Vercel AI Gateway、Kilo Code、OpenCode Zen、AirForce、Pollinations 公开接口与 RSS / Hacker News / Google News / OpenRouter 公告，并合并人工维护的免费渠道清单生成，不调用任何大模型；免费额度、限速与条款随时调整，请以各平台官网控制台为准。生成时间 {esc(generated_at)}。
+      本期由程序抓取 OpenRouter、魔搭、Vercel AI Gateway、Kilo Code、OpenCode Zen、AirForce、Pollinations 公开接口，并合并人工维护的免费渠道清单生成，不调用任何大模型；免费额度、限速与条款随时调整，请以各平台官网控制台为准。生成时间 {esc(generated_at)}。
     </p>
   </div>
 </div>
@@ -390,18 +314,15 @@ def build_markdown(payload: dict, date_str: str, generated_at: str) -> str:
     title = payload.get("title") or "免费 AI API 清单"
     channels = payload.get("channels") or {}
     pool = payload.get("free_models") or {}
-    news = payload.get("news") or {}
     models = payload.get("models") or []
     total_channels = sum(len(v or []) for v in channels.values())
     active_sources = sum(1 for info in (pool.get("sources") or {}).values() if (info or {}).get("free"))
     source_bits = _source_counts(pool)
-    news_items = news.get("items") or []
-    news_sources = len(news.get("sources") or {})
 
     lines: list[str] = [f"# {title}", ""]
     lines.append(
         f"`{date_str}`　·　免费渠道 {total_channels} 家　·　"
-        f"免费模型 {len(models)} 个　·　最新动态 {news.get('count', 0)} 条　·　以官网为准"
+        f"免费模型 {len(models)} 个　·　以官网为准"
     )
     lines.append("")
     if payload.get("digest"):
@@ -410,8 +331,7 @@ def build_markdown(payload: dict, date_str: str, generated_at: str) -> str:
     lines.extend(
         [
             f"- 免费渠道：{total_channels} 家（国内 {len(channels.get('国内') or [])} · 海外 {len(channels.get('海外') or [])}）",
-            f"- 免费模型：{len(models)} 个（合并自 {active_sources} 个实时接口，近 7 天新增 {pool.get('new', 0)}）",
-            f"- 最新动态：{news.get('count', 0)} 条（近 {news.get('window_hours', 72)} 小时，{news_sources} 个消息源有命中）",
+            f"- 免费模型：{len(models)} 个（合并自 {active_sources} 个实时接口，按上架时间由新到旧，近 7 天新增 {pool.get('new', 0)}）",
             "",
         ]
     )
@@ -441,16 +361,18 @@ def build_markdown(payload: dict, date_str: str, generated_at: str) -> str:
         diff = payload.get("pool_diff") or {}
         lines.extend(
             [
-                "## 免费模型（实时接口 · 按强度估算排序）",
+                "## 免费模型（实时接口 · 按上架时间排序）",
                 "",
                 f"从 {active_sources} 个公开模型接口共 {pool.get('total', 0)} 个模型中筛出 {pool.get('raw', 0)} 条免费记录，"
-                f"按模型名去重合并为 {len(models)} 个免费文本模型，按强度估算分由高到低排列（近 7 天新增 {pool.get('new', 0)} 个）。",
+                f"按模型名去重合并为 {len(models)} 个免费文本模型，按上架时间由新到旧排列（近 7 天新增 {pool.get('new', 0)} 个）。",
                 "",
                 "- 接口：`https://openrouter.ai/api/v1`、`https://api-inference.modelscope.cn/v1`、"
                 "`https://ai-gateway.vercel.sh/v1`、`https://api.kilocode.ai/api/openrouter/v1`、"
                 "`https://opencode.ai/zen/v1`、`https://api.airforce/v1`、`https://text.pollinations.ai/openai`",
                 "- 各来源免费模型：" + " / ".join(f"{name} {count}" for name, count in source_bits),
-                "- 强度分：参数规模 + 版本代次 + Pro/Flash 等档位 + 上下文的启发式估算，仅用于排序，不代表官方评测结论。",
+                "- 上架时间：OpenRouter / Kilo 取接口 `created`，魔搭取模型页创建时间（`/api/v1/models/{id}` 的 `CreatedTime`），"
+                "Vercel 取 `released`，OpenCode 取 `release_date`，AirForce 取官方发布日期；"
+                "同一模型多来源时取最早日期，接口未提供日期的标「—」。",
                 "",
             ]
         )
@@ -464,8 +386,8 @@ def build_markdown(payload: dict, date_str: str, generated_at: str) -> str:
 
         lines.extend(
             [
-                "| 模型 | 强度 | 来源 | 上下文 | 上架 | 备注 |",
-                "| --- | --- | --- | --- | --- | --- |",
+                "| 模型 | 上架 | 来源 | 上下文 | 备注 |",
+                "| --- | --- | --- | --- | --- |",
             ]
         )
         for model in models:
@@ -480,41 +402,15 @@ def build_markdown(payload: dict, date_str: str, generated_at: str) -> str:
                 notes.append(str(model["modality"]))
             sources = model.get("sources") or ([model.get("source")] if model.get("source") else [])
             lines.append(
-                f"| [{_md_cell(model.get('id'))}]({model.get('url', '')}) | {model.get('power', 0)} | "
+                f"| [{_md_cell(model.get('id'))}]({model.get('url', '')}) | {_md_cell(model.get('created')) or '—'} | "
                 f"{_md_cell(' / '.join(str(s) for s in sources))} | "
-                f"{_ctx(model.get('context'))} | {_md_cell(model.get('created'))} | {'、'.join(notes) or '—'} |"
+                f"{_ctx(model.get('context'))} | {'、'.join(notes) or '—'} |"
             )
-        lines.append("")
-
-    if news_items:
-        lines.extend(
-            [
-                f"## 最新动态（近 {news.get('window_hours', 72)} 小时 · {news.get('count', 0)} 条）",
-                "",
-                "由模型厂商官方博客、科技媒体、Hacker News、Google News 与 OpenRouter 公告按免费 / 新模型 / 调价关键词自动筛出，"
-                "按发布时间倒序；不调用模型。",
-                "",
-            ]
-        )
-        for item in news_items:
-            meta_parts = [str(item.get("source") or "")]
-            if item.get("published"):
-                meta_parts.append(_time_cn(item.get("published", "")))
-            if item.get("region"):
-                meta_parts.append(str(item["region"]))
-            lines.append(
-                f"- **[{_md_cell(item.get('tag') or '动态')}]** [{_md_cell(item.get('title'))}]({item.get('url', '')})"
-                f" — {' · '.join(part for part in meta_parts if part)}"
-            )
-            summary = str(item.get("summary") or "").strip()
-            if summary:
-                summary = summary[:140] + ("…" if len(summary) > 140 else "")
-                lines.append(f"  > {summary}")
         lines.append("")
 
     lines.append(
         f"*本期由程序抓取 OpenRouter、魔搭、Vercel AI Gateway、Kilo Code、OpenCode Zen、AirForce、Pollinations "
-        f"公开接口与 RSS / Hacker News / Google News / OpenRouter 公告，并合并人工维护的免费渠道清单生成，不调用任何大模型；"
+        f"公开接口，并合并人工维护的免费渠道清单生成，不调用任何大模型；"
         f"免费额度、限速与条款随时调整，请以各平台官网控制台为准。生成时间 {generated_at}。*"
     )
     return "\n".join(lines).rstrip() + "\n"

@@ -1,4 +1,4 @@
-"""免费 AI API 清单的数据：公开模型接口 + 人工维护的免费渠道清单 + 动态消息源。
+"""免费 AI API 清单的数据：公开模型接口 + 人工维护的免费渠道清单。
 
 额度与限制随时会变：清单只当索引用，每行都带官网入口，一切以官网控制台为准。
 不收录「本地部署」与「新用户额度 / 体验金」类渠道，只留可长期或周期性免费调用的 API。
@@ -6,16 +6,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-
-
-@dataclass(frozen=True)
-class FreeFeed:
-    name: str
-    url: str
-    region: str  # 国内 / 海外
-    weight: float = 1.0
-    limit: int = 8
-    official: bool = False  # 模型厂商官方博客：放宽到「新模型发布」类消息
 
 
 @dataclass(frozen=True)
@@ -44,95 +34,12 @@ OPENROUTER_API = "https://openrouter.ai/api/v1"
 OPENROUTER_MODELS = "https://openrouter.ai/api/v1/models"
 MODELSCOPE_API = "https://api-inference.modelscope.cn/v1"
 MODELSCOPE_MODELS = "https://api-inference.modelscope.cn/v1/models"
+MODELSCOPE_MODEL_DETAIL = "https://modelscope.cn/api/v1/models/{model_id}"
 VERCEL_MODELS = "https://ai-gateway.vercel.sh/v1/models"
 KILO_MODELS = "https://api.kilocode.ai/api/openrouter/v1/models"
 OPENCODE_MODELS = "https://opencode.ai/zen/v1/models"
 AIRFORCE_MODELS = "https://api.airforce/v1/models"
 POLLINATIONS_MODELS = "https://text.pollinations.ai/models"
-
-# ---------------------------------------------------------------- 动态消息源
-
-# 多来源订阅：模型厂商博客 + 科技媒体 + 社区，单个源挂掉不影响整体
-FEEDS: tuple[FreeFeed, ...] = (
-    # ---------------- 国内 ----------------
-    FreeFeed("量子位", "https://www.qbitai.com/feed", "国内", 1.15, 10),
-    FreeFeed("InfoQ 中文", "https://www.infoq.cn/feed", "国内", 1.05, 10),
-    FreeFeed("开源中国", "https://www.oschina.net/news/rss", "国内", 1.00, 10),
-    FreeFeed("雷峰网", "https://www.leiphone.com/feed", "国内", 1.00, 8),
-    FreeFeed("钛媒体", "https://www.tmtpost.com/rss.xml", "国内", 0.95, 8),
-    FreeFeed("IT之家", "https://www.ithome.com/rss/", "国内", 1.00, 10),
-    FreeFeed("爱范儿", "https://www.ifanr.com/feed", "国内", 0.95, 8),
-    FreeFeed("掘金", "https://juejin.cn/rss", "国内", 0.95, 8),
-    FreeFeed("少数派", "https://sspai.com/feed", "国内", 0.95, 6),
-    FreeFeed("Solidot", "https://www.solidot.org/index.rss", "国内", 0.95, 6),
-    # ---------------- 海外：模型厂商 / 开发者博客 ----------------
-    FreeFeed("Qwen Blog", "https://qwenlm.github.io/blog/index.xml", "海外", 1.15, 8, official=True),
-    FreeFeed("OpenAI News", "https://openai.com/news/rss.xml", "海外", 1.15, 8, official=True),
-    FreeFeed("Google AI Blog", "https://blog.google/technology/ai/rss/", "海外", 1.15, 8, official=True),
-    FreeFeed("Mistral News", "https://mistral.ai/news/rss.xml", "海外", 1.10, 6, official=True),
-    FreeFeed("Ollama Blog", "https://ollama.com/blog/rss.xml", "海外", 1.10, 6, official=True),
-    FreeFeed("Together AI Blog", "https://www.together.ai/blog/rss.xml", "海外", 1.05, 6, official=True),
-    FreeFeed("Hugging Face Blog", "https://huggingface.co/blog/feed.xml", "海外", 1.10, 8, official=True),
-    FreeFeed("Simon Willison", "https://simonwillison.net/atom/everything/", "海外", 1.10, 8),
-    FreeFeed("GitHub Blog · AI", "https://github.blog/ai-and-ml/feed/", "海外", 1.00, 8),
-    FreeFeed("Cloudflare Blog", "https://blog.cloudflare.com/rss/", "海外", 1.00, 8),
-    FreeFeed("NVIDIA Blog", "https://blogs.nvidia.com/feed/", "海外", 1.00, 8),
-    FreeFeed("AWS ML Blog", "https://aws.amazon.com/blogs/machine-learning/feed/", "海外", 0.95, 6),
-    # ---------------- 海外：媒体 / 社区 ----------------
-    FreeFeed("TechCrunch AI", "https://techcrunch.com/category/artificial-intelligence/feed/", "海外", 1.10, 10),
-    FreeFeed("VentureBeat AI", "https://venturebeat.com/category/ai/feed/", "海外", 1.00, 8),
-    FreeFeed("The Verge AI", "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", "海外", 1.00, 8),
-    FreeFeed("KDnuggets", "https://www.kdnuggets.com/feed", "海外", 0.95, 8),
-    FreeFeed("MarkTechPost", "https://www.marktechpost.com/feed/", "海外", 0.95, 8),
-    FreeFeed("r/LocalLLaMA", "https://www.reddit.com/r/LocalLLaMA/.rss", "海外", 1.05, 8),
-)
-
-# Hacker News Algolia 搜索：只收最近 72 小时内、命中免费 / 新模型关键词的帖子
-HN_SEARCH = (
-    "https://hn.algolia.com/api/v1/search"
-    "?query={query}&tags=story&hitsPerPage=25"
-    "&numericFilters=created_at_i%3E{since}"
-)
-
-HN_QUERIES: tuple[str, ...] = (
-    "free api",
-    "free llm",
-    "free tier",
-    "free model",
-    "free models",
-    "free credits",
-    "free inference",
-    "free tokens",
-    "openrouter free",
-    "gemini api free",
-    "groq free",
-    "cerebras free",
-    "github models",
-    "api pricing cut",
-    "open weights",
-    "new model release",
-)
-
-# Google News RSS：本机网络可能不通，失败自动跳过；Actions 的海外 runner 一般可用
-GOOGLE_NEWS = (
-    ("免费 AI API", "zh-CN", "CN", "CN:zh-Hans", "国内"),
-    ("大模型 免费额度", "zh-CN", "CN", "CN:zh-Hans", "国内"),
-    ("AI 模型 免费 API", "zh-CN", "CN", "CN:zh-Hans", "国内"),
-    ("大模型 API 降价", "zh-CN", "CN", "CN:zh-Hans", "国内"),
-    ("开源 大模型 发布", "zh-CN", "CN", "CN:zh-Hans", "国内"),
-    ("free AI API", "en-US", "US", "US:en", "海外"),
-    ("free LLM API", "en-US", "US", "US:en", "海外"),
-    ("OpenRouter free models", "en-US", "US", "US:en", "海外"),
-    ("free AI model release", "en-US", "US", "US:en", "海外"),
-    ("AI model free tier", "en-US", "US", "US:en", "海外"),
-    ("open weights model release", "en-US", "US", "US:en", "海外"),
-)
-
-GOOGLE_NEWS_URL = (
-    "https://news.google.com/rss/search?q={query}&hl={hl}&gl={gl}&ceid={ceid}"
-)
-
-OPENROUTER_ANNOUNCEMENTS = "https://openrouter.ai/announcements"
 
 # 人工维护的免费渠道清单：只写相对稳定的入口与模式，具体数字以官网为准
 FREE_TIERS: tuple[FreeTier, ...] = (

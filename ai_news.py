@@ -1,7 +1,7 @@
 """入口：免费 AI API 清单 → output/ai.html / ai.md / ai.json。
 
-列出免费渠道、实时免费模型（多来源合并、按强度估算排序）与最新免费 / 新模型动态，
-不调用任何大模型，消息全部由公开接口与 RSS 规则筛选。
+列出免费渠道与实时免费模型（多来源合并、按上架时间由新到旧排列），
+不调用任何大模型，数据全部来自公开接口与人工维护的渠道清单。
 
 用法：
     python ai_news.py                 # 生成最新一期
@@ -21,7 +21,7 @@ from wn.config import OUTPUT_DIR
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="免费 AI API 清单：免费渠道 / 实时免费模型 / 最新动态")
+    parser = argparse.ArgumentParser(description="免费 AI API 清单：免费渠道 / 实时免费模型（按上架时间排序）")
     parser.add_argument("--date", default="", help="日期 YYYY-MM-DD，默认今天（东八区）")
     return parser.parse_args()
 
@@ -48,15 +48,10 @@ def main() -> int:
     # 1. 实时模型接口：多来源合并后的免费模型池
     pool, stats = freeai.fetch_pools()
 
-    # 2. 最新动态：RSS / HN / Google News / OpenRouter 公告（规则筛选，不调用模型）
-    news = freeai.fetch_news(max_age_hours=72, limit=30)
-    stats["news_sources"] = news.get("sources") or {}
-    stats["news_count"] = news.get("count", 0)
-
-    # 3. 人工清单：免费渠道
+    # 2. 人工清单：免费渠道
     channels = freeai.catalog()
 
-    # 4. 与上期对比、历史
+    # 3. 与上期对比、历史
     prev = freeai.previous_report()
     generated_at = datetime.now().isoformat(timespec="seconds")
     pool_diff = freeai.diff_pool(prev, pool)
@@ -64,16 +59,15 @@ def main() -> int:
     total_channels = sum(len(v or []) for v in channels.values())
     model_sources = pool.get("sources") or {}
     active_sources = sum(1 for info in model_sources.values() if (info or {}).get("free"))
-    news_count = int(news.get("count") or 0)
 
     title = f"免费 AI API 清单：{total_channels} 个渠道、{len(models)} 个免费模型"
     digest = (
         f"国内 {len(channels.get('国内') or [])} 家、海外 {len(channels.get('海外') or [])} 家免费 AI API 渠道，"
         f"按免费方式列清免费模型与免费量；实时接口从 {active_sources} 个聚合网关 / 社区代理筛出并去重合并 "
-        f"{len(models)} 个免费文本模型（近 7 天新增 {pool.get('new', 0)} 个），按能力强度估算由高到低排列；"
-        f"另有近 72 小时 {news_count} 条免费 / 新模型 / 调价动态。全部规则抓取，不调用模型。"
+        f"{len(models)} 个免费文本模型（近 7 天新增 {pool.get('new', 0)} 个），按上架时间由新到旧排列。"
+        f"全部规则抓取，不调用模型。"
     )
-    history = freeai.history_entry(date_str, title, channels, models, news, prev)
+    history = freeai.history_entry(date_str, title, channels, models, prev)
 
     payload = {
         "kind": "freeai",
@@ -85,7 +79,6 @@ def main() -> int:
         "models": models,
         "free_models": pool,
         "pool_diff": pool_diff,
-        "news": news,
         "sources": stats,
         "history": history,
     }
@@ -102,7 +95,7 @@ def main() -> int:
     log(f"标题: {title}")
     log(
         f"免费渠道 {total_channels} 家；免费模型 {len(models)} 个（新增 {pool.get('new', 0)}，"
-        f"合并来源 {active_sources} 个）；动态 {news_count} 条"
+        f"合并来源 {active_sources} 个）"
     )
     return 0
 

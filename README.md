@@ -88,7 +88,7 @@ Windows 下也可以直接双击 `run.bat`。
 
 ## 免费 AI API 清单（ai.html / ai.md / ai.json）
 
-第二条独立产物：只列**免费渠道、实时免费模型、最新免费 / 新模型动态**，不调用任何大模型。固定输出 `output/ai.html`、`output/ai.md`、`output/ai.json`（文件每次覆盖为最新一期，`ai.json` 里保留最近 14 天记录）。
+第二条独立产物：只列**免费渠道、实时免费模型**（按上架时间由新到旧），不调用任何大模型。固定输出 `output/ai.html`、`output/ai.md`、`output/ai.json`（文件每次覆盖为最新一期，`ai.json` 里保留最近 14 天记录）。
 
 ```bash
 python ai_news.py                # 生成最新一期
@@ -97,7 +97,7 @@ python ai_news.py --date 2026-12-18
 
 Windows 双击 `run-ai.bat`；Actions 是 `.github/workflows/daily-ai.yml`，北京时间 07:45 起跑，07:45 / 08:00 / 08:15 / 08:30 共 4 次补跑，`ai.json` 已是当天日期就跳过。
 
-每期三块：
+每期两块：
 
 1. **免费渠道**（人工维护，按国内 / 海外分组）：每家一行写清「免费方式 + 免费模型 + 免费量 + API base / 控制台入口」。只收可长期或周期性免费调用的 API：国内（智谱、百度千帆、腾讯混元、讯飞星火、魔搭）5 家，海外（OpenRouter、OpenCode Zen、Vercel AI Gateway、Kilo Code Gateway、AirForce、Pollinations、Google AI Studio、Groq、Mistral、Cerebras、GitHub Models、Cloudflare Workers AI、Hugging Face）13 家，共 18 家；不收「本地部署」和「新用户额度 / 体验金」类渠道。改 `wn/freeai_sources.py` 的 `FREE_TIERS` 即可增删。
 2. **免费模型（实时接口）**：并发拉 7 个公开模型列表，筛出免费文本模型后按规范化模型名跨来源合并去重，统一展示：
@@ -108,12 +108,11 @@ Windows 双击 `run-ai.bat`；Actions 是 `.github/workflows/daily-ai.yml`，北
    - OpenCode Zen（`https://opencode.ai/zen/v1/models`，`type=chat` 且 cost 中所有 price 为 0）
    - AirForce（`https://api.airforce/v1/models`，`tier=free` 的对话模型）
    - Pollinations（`https://text.pollinations.ai/models`，匿名免费档）
-   合并后按**强度估算分**由高到低排列（`wn/freeai_power.py`：参数规模 + 版本代次 + Pro / Flash 等档位 + 上下文的启发式打分，叠加少量人工校准；仅用于排序，不代表官方评测），标注来源、强度分、上下文、开源权重、推理、近 7 天新增；并与上一期 `ai.json` 对比，标出「新增」「下架 / 转收费」。
-3. **最新动态**（近 72 小时，规则抓取，不调用模型）：模型厂商官方博客 + 科技媒体 RSS / Atom（量子位、InfoQ、开源中国、雷峰网、IT之家、Qwen Blog、OpenAI News、Google AI Blog、Mistral、Ollama、Together、Hugging Face、GitHub Blog、Cloudflare、NVIDIA、AWS ML、TechCrunch、VentureBeat、The Verge、r/LocalLLaMA 等）、Hacker News Algolia 搜索、Google News RSS 搜索、OpenRouter 公告页；按「免费 API / 免费额度 / 新模型发布 / 开源权重 / 调价」关键词筛选，去重并按发布时间倒序，条目标注「免费 / 新模型 / 调价 / 动态」。源清单在 `wn/freeai_sources.py` 的 `FEEDS`、`HN_QUERIES`、`GOOGLE_NEWS`。
+   合并后按**上架时间**由新到旧排列：OpenRouter / Kilo 取接口 `created`，魔搭取模型页创建时间（`/api/v1/models/{id}` 的 `CreatedTime`，接口 `created` 与实际不符时回退），Vercel 取 `released`，OpenCode 取 `release_date`，AirForce 取官方发布日期（接口 `created` 为请求时间，不可用），Pollinations 接口未提供日期则标「—」；同一模型多来源时取最早日期。标注来源、上架时间、上下文、开源权重、推理、新增；并与上一期 `ai.json` 对比，标出「新增」「下架 / 转收费」。
 
 所有额度、限速与条款以各平台官网控制台为准。
 
-相关文件：`ai_news.py`（入口）、`wn/freeai_sources.py`（接口地址 + 免费渠道清单 + 消息源）、`wn/freeai_power.py`（模型强度估算）、`wn/freeai.py`（多来源模型池、动态抓取、合并对比）、`wn/freeai_render.py`（HTML / Markdown）。
+相关文件：`ai_news.py`（入口）、`wn/freeai_sources.py`（接口地址 + 免费渠道清单）、`wn/freeai.py`（多来源模型池、日期修正、合并对比）、`wn/freeai_render.py`（HTML / Markdown）。
 
 ## 栏目切换（按星期）
 
@@ -222,9 +221,8 @@ wn/
   images.py              新闻 OG 图 / 缩略图下载、压缩与内联
   cover.py               封面图：AI 出底图 + 程序绘制兜底
   render.py              公众号 HTML / Markdown / 归档页
-  freeai_sources.py      免费 AI API 清单：模型接口 / 免费渠道清单 / 动态消息源
-  freeai_power.py        免费 AI API 清单：模型强度估算分
-  freeai.py              免费 AI API 清单：多来源模型池、动态抓取、合并对比
+  freeai_sources.py      免费 AI API 清单：模型接口 / 免费渠道清单
+  freeai.py              免费 AI API 清单：多来源模型池、上架时间修正、合并对比
   freeai_render.py       免费 AI API 清单：HTML / Markdown
   common.py              HTTP、清洗、URL 规范化
 SKILL.md                 去 AI 味技能（可直接编辑）
