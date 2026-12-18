@@ -61,12 +61,7 @@ def main() -> int:
     active_sources = sum(1 for info in model_sources.values() if (info or {}).get("free"))
 
     title = f"免费 AI API 清单：{total_channels} 个渠道、{len(models)} 个免费模型"
-    digest = (
-        f"国内 {len(channels.get('国内') or [])} 家、海外 {len(channels.get('海外') or [])} 家免费 AI API 渠道，"
-        f"按免费方式列清免费模型与免费量；实时接口从 {active_sources} 个聚合网关 / 社区代理筛出并去重合并 "
-        f"{len(models)} 个免费文本模型（近 7 天新增 {pool.get('new', 0)} 个），按上架时间由新到旧排列。"
-        f"全部规则抓取，不调用模型。"
-    )
+    digest = ""
     history = freeai.history_entry(date_str, title, channels, models, prev)
 
     payload = {

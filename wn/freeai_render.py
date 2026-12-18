@@ -156,7 +156,7 @@ def _stats_html(payload: dict) -> str:
         for label, value, sub in tiles
     )
     return (
-        f'<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:16px 0 0;border-collapse:separate;border-spacing:6px 0;">'
+        f'<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:10px 0 0;border-collapse:separate;border-spacing:6px 0;">'
         f"<tr>{cells}</tr></table>"
     )
 
@@ -198,7 +198,6 @@ def _channels_html(channels: dict[str, list[dict]]) -> str:
     return f"""
 <section style="margin:22px 0 0;padding:18px 16px 12px;background:{PAPER};border:1px solid {HAIR};border-radius:14px;">
   {_section_head("免费渠道", "免费方式 · 免费模型 · 免费量")}
-  <p style="margin:0;font-size:12px;line-height:1.8;color:{MUTED};">按平台列出免费方式、免费模型与免费量；额度、限速与条款以官网控制台为准。</p>
   {''.join(blocks)}
 </section>"""
 
@@ -206,8 +205,6 @@ def _channels_html(channels: dict[str, list[dict]]) -> str:
 def _pool_html(pool: dict, diff: dict, models: list[dict]) -> str:
     if not models:
         return ""
-    active_sources = sum(1 for info in (pool.get("sources") or {}).values() if (info or {}).get("free"))
-    source_bits = _source_counts(pool)
 
     rows = []
     for model in models[:MAX_MODEL_ROWS]:
@@ -240,11 +237,7 @@ def _pool_html(pool: dict, diff: dict, models: list[dict]) -> str:
 
     return f"""
 <section style="margin:22px 0 0;padding:18px 16px 12px;background:{PAPER};border:1px solid {HAIR};border-radius:14px;">
-  {_section_head("免费模型", "实时接口 · 多来源合并 · 按上架时间由新到旧")}
-  <p style="margin:0 0 4px;font-size:12px;line-height:1.8;color:{MUTED};">从 {active_sources} 个公开模型接口共 {pool.get('total', 0)} 个模型中筛出 {pool.get('raw', 0)} 条免费记录，按模型名去重合并为 {len(models)} 个免费文本模型，按上架时间由新到旧排列（近 7 天新增 {pool.get('new', 0)} 个）。</p>
-  <p style="margin:6px 0 0;font-size:11px;line-height:1.8;color:{FAINT};">各来源免费模型：{esc("　·　".join(f"{name} {count}" for name, count in source_bits))}</p>
-  <p style="margin:4px 0 0;font-size:11px;line-height:1.8;color:{FAINT};">接口：OpenRouter / 魔搭 / Vercel AI Gateway / Kilo Code / OpenCode Zen / AirForce / Pollinations（公开模型列表，无需 Key；调用时以各平台控制台规则为准）</p>
-  <p style="margin:4px 0 0;font-size:11px;line-height:1.8;color:{FAINT};">上架时间取各来源中最早上架日期：OpenRouter / Kilo 取接口 created，魔搭取模型页创建时间，Vercel 取 released，OpenCode 取 release_date，AirForce 取官方发布日期；接口未提供日期的标「—」。</p>
+  {_section_head("免费模型", "按上架时间由新到旧")}
   {diff_line}
   <div style="margin:8px 0 0;">{''.join(rows)}</div>
 </section>"""
@@ -261,12 +254,6 @@ def build_html(payload: dict, date_str: str, generated_at: str) -> str:
         f"{date_str}　·　免费渠道 {total_channels} 家　·　"
         f"免费模型 {len(models)} 个　·　以官网为准"
     )
-    digest = payload.get("digest") or ""
-    digest_html = (
-        f'<p style="margin:12px 0 0;font-size:14px;line-height:1.9;color:{LEAD};text-align:justify;">{esc(digest)}</p>'
-        if digest
-        else ""
-    )
 
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -274,7 +261,7 @@ def build_html(payload: dict, date_str: str, generated_at: str) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="{esc(digest)}">
+<meta name="description" content="{esc(title)}">
 <title>{esc(title)} · {esc(date_str)}</title>
 </head>
 <body style="margin:0;padding:0;background:{PAGE_BG};">
@@ -284,19 +271,12 @@ def build_html(payload: dict, date_str: str, generated_at: str) -> str:
     <p style="margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:3px;color:{ACCENT};">FREE AI API LIST</p>
     <h1 style="margin:0;font-size:25px;line-height:1.45;font-weight:700;letter-spacing:-0.3px;color:{INK};">{esc(title)}</h1>
     <p style="margin:10px 0 0;font-size:12px;line-height:1.8;color:{FAINT};font-family:{MONO};letter-spacing:0.2px;">{esc(meta)}</p>
-    {digest_html}
     {_stats_html(payload)}
   </div>
 
   <div style="padding:0 10px;">
     {_channels_html(channels)}
     {_pool_html(pool, payload.get("pool_diff") or {}, models)}
-  </div>
-
-  <div style="padding:20px 18px 26px;">
-    <p style="margin:0;font-size:11px;line-height:1.9;color:{FAINT};">
-      本期由程序抓取 OpenRouter、魔搭、Vercel AI Gateway、Kilo Code、OpenCode Zen、AirForce、Pollinations 公开接口，并合并人工维护的免费渠道清单生成，不调用任何大模型；免费额度、限速与条款随时调整，请以各平台官网控制台为准。生成时间 {esc(generated_at)}。
-    </p>
   </div>
 </div>
 </body>
@@ -313,11 +293,8 @@ def _md_cell(text: str) -> str:
 def build_markdown(payload: dict, date_str: str, generated_at: str) -> str:
     title = payload.get("title") or "免费 AI API 清单"
     channels = payload.get("channels") or {}
-    pool = payload.get("free_models") or {}
     models = payload.get("models") or []
     total_channels = sum(len(v or []) for v in channels.values())
-    active_sources = sum(1 for info in (pool.get("sources") or {}).values() if (info or {}).get("free"))
-    source_bits = _source_counts(pool)
 
     lines: list[str] = [f"# {title}", ""]
     lines.append(
@@ -325,16 +302,6 @@ def build_markdown(payload: dict, date_str: str, generated_at: str) -> str:
         f"免费模型 {len(models)} 个　·　以官网为准"
     )
     lines.append("")
-    if payload.get("digest"):
-        lines.extend([payload["digest"], ""])
-
-    lines.extend(
-        [
-            f"- 免费渠道：{total_channels} 家（国内 {len(channels.get('国内') or [])} · 海外 {len(channels.get('海外') or [])}）",
-            f"- 免费模型：{len(models)} 个（合并自 {active_sources} 个实时接口，按上架时间由新到旧，近 7 天新增 {pool.get('new', 0)}）",
-            "",
-        ]
-    )
 
     for region in ("国内", "海外"):
         rows_data = channels.get(region) or []
@@ -361,18 +328,7 @@ def build_markdown(payload: dict, date_str: str, generated_at: str) -> str:
         diff = payload.get("pool_diff") or {}
         lines.extend(
             [
-                "## 免费模型（实时接口 · 按上架时间排序）",
-                "",
-                f"从 {active_sources} 个公开模型接口共 {pool.get('total', 0)} 个模型中筛出 {pool.get('raw', 0)} 条免费记录，"
-                f"按模型名去重合并为 {len(models)} 个免费文本模型，按上架时间由新到旧排列（近 7 天新增 {pool.get('new', 0)} 个）。",
-                "",
-                "- 接口：`https://openrouter.ai/api/v1`、`https://api-inference.modelscope.cn/v1`、"
-                "`https://ai-gateway.vercel.sh/v1`、`https://api.kilocode.ai/api/openrouter/v1`、"
-                "`https://opencode.ai/zen/v1`、`https://api.airforce/v1`、`https://text.pollinations.ai/openai`",
-                "- 各来源免费模型：" + " / ".join(f"{name} {count}" for name, count in source_bits),
-                "- 上架时间：OpenRouter / Kilo 取接口 `created`，魔搭取模型页创建时间（`/api/v1/models/{id}` 的 `CreatedTime`），"
-                "Vercel 取 `released`，OpenCode 取 `release_date`，AirForce 取官方发布日期；"
-                "同一模型多来源时取最早日期，接口未提供日期的标「—」。",
+                "## 免费模型（按上架时间排序）",
                 "",
             ]
         )
@@ -409,10 +365,4 @@ def build_markdown(payload: dict, date_str: str, generated_at: str) -> str:
         if len(models) > MAX_MODEL_ROWS:
             lines.extend(["", f"其余 {len(models) - MAX_MODEL_ROWS} 个见 ai.json。"])
         lines.append("")
-
-    lines.append(
-        f"*本期由程序抓取 OpenRouter、魔搭、Vercel AI Gateway、Kilo Code、OpenCode Zen、AirForce、Pollinations "
-        f"公开接口，并合并人工维护的免费渠道清单生成，不调用任何大模型；"
-        f"免费额度、限速与条款随时调整，请以各平台官网控制台为准。生成时间 {generated_at}。*"
-    )
     return "\n".join(lines).rstrip() + "\n"
