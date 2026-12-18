@@ -108,4 +108,4 @@ OpenRouter 共 472 个模型中筛出 15 个免费文本模型，魔搭免费推
 - **免费层（限速）**（4 家）：海外：Google AI Studio（Gemini API）、Groq、Mistral La Plateforme、Cerebras
 - **周期免费额度**（4 家）：国内：魔搭 ModelScope；海外：GitHub Models、Cloudflare Workers AI、Hugging Face Inference Providers
 
-*本期由程序抓取 OpenRouter / 魔搭公开接口，并合并人工维护的免费渠道清单生成；免费额度、限速与条款随时调整，请以各平台官网控制台为准。生成时间 2026-12-18T21:55:03。*
+*本期由程序抓取 OpenRouter / 魔搭公开接口，并合并人工维护的免费渠道清单生成；免费额度、限速与条款随时调整，请以各平台官网控制台为准。生成时间 2026-12-18T13:56:19。*

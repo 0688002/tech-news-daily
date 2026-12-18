@@ -1,7 +1,7 @@
 {
   "kind": "freeai",
   "date": "2026-12-18",
-  "generated_at": "2026-12-18T21:55:03",
+  "generated_at": "2026-12-18T13:56:19",
   "title": "免费 AI API 清单：13 个渠道、58 个免费模型",
   "digest": "国内 5 家、海外 8 家免费 AI API 渠道，按免费方式列清免费模型与免费量；实时接口另有 OpenRouter 免费文本模型 15 个（近 7 天新增 2 个）、魔搭免费推理模型 43 个（近 7 天新增 1 个）。",
   "channels": {
@@ -1006,7 +1006,7 @@
     "total": 472,
     "free": 15,
     "new": 2,
-    "fetched_at": "2026-12-18T13:54:59+00:00",
+    "fetched_at": "2026-12-18T13:56:18+00:00",
     "domestic": {
       "source": "魔搭 ModelScope 免费推理 API",
       "endpoint": "https://api-inference.modelscope.cn/v1",
@@ -1358,7 +1358,7 @@
       ],
       "count": 43,
       "new": 1,
-      "fetched_at": "2026-12-18T13:55:03+00:00"
+      "fetched_at": "2026-12-18T13:56:18+00:00"
     }
   },
   "pool_diff": {
