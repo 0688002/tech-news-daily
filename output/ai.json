@@ -1,8 +1,8 @@
 {
   "kind": "freeai",
-  "date": "2026-12-18",
-  "generated_at": "2026-12-18T15:33:03",
-  "title": "免费 AI API 清单：18 个渠道、71 个免费模型",
+  "date": "2026-12-19",
+  "generated_at": "2026-12-18T16:38:47",
+  "title": "免费 AI API 清单：18 个渠道、70 个免费模型",
   "digest": "",
   "channels": {
     "国内": [
@@ -210,31 +210,13 @@
   },
   "models": [
     {
-      "id": "quiverai/arrow-2.5",
-      "name": "Arrow 2.5",
-      "provider": "quiverai",
-      "url": "https://vercel.com/ai-gateway/models/quiverai/arrow-2.5",
-      "source": "Vercel",
-      "sources": [
-        "Vercel"
-      ],
-      "context": 131072,
-      "created": "2026-12-15",
-      "is_new": true,
-      "open_weight": false,
-      "reasoning": true,
-      "modality": "",
-      "description": "Preview SVG generation model from QuiverAI that generates, edits, vectorizes and animates SVGs, including icon generation and editing, from text, ima…"
-    },
-    {
       "id": "scaledown/toolcall-fast:free",
       "name": "ScaleDown: Toolcall Fast (free)",
       "provider": "scaledown",
       "url": "https://openrouter.ai/scaledown/toolcall-fast:free",
       "source": "OpenRouter",
       "sources": [
-        "OpenRouter",
-        "Kilo"
+        "OpenRouter"
       ],
       "context": 100000,
       "created": "2026-12-15",
@@ -669,8 +651,7 @@
       "url": "https://openrouter.ai/z-ai/glm-5.3:free",
       "source": "OpenRouter",
       "sources": [
-        "OpenRouter",
-        "Kilo"
+        "OpenRouter"
       ],
       "context": 1048576,
       "created": "2026-08-18",
@@ -1435,11 +1416,11 @@
     }
   ],
   "free_models": {
-    "fetched_at": "2026-12-18T15:32:51+00:00",
-    "total": 2341,
-    "free": 71,
-    "new": 3,
-    "raw": 88,
+    "fetched_at": "2026-12-18T16:38:36+00:00",
+    "total": 2338,
+    "free": 70,
+    "new": 2,
+    "raw": 85,
     "sources": {
       "OpenRouter": {
         "total": 472,
@@ -1453,13 +1434,13 @@
       },
       "Vercel": {
         "total": 549,
-        "free": 7,
-        "new": 1
+        "free": 6,
+        "new": 0
       },
       "Kilo": {
-        "total": 471,
-        "free": 10,
-        "new": 1
+        "total": 468,
+        "free": 8,
+        "new": 0
       },
       "OpenCode": {
         "total": 132,
@@ -1479,31 +1460,13 @@
     },
     "items": [
       {
-        "id": "quiverai/arrow-2.5",
-        "name": "Arrow 2.5",
-        "provider": "quiverai",
-        "url": "https://vercel.com/ai-gateway/models/quiverai/arrow-2.5",
-        "source": "Vercel",
-        "sources": [
-          "Vercel"
-        ],
-        "context": 131072,
-        "created": "2026-12-15",
-        "is_new": true,
-        "open_weight": false,
-        "reasoning": true,
-        "modality": "",
-        "description": "Preview SVG generation model from QuiverAI that generates, edits, vectorizes and animates SVGs, including icon generation and editing, from text, ima…"
-      },
-      {
         "id": "scaledown/toolcall-fast:free",
         "name": "ScaleDown: Toolcall Fast (free)",
         "provider": "scaledown",
         "url": "https://openrouter.ai/scaledown/toolcall-fast:free",
         "source": "OpenRouter",
         "sources": [
-          "OpenRouter",
-          "Kilo"
+          "OpenRouter"
         ],
         "context": 100000,
         "created": "2026-12-15",
@@ -1938,8 +1901,7 @@
         "url": "https://openrouter.ai/z-ai/glm-5.3:free",
         "source": "OpenRouter",
         "sources": [
-          "OpenRouter",
-          "Kilo"
+          "OpenRouter"
         ],
         "context": 1048576,
         "created": "2026-08-18",
@@ -2707,21 +2669,11 @@
   "pool_diff": {
     "added": [
       {
-        "id": "quiverai/arrow-2.5",
-        "name": "Arrow 2.5",
-        "url": "https://vercel.com/ai-gateway/models/quiverai/arrow-2.5",
-        "sources": [
-          "Vercel"
-        ],
-        "created": "2026-12-15"
-      },
-      {
         "id": "scaledown/toolcall-fast:free",
         "name": "ScaleDown: Toolcall Fast (free)",
         "url": "https://openrouter.ai/scaledown/toolcall-fast:free",
         "sources": [
-          "OpenRouter",
-          "Kilo"
+          "OpenRouter"
         ],
         "created": "2026-12-15"
       },
@@ -2735,7 +2687,12 @@
         "created": "2026-12-14"
       }
     ],
-    "removed": [],
+    "removed": [
+      {
+        "id": "quiverai/arrow-2.5",
+        "name": "Arrow 2.5"
+      }
+    ],
     "domestic": {
       "added": [],
       "removed": []
@@ -2755,13 +2712,13 @@
       },
       "Vercel": {
         "total": 549,
-        "free": 7,
-        "new": 1
+        "free": 6,
+        "new": 0
       },
       "Kilo": {
-        "total": 471,
-        "free": 10,
-        "new": 1
+        "total": 468,
+        "free": 8,
+        "new": 0
       },
       "OpenCode": {
         "total": 132,
@@ -2779,12 +2736,19 @@
         "new": 0
       }
     },
-    "model_total": 2341,
-    "model_merged": 71,
-    "model_raw": 88,
+    "model_total": 2338,
+    "model_merged": 70,
+    "model_raw": 85,
     "free_channels": 18
   },
   "history": [
+    {
+      "date": "2026-12-19",
+      "title": "免费 AI API 清单：18 个渠道、70 个免费模型",
+      "channels": 18,
+      "models": 70,
+      "new_models": 2
+    },
     {
       "date": "2026-12-18",
       "title": "免费 AI API 清单：18 个渠道、71 个免费模型",

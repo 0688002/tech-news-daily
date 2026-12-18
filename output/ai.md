@@ -1,6 +1,6 @@
-# 免费 AI API 清单：18 个渠道、71 个免费模型
+# 免费 AI API 清单：18 个渠道、70 个免费模型
 
-`2026-12-18`　·　免费渠道 18 家　·　免费模型 71 个　·　以官网为准
+`2026-12-19`　·　免费渠道 18 家　·　免费模型 70 个　·　以官网为准
 
 ## 免费渠道 · 国内（5 家）
 
@@ -32,12 +32,11 @@
 
 ## 免费模型（按上架时间排序）
 
-> 相比上期新增 3 个：Arrow 2.5、ScaleDown: Toolcall Fast (free)、DeepSeek-V4.1-Flash-1214
+> 相比上期新增 2 个：ScaleDown: Toolcall Fast (free)、DeepSeek-V4.1-Flash-1214；下架 / 转收费 1 个：Arrow 2.5
 
 | 模型 | 上架 | 来源 | 上下文 | 备注 |
 | --- | --- | --- | --- | --- |
-| [quiverai/arrow-2.5](https://vercel.com/ai-gateway/models/quiverai/arrow-2.5) | 2026-12-15 | Vercel | 131K | 新增、推理 |
-| [scaledown/toolcall-fast:free](https://openrouter.ai/scaledown/toolcall-fast:free) | 2026-12-15 | OpenRouter / Kilo | 100K | 新增 |
+| [scaledown/toolcall-fast:free](https://openrouter.ai/scaledown/toolcall-fast:free) | 2026-12-15 | OpenRouter | 100K | 新增 |
 | [deepseek-ai/DeepSeek-V4.1-Flash-1214](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214) | 2026-12-14 | 魔搭 | — | 新增 |
 | [muse-ember-1.1-free](https://opencode.ai/zen) | 2026-12-08 | OpenCode | 1M | 推理 |
 | [Qwen/Qwen4-35B-A3B](https://modelscope.cn/models/Qwen/Qwen4-35B-A3B) | 2026-12-03 | 魔搭 | — | — |
@@ -46,5 +45,6 @@
 | [reflection/beam-contributor](https://vercel.com/ai-gateway/models/reflection/beam-contributor) | 2026-12-01 | Vercel | 1M | 开源权重、推理 |
 | [scaledown/toolcall:free](https://openrouter.ai/scaledown/toolcall:free) | 2026-12-01 | OpenRouter / Vercel / Kilo | 1M | — |
 | [XingChen-AGI/Xing4.1-Preview](https://modelscope.cn/models/XingChen-AGI/Xing4.1-Preview) | 2026-11-22 | 魔搭 | — | — |
+| [hy4-flash-free](https://opencode.ai/zen) | 2026-11-16 | OpenCode | 1M | 开源权重、推理 |
 
-其余 61 个见 ai.json。
+其余 60 个见 ai.json。
