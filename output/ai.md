@@ -60,4 +60,4 @@
 
 其余 61 个见 ai.json。
 
-*本期由程序抓取 OpenRouter、魔搭、Vercel AI Gateway、Kilo Code、OpenCode Zen、AirForce、Pollinations 公开接口，并合并人工维护的免费渠道清单生成，不调用任何大模型；免费额度、限速与条款随时调整，请以各平台官网控制台为准。生成时间 2026-12-18T23:22:26。*
+*本期由程序抓取 OpenRouter、魔搭、Vercel AI Gateway、Kilo Code、OpenCode Zen、AirForce、Pollinations 公开接口，并合并人工维护的免费渠道清单生成，不调用任何大模型；免费额度、限速与条款随时调整，请以各平台官网控制台为准。生成时间 2026-12-18T15:24:40。*
