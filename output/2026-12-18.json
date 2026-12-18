@@ -4,7 +4,7 @@
   "theme": "装机与工具",
   "theme_key": "diy",
   "cover": "2026-12-18-cover.png",
-  "generated_at": "2026-12-18T01:48:57",
+  "generated_at": "2026-12-18T03:24:06",
   "degraded": false,
   "aigc": true,
   "review_flags": [],
@@ -16,7 +16,7 @@
     "Solidot": 10,
     "阮一峰的网络日志": 1,
     "V2EX": 8,
-    "少数派": 9,
+    "少数派": 8,
     "小众软件": 6,
     "异次元软件": 1,
     "IT之家": 10,
@@ -27,36 +27,35 @@
     "极客公园": 0,
     "掘金": 10,
     "博客园": 10,
-    "SegmentFault": 0,
+    "SegmentFault": 1,
     "美团技术团队": 6,
-    "GitHub Trending": 11,
     "Reddit": 0,
     "Hacker News": 45,
-    "AI 工具源": 37,
+    "GitHub Trending": 11,
+    "AI 工具源": 36,
     "YouTube": 27
   },
   "article": {
-    "title": "装系统装到半夜？这5个硬核工具和技术能帮你省点时间",
-    "digest": "从486跑Win7到Steam Deck内核升级，再到破解PhysX单核瓶颈和免安装的相册清理工具。本期聊聊这些硬核折腾和实用效率手段，看看怎么把旧硬件利用起来，把时间省出来。",
-    "intro": "喜欢折腾系统的人，总会对硬件极限和软件体验感兴趣。让老旧硬件重新派上用场，让桌面应用摆脱笨重的框架，或者让物理引擎不再受单核限制，这些变化都意味着性能能再挖一挖。我挑了几个值得动手试试的项目和资讯，涵盖装机到日常使用，看看有没有什么新东西值得花点时间研究。",
-    "cover_tag": "硬核折腾指南",
-    "cover_text": "榨干你的电脑",
+    "title": "从NAS安全到AI硬件：5条影响日常效率的技术动态",
+    "digest": "OpenCode 弃用 Electron，转向原生桌面架构；Ollama 新增浏览器 Agent 支持；Immich 紧急修复 RCE 漏洞；百度文心智能体平台即将停服；地平线发布面向 L4 的旗舰智驾芯片。",
+    "intro": "装机与工具专区，不聊虚的。挑了5条和开发者实际工作流强相关的动态。有开源项目底层框架的更替，有本地运行新模型的渠道，也有 NAS 服务的紧急安全补丁。同时关注到国内大模型平台的关停通知，以及智驾芯片算力的新进展，方便你安排之后的折腾计划。",
+    "cover_tag": "装机与工具",
+    "cover_text": "开源与安全",
     "cover_lines": [
-      "硬核折腾",
-      "从装机到工具"
+      "工具",
+      "更新"
     ],
     "items": [
       {
         "ref": 5,
-        "headline": "Rune 2.6.0：原生桌面支持，告别 Electron 臃肿",
+        "headline": "OpenCode 弃用 Electron，原生桌面架构上线",
         "category": "开源/编程",
-        "summary": "Rune 2.6.0 更新引入了原生桌面与 Web 运行环境，开发者现在可以构建不依赖 Electron 的应用。Electron 虽然方便，但每个应用都捆绑一个浏览器内核，导致内存占用高且启动慢。Rune 提供的原生方案能减小安装包体积，提升启动速度和响应灵敏度。对于需要发布桌面端工具或内部系统的团队，这是个降低系统资源消耗的选择。如果你正在找比 Electron 更轻量、性能更好的方案，可以去 GitHub 看看这个项目的 changelog 和演示。",
-        "insight": "适合想摆脱 Electron 高内存消耗、追求应用启动速度的桌面端开发者。",
-        "cn_impact": "暂无国内信息",
+        "summary": "对开发者来说，应用启动速度和内存占用有望改善，交互延迟也会降低。OpenCode 是一款 AI 编程终端，采用原生渲染能带来更轻量的使用体验。如果你平时在终端里跑 Agent 工具，可以留意这个更新，看是否带来更流畅的操作手感。",
+        "insight": "值得关注，喜欢折腾终端和效率工具的用户可以看看。",
+        "cn_impact": "暂无国内信息。",
         "tags": [
-          "Rune",
-          "桌面开发",
-          "开源"
+          "开源",
+          "开发工具"
         ],
         "source": "Hacker News",
         "url": "https://opencode.ai/changelog/v2.6.0",
@@ -65,99 +64,101 @@
         "stars": null,
         "language": null,
         "today_stars": null,
-        "title_original": "Goodbye Electron: Native desktop and web on Rune"
+        "title_original": "Goodbye Electron: Native desktop and web on Rune",
+        "fact_warnings": [
+          "summary：v2.6.0"
+        ]
       },
       {
-        "ref": 19,
-        "headline": "免费开源 UnhobbleX：解除 PhysX 单核瓶颈，CPU 加速超越 GPU",
-        "category": "系统/装机",
-        "summary": "独立开发者 villevu 发布了免费开源工具 UnhobbleX，专门解决英伟达旧版 PhysX 物理引擎的 CPU 单线程性能瓶颈。过去，即便使用多核高性能处理器，游戏在调用 CPU 进行物理计算时也只能利用单核，且依赖老旧的 x87 浮点指令。UnhobbleX 最高支持 32 线程并行计算，让物理效果计算（如粒子、碎片、流体）能跑满多核性能。在部分场景下，其 CPU 加速方案的性能甚至超越了传统的 GPU 加速。对于还在玩老游戏或受困于 CPU 物理加速低效的玩家，这是个即插即用的免费优化方案。",
-        "insight": "玩老游戏或受困于 CPU 物理加速低效的玩家必装，免费且开源。",
-        "cn_impact": "暂无国内信息",
+        "ref": 10,
+        "headline": "Ollama 更新，支持本地运行浏览器 Agent",
+        "category": "AI",
+        "summary": "Ollama 发布 v0.40.24，支持在本地部署 Ai2 的 MolmoWeb2 模型。这是一组开源浏览器 Agent，规模涵盖 2B、4B、9B 和 27B，它们通过读取屏幕截图来执行网站上的任务。对喜欢折腾本地 LLM 的用户来说，这提供了一个新的方向，即利用视觉模型自动化网页操作。执行指令只需一条 pull 命令，即可在私有网络下体验浏览器自动化 Agent。",
+        "insight": "适合想本地部署自动化 Agent 的开发者体验。",
+        "cn_impact": "开源模型，国内开发者可直接通过 Ollama 拉取使用。",
         "tags": [
-          "PhysX",
-          "游戏优化",
-          "开源"
+          "本地模型",
+          "Agent"
+        ],
+        "source": "AI 工具更新",
+        "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24-rc2",
+        "domestic": false,
+        "repo": "ollama/ollama",
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "ollama/ollama 发布 v0.40.24",
+        "image_path": "../images/2026-12-18/02-ollama-ollama.jpg"
+      },
+      {
+        "ref": 20,
+        "headline": "Immich 曝远程代码执行漏洞，请升级",
+        "category": "安全",
+        "summary": "自托管照片库 Immich 发布 3.4.3 安全更新，修复了位于 ExifTool 组件的远程代码执行漏洞。由于 Immich 会读取多媒体文件的元数据，攻击者可以上传特制的恶意文件触发该漏洞，严重时能直接获取系统控制权。如果你正在 NAS 上部署 Immich 并且开启了公网访问，务必尽快升级。即使是纯内网环境，也建议更新版本以消除潜在隐患。",
+        "insight": "NAS 重度用户必须看，涉及 RCE 漏洞。",
+        "cn_impact": "自托管工具，涉及开源社区组件，需手动升级修复。",
+        "tags": [
+          "NAS",
+          "安全更新"
+        ],
+        "source": "蓝点网",
+        "url": "https://www.landian.news/archives/156149.html",
+        "domestic": true,
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "自托管相册服务Immich发布3.4.3安全更新 上传特制文件可能触发远程代码执行"
+      },
+      {
+        "ref": 17,
+        "headline": "百度文心智能体平台宣布 12月底停服",
+        "category": "AI",
+        "summary": "百度宣布文心智能体平台将于 12 月 31 日 0 时起关停，届时所有智能体和工作流将无法使用。依赖该平台处理业务或向用户提供服务的开发者，需要提前安排后续切换。如果你曾构建过相关工作流，现在是备份智能体、数据和知识库的时候。这也反映了国内部分大模型厂商在产品线上的收敛，开发者需关注第三方平台的稳定性。",
+        "insight": "依赖该平台做业务流的用户需立刻备份数据。",
+        "cn_impact": "国内平台关停，相关开发者需寻找替代方案。",
+        "tags": [
+          "百度",
+          "AI平台"
+        ],
+        "source": "蓝点网",
+        "url": "https://www.landian.news/archives/156147.html",
+        "domestic": true,
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "百度文心智能体平台将在12月31日停服 用户需提前备份和提现"
+      },
+      {
+        "ref": 15,
+        "headline": "地平线征程 7P 发布，瞄准 L4 算力",
+        "category": "数码/硬件",
+        "summary": "在技术生态大会上，地平线发布了旗舰智驾芯片征程 7P（J7P），定位为迈向 L4 级自动驾驶的超级计算平台，预计 2027 年推向市场。它搭载了国内首个物理 AI 原生智能计算架构“BPU 黎曼”。官方数据显示，该芯片面效比提升 3 倍，感知信息量提升 16 倍，典型模型性能提升 5 倍。这说明国内智驾芯片在算力和架构协同上正加速向高阶自动驾驶演进。",
+        "insight": "关注自动驾驶与国产芯片算力的可以跟进。",
+        "cn_impact": "国产智驾芯片升级，利好国内自动驾驶生态。",
+        "tags": [
+          "芯片",
+          "自动驾驶"
         ],
         "source": "快科技",
-        "url": "https://news.mydrivers.com/1/1174/1174284.htm",
+        "url": "https://news.mydrivers.com/1/1174/1174361.htm",
         "domestic": true,
         "repo": null,
         "stars": null,
         "language": null,
         "today_stars": null,
-        "title_original": "民间大神出手！破解英伟达PhysX多年单核瓶颈：RTX 3090 CPU物理加速甚至超越GPU"
-      },
-      {
-        "ref": 22,
-        "headline": "SteamOS 3.10.3 预览版：内核升级 Linux 7.3，掌机兼容性增强",
-        "category": "系统/装机",
-        "summary": "Valve 向 Steam Deck 预览通道推送了 SteamOS 3.10.3 系统更新。此次更新将底层内核升级至 Linux 7.3，这是近年来 Linux 发行版中较为激进的内核版本升级。除了内核更新，该版本还增强了对多款第三方掌机的兼容性支持，意味着使用非 Valve 官方硬件运行 SteamOS 的用户也能获得更好的体验。需要注意的是，这是预览版本，可能存在意料之外的 Bug 或稳定性问题，建议仅在备用机或能承担风险的设备上更新。对于喜欢折腾 Linux 桌面系统或掌机的用户，新内核带来的性能改进值得期待。",
-        "insight": "适合喜欢折腾 Linux 内核和第三方掌机的用户，但需注意稳定性。",
-        "cn_impact": "暂无国内信息",
-        "tags": [
-          "SteamOS",
-          "Linux",
-          "掌机"
-        ],
-        "source": "IT之家",
-        "url": "https://www.ithome.com/1/043/829.htm",
-        "domestic": true,
-        "repo": null,
-        "stars": null,
-        "language": null,
-        "today_stars": null,
-        "title_original": "Valve 发布 SteamOS 3.10.3 预览版：内核升级 Linux 7.3，增强多款第三方掌机兼容性"
-      },
-      {
-        "ref": 14,
-        "headline": "32 年前的 486 老爷机成功启动 Win7，256MB 内存也能跑",
-        "category": "极客",
-        "summary": "开发者 Bob Pony 通过自研补丁工具，成功在一台搭载 32 年前英特尔 DX4 处理器、主频仅 100MHz、内存仅有 256MB 且不支持 ACPI 的老电脑上启动了 Windows 7 操作系统。这台机器远低于 Win7 官方最低硬件要求，但在补丁支持下仍能运行 32 位旗舰版。虽然开机需要等待半小时，但对于怀旧硬件迷来说，这证明了极限系统的可玩性。对于喜欢收藏老硬件、研究系统底层适配的极客，这个补丁工具提供了新的折腾素材，让退役多年的老机器重新派上用场。",
-        "insight": "怀旧硬件迷的福音，展示了系统底层适配的极限可玩性。",
-        "cn_impact": "暂无国内信息",
-        "tags": [
-          "486",
-          "Win7",
-          "极客"
-        ],
-        "source": "快科技",
-        "url": "https://news.mydrivers.com/1/1174/1174283.htm",
-        "domestic": true,
-        "repo": null,
-        "stars": null,
-        "language": null,
-        "today_stars": null,
-        "title_original": "256MB内存也能跑Win7！32年前486老爷机成功开机：就是得等半小时"
-      },
-      {
-        "ref": 28,
-        "headline": "iOS 相册清理 App「轻轻」1.6：本地无账号，时光轴管理旧照片",
-        "category": "软件/效率",
-        "summary": "一款名为「轻轻」的 iOS 相册清理 App 更新到 1.6 版本，主打极简与隐私保护。它没有服务器、没有账号，全程在本地处理照片和视频，买断制不订阅。核心功能是“一次只给你 20 张旧照片”，通过右滑保留、左滑删除、下滑归入相簿的方式快速整理。新版新增了时光轴功能，将照片和视频按天排成瀑布流，支持双指缩放调整每行显示数量，并内置了相似照片自动成组和本地视频压缩功能。对于相册堆满了几百 GB 老照片、不想用云盘且追求极致清理效率的 iPhone 用户，这款工具能提供非常清爽的整理体验。",
-        "insight": "适合相册内存爆满、注重隐私且讨厌订阅制工具的 iPhone 用户。",
-        "cn_impact": "国内 App Store 可直接下载，买断制且本地运行，无网络依赖。",
-        "tags": [
-          "iOS",
-          "相册管理",
-          "效率工具"
-        ],
-        "source": "V2EX",
-        "url": "https://www.v2ex.com/t/1265605",
-        "domestic": true,
-        "repo": null,
-        "stars": null,
-        "language": null,
-        "today_stars": null,
-        "title_original": "[分享创造] [iOS] 相册清理 App「轻轻」1.6：时光轴和年度回忆，这次送一个通用 Pro 码，不用抢"
+        "title_original": "典型模型性能提升5倍剑指L4！地平线旗舰芯片征程7P发布"
       }
     ],
-    "closing": "折腾系统的乐趣在于打破常规，工具的价值在于节省时间。不管是想榨干老硬件，还是想清理手机里的“数字垃圾”，总有个方案能用上。你最近一次为了一个软件或系统折腾到半夜是什么时候？",
+    "closing": "工具迭代、安全补丁和硬件性能提升，构成了技术圈的基本盘。你目前最依赖哪个效率工具，或者最关心哪类硬件更新？欢迎在评论区分享。",
     "editor_note": "本文信息来自公开报道与开源社区，由 AI 辅助整理，细节以原文为准。",
     "theme": "装机与工具",
     "theme_key": "diy",
     "aigc": true,
-    "fact_warnings": [],
+    "fact_warnings": [
+      "第 1 条 summary：v2.6.0"
+    ],
     "compliance_notes": [],
     "review_flags": [],
     "date": "2026-12-18"
