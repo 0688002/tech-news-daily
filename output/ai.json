@@ -1,8 +1,8 @@
 {
   "kind": "freeai",
-  "date": "2026-12-20",
-  "generated_at": "2026-12-20T02:24:35",
-  "title": "免费 AI API 清单：18 个渠道、71 个免费模型",
+  "date": "2026-12-21",
+  "generated_at": "2026-12-21T02:42:42",
+  "title": "免费 AI API 清单：18 个渠道、63 个免费模型",
   "digest": "",
   "channels": {
     "国内": [
@@ -280,6 +280,23 @@
       "description": "Muse Ember 1.1 is Meta's efficient reasoning model for agent work, free for a limited time"
     },
     {
+      "id": "subq-savant-1.4-free",
+      "name": "SubQ Savant 1.4 Free",
+      "provider": "opencode",
+      "url": "https://opencode.ai/zen",
+      "source": "OpenCode",
+      "sources": [
+        "OpenCode"
+      ],
+      "context": 4194304,
+      "created": "2026-12-04",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": true,
+      "modality": "",
+      "description": "Subquadratic's long-context reasoning model that reads up to 4M tokens in one request, with tool calling, structured outputs, and image and PDF input"
+    },
+    {
       "id": "Qwen/Qwen4-35B-A3B",
       "name": "Qwen4-35B-A3B",
       "provider": "Qwen",
@@ -295,24 +312,6 @@
       "reasoning": false,
       "modality": "",
       "description": ""
-    },
-    {
-      "id": "subquadratic/subq-savant-1.4",
-      "name": "SubQ Savant 1.4",
-      "provider": "subquadratic",
-      "url": "https://vercel.com/ai-gateway/models/subquadratic/subq-savant-1.4",
-      "source": "Vercel",
-      "sources": [
-        "Vercel",
-        "OpenCode"
-      ],
-      "context": 4194304,
-      "created": "2026-12-02",
-      "is_new": false,
-      "open_weight": false,
-      "reasoning": true,
-      "modality": "",
-      "description": "SubQ Savant 1.4 is Subquadratic's long-context reasoning model. It reads up to 4,194,304 tokens in one request, always reasons before it answers, and…"
     },
     {
       "id": "recursive/flint-v1.1:free",
@@ -1044,74 +1043,6 @@
       "description": ""
     },
     {
-      "id": "ministral-14b-2512",
-      "name": "Mistral: ministral-14b-2512",
-      "provider": "mistralai",
-      "url": "https://api.airforce",
-      "source": "AirForce",
-      "sources": [
-        "AirForce"
-      ],
-      "context": 0,
-      "created": "2025-12-02",
-      "is_new": false,
-      "open_weight": false,
-      "reasoning": false,
-      "modality": "",
-      "description": "Mistral 系免费档 · mistralai"
-    },
-    {
-      "id": "ministral-3b-2512",
-      "name": "Mistral: ministral-3b-2512",
-      "provider": "mistralai",
-      "url": "https://api.airforce",
-      "source": "AirForce",
-      "sources": [
-        "AirForce"
-      ],
-      "context": 0,
-      "created": "2025-12-02",
-      "is_new": false,
-      "open_weight": false,
-      "reasoning": false,
-      "modality": "",
-      "description": "Mistral 系免费档 · mistralai"
-    },
-    {
-      "id": "ministral-8b-2512",
-      "name": "Mistral: ministral-8b-2512",
-      "provider": "mistralai",
-      "url": "https://api.airforce",
-      "source": "AirForce",
-      "sources": [
-        "AirForce"
-      ],
-      "context": 0,
-      "created": "2025-12-02",
-      "is_new": false,
-      "open_weight": false,
-      "reasoning": false,
-      "modality": "",
-      "description": "Mistral 系免费档 · mistralai"
-    },
-    {
-      "id": "mistral-large-2512",
-      "name": "Mistral: mistral-large-2512",
-      "provider": "mistralai",
-      "url": "https://api.airforce",
-      "source": "AirForce",
-      "sources": [
-        "AirForce"
-      ],
-      "context": 0,
-      "created": "2025-12-02",
-      "is_new": false,
-      "open_weight": false,
-      "reasoning": false,
-      "modality": "",
-      "description": "Mistral 系免费档 · mistralai"
-    },
-    {
       "id": "big-pickle",
       "name": "Big Pickle",
       "provider": "opencode",
@@ -1180,23 +1111,6 @@
       "description": ""
     },
     {
-      "id": "codestral-2508",
-      "name": "Mistral: codestral-2508",
-      "provider": "mistralai",
-      "url": "https://api.airforce",
-      "source": "AirForce",
-      "sources": [
-        "AirForce"
-      ],
-      "context": 0,
-      "created": "2025-07-30",
-      "is_new": false,
-      "open_weight": false,
-      "reasoning": false,
-      "modality": "",
-      "description": "Mistral 系免费档 · mistralai"
-    },
-    {
       "id": "Shanghai_AI_Laboratory/Intern-S1",
       "name": "Intern-S1",
       "provider": "Shanghai_AI_Laboratory",
@@ -1212,23 +1126,6 @@
       "reasoning": false,
       "modality": "",
       "description": ""
-    },
-    {
-      "id": "voxtral-small-2507",
-      "name": "Mistral: voxtral-small-2507",
-      "provider": "mistralai",
-      "url": "https://api.airforce",
-      "source": "AirForce",
-      "sources": [
-        "AirForce"
-      ],
-      "context": 0,
-      "created": "2025-07-15",
-      "is_new": false,
-      "open_weight": false,
-      "reasoning": false,
-      "modality": "",
-      "description": "Mistral 系免费档 · mistralai"
     },
     {
       "id": "PaddlePaddle/ERNIE-4.5-0.3B-PT",
@@ -1384,40 +1281,6 @@
       "description": ""
     },
     {
-      "id": "mistral-tiny-2407",
-      "name": "Mistral: mistral-tiny-2407",
-      "provider": "mistralai",
-      "url": "https://api.airforce",
-      "source": "AirForce",
-      "sources": [
-        "AirForce"
-      ],
-      "context": 0,
-      "created": "2024-07-18",
-      "is_new": false,
-      "open_weight": false,
-      "reasoning": false,
-      "modality": "",
-      "description": "Mistral 系免费档 · mistralai"
-    },
-    {
-      "id": "open-mistral-nemo-2407",
-      "name": "Mistral: open-mistral-nemo-2407",
-      "provider": "mistralai",
-      "url": "https://api.airforce",
-      "source": "AirForce",
-      "sources": [
-        "AirForce"
-      ],
-      "context": 0,
-      "created": "2024-07-18",
-      "is_new": false,
-      "open_weight": false,
-      "reasoning": false,
-      "modality": "",
-      "description": "Mistral 系免费档 · mistralai"
-    },
-    {
       "id": "openai-fast",
       "name": "openai-fast",
       "provider": "pollinations",
@@ -1436,14 +1299,14 @@
     }
   ],
   "free_models": {
-    "fetched_at": "2026-12-20T02:24:26+00:00",
-    "total": 2358,
-    "free": 71,
+    "fetched_at": "2026-12-21T02:42:29+00:00",
+    "total": 2320,
+    "free": 63,
     "new": 3,
-    "raw": 89,
+    "raw": 80,
     "sources": {
       "OpenRouter": {
-        "total": 479,
+        "total": 480,
         "free": 12,
         "new": 2
       },
@@ -1454,22 +1317,22 @@
       },
       "Vercel": {
         "total": 549,
-        "free": 6,
+        "free": 5,
         "new": 0
       },
       "Kilo": {
-        "total": 474,
+        "total": 475,
         "free": 11,
         "new": 2
       },
       "OpenCode": {
-        "total": 137,
+        "total": 144,
         "free": 10,
         "new": 1
       },
       "AirForce": {
-        "total": 675,
-        "free": 8,
+        "total": 628,
+        "free": 0,
         "new": 0
       },
       "Pollinations": {
@@ -1550,6 +1413,23 @@
         "description": "Muse Ember 1.1 is Meta's efficient reasoning model for agent work, free for a limited time"
       },
       {
+        "id": "subq-savant-1.4-free",
+        "name": "SubQ Savant 1.4 Free",
+        "provider": "opencode",
+        "url": "https://opencode.ai/zen",
+        "source": "OpenCode",
+        "sources": [
+          "OpenCode"
+        ],
+        "context": 4194304,
+        "created": "2026-12-04",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": true,
+        "modality": "",
+        "description": "Subquadratic's long-context reasoning model that reads up to 4M tokens in one request, with tool calling, structured outputs, and image and PDF input"
+      },
+      {
         "id": "Qwen/Qwen4-35B-A3B",
         "name": "Qwen4-35B-A3B",
         "provider": "Qwen",
@@ -1565,24 +1445,6 @@
         "reasoning": false,
         "modality": "",
         "description": ""
-      },
-      {
-        "id": "subquadratic/subq-savant-1.4",
-        "name": "SubQ Savant 1.4",
-        "provider": "subquadratic",
-        "url": "https://vercel.com/ai-gateway/models/subquadratic/subq-savant-1.4",
-        "source": "Vercel",
-        "sources": [
-          "Vercel",
-          "OpenCode"
-        ],
-        "context": 4194304,
-        "created": "2026-12-02",
-        "is_new": false,
-        "open_weight": false,
-        "reasoning": true,
-        "modality": "",
-        "description": "SubQ Savant 1.4 is Subquadratic's long-context reasoning model. It reads up to 4,194,304 tokens in one request, always reasons before it answers, and…"
       },
       {
         "id": "recursive/flint-v1.1:free",
@@ -2314,74 +2176,6 @@
         "description": ""
       },
       {
-        "id": "ministral-14b-2512",
-        "name": "Mistral: ministral-14b-2512",
-        "provider": "mistralai",
-        "url": "https://api.airforce",
-        "source": "AirForce",
-        "sources": [
-          "AirForce"
-        ],
-        "context": 0,
-        "created": "2025-12-02",
-        "is_new": false,
-        "open_weight": false,
-        "reasoning": false,
-        "modality": "",
-        "description": "Mistral 系免费档 · mistralai"
-      },
-      {
-        "id": "ministral-3b-2512",
-        "name": "Mistral: ministral-3b-2512",
-        "provider": "mistralai",
-        "url": "https://api.airforce",
-        "source": "AirForce",
-        "sources": [
-          "AirForce"
-        ],
-        "context": 0,
-        "created": "2025-12-02",
-        "is_new": false,
-        "open_weight": false,
-        "reasoning": false,
-        "modality": "",
-        "description": "Mistral 系免费档 · mistralai"
-      },
-      {
-        "id": "ministral-8b-2512",
-        "name": "Mistral: ministral-8b-2512",
-        "provider": "mistralai",
-        "url": "https://api.airforce",
-        "source": "AirForce",
-        "sources": [
-          "AirForce"
-        ],
-        "context": 0,
-        "created": "2025-12-02",
-        "is_new": false,
-        "open_weight": false,
-        "reasoning": false,
-        "modality": "",
-        "description": "Mistral 系免费档 · mistralai"
-      },
-      {
-        "id": "mistral-large-2512",
-        "name": "Mistral: mistral-large-2512",
-        "provider": "mistralai",
-        "url": "https://api.airforce",
-        "source": "AirForce",
-        "sources": [
-          "AirForce"
-        ],
-        "context": 0,
-        "created": "2025-12-02",
-        "is_new": false,
-        "open_weight": false,
-        "reasoning": false,
-        "modality": "",
-        "description": "Mistral 系免费档 · mistralai"
-      },
-      {
         "id": "big-pickle",
         "name": "Big Pickle",
         "provider": "opencode",
@@ -2450,23 +2244,6 @@
         "description": ""
       },
       {
-        "id": "codestral-2508",
-        "name": "Mistral: codestral-2508",
-        "provider": "mistralai",
-        "url": "https://api.airforce",
-        "source": "AirForce",
-        "sources": [
-          "AirForce"
-        ],
-        "context": 0,
-        "created": "2025-07-30",
-        "is_new": false,
-        "open_weight": false,
-        "reasoning": false,
-        "modality": "",
-        "description": "Mistral 系免费档 · mistralai"
-      },
-      {
         "id": "Shanghai_AI_Laboratory/Intern-S1",
         "name": "Intern-S1",
         "provider": "Shanghai_AI_Laboratory",
@@ -2482,23 +2259,6 @@
         "reasoning": false,
         "modality": "",
         "description": ""
-      },
-      {
-        "id": "voxtral-small-2507",
-        "name": "Mistral: voxtral-small-2507",
-        "provider": "mistralai",
-        "url": "https://api.airforce",
-        "source": "AirForce",
-        "sources": [
-          "AirForce"
-        ],
-        "context": 0,
-        "created": "2025-07-15",
-        "is_new": false,
-        "open_weight": false,
-        "reasoning": false,
-        "modality": "",
-        "description": "Mistral 系免费档 · mistralai"
       },
       {
         "id": "PaddlePaddle/ERNIE-4.5-0.3B-PT",
@@ -2654,40 +2414,6 @@
         "description": ""
       },
       {
-        "id": "mistral-tiny-2407",
-        "name": "Mistral: mistral-tiny-2407",
-        "provider": "mistralai",
-        "url": "https://api.airforce",
-        "source": "AirForce",
-        "sources": [
-          "AirForce"
-        ],
-        "context": 0,
-        "created": "2024-07-18",
-        "is_new": false,
-        "open_weight": false,
-        "reasoning": false,
-        "modality": "",
-        "description": "Mistral 系免费档 · mistralai"
-      },
-      {
-        "id": "open-mistral-nemo-2407",
-        "name": "Mistral: open-mistral-nemo-2407",
-        "provider": "mistralai",
-        "url": "https://api.airforce",
-        "source": "AirForce",
-        "sources": [
-          "AirForce"
-        ],
-        "context": 0,
-        "created": "2024-07-18",
-        "is_new": false,
-        "open_weight": false,
-        "reasoning": false,
-        "modality": "",
-        "description": "Mistral 系免费档 · mistralai"
-      },
-      {
         "id": "openai-fast",
         "name": "openai-fast",
         "provider": "pollinations",
@@ -2738,7 +2464,40 @@
         "created": "2026-12-14"
       }
     ],
-    "removed": [],
+    "removed": [
+      {
+        "id": "ministral-14b-2512",
+        "name": "Mistral: ministral-14b-2512"
+      },
+      {
+        "id": "ministral-3b-2512",
+        "name": "Mistral: ministral-3b-2512"
+      },
+      {
+        "id": "ministral-8b-2512",
+        "name": "Mistral: ministral-8b-2512"
+      },
+      {
+        "id": "mistral-large-2512",
+        "name": "Mistral: mistral-large-2512"
+      },
+      {
+        "id": "codestral-2508",
+        "name": "Mistral: codestral-2508"
+      },
+      {
+        "id": "voxtral-small-2507",
+        "name": "Mistral: voxtral-small-2507"
+      },
+      {
+        "id": "mistral-tiny-2407",
+        "name": "Mistral: mistral-tiny-2407"
+      },
+      {
+        "id": "open-mistral-nemo-2407",
+        "name": "Mistral: open-mistral-nemo-2407"
+      }
+    ],
     "domestic": {
       "added": [],
       "removed": []
@@ -2747,7 +2506,7 @@
   "sources": {
     "model_sources": {
       "OpenRouter": {
-        "total": 479,
+        "total": 480,
         "free": 12,
         "new": 2
       },
@@ -2758,22 +2517,22 @@
       },
       "Vercel": {
         "total": 549,
-        "free": 6,
+        "free": 5,
         "new": 0
       },
       "Kilo": {
-        "total": 474,
+        "total": 475,
         "free": 11,
         "new": 2
       },
       "OpenCode": {
-        "total": 137,
+        "total": 144,
         "free": 10,
         "new": 1
       },
       "AirForce": {
-        "total": 675,
-        "free": 8,
+        "total": 628,
+        "free": 0,
         "new": 0
       },
       "Pollinations": {
@@ -2782,12 +2541,19 @@
         "new": 0
       }
     },
-    "model_total": 2358,
-    "model_merged": 71,
-    "model_raw": 89,
+    "model_total": 2320,
+    "model_merged": 63,
+    "model_raw": 80,
     "free_channels": 18
   },
   "history": [
+    {
+      "date": "2026-12-21",
+      "title": "免费 AI API 清单：18 个渠道、63 个免费模型",
+      "channels": 18,
+      "models": 63,
+      "new_models": 3
+    },
     {
       "date": "2026-12-20",
       "title": "免费 AI API 清单：18 个渠道、71 个免费模型",

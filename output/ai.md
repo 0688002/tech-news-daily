@@ -1,8 +1,8 @@
-![免费 AI API 清单：18 个渠道、71 个免费模型](ai-cover.png)
+![免费 AI API 清单：18 个渠道、63 个免费模型](ai-cover.png)
 
-# 免费 AI API 清单：18 个渠道、71 个免费模型
+# 免费 AI API 清单：18 个渠道、63 个免费模型
 
-`2026-12-20`　·　免费渠道 18 家　·　免费模型 71 个　·　以官网为准
+`2026-12-21`　·　免费渠道 18 家　·　免费模型 63 个　·　以官网为准
 
 ## 免费渠道 · 国内（5 家）
 
@@ -34,7 +34,7 @@
 
 ## 免费模型（按上架时间排序）
 
-> 相比上期新增 3 个：Prime Intellect: INTELLECT-4 (free)、ScaleDown: Toolcall Fast (free)、DeepSeek-V4.1-Flash-1214
+> 相比上期新增 3 个：Prime Intellect: INTELLECT-4 (free)、ScaleDown: Toolcall Fast (free)、DeepSeek-V4.1-Flash-1214；下架 / 转收费 8 个：Mistral: ministral-14b-2512、Mistral: ministral-3b-2512、Mistral: ministral-8b-2512、Mistral: mistral-large-2512、Mistral: codestral-2508、Mistral: voxtral-small-2507、Mistral: mistral-tiny-2407、Mistral: open-mistral-nemo-2407
 
 | 模型 | 上架 | 来源 | 上下文 | 备注 |
 | --- | --- | --- | --- | --- |
@@ -42,11 +42,11 @@
 | [scaledown/toolcall-fast:free](https://openrouter.ai/scaledown/toolcall-fast:free) | 2026-12-15 | OpenRouter / Kilo | 100K | 新增 |
 | [deepseek-ai/DeepSeek-V4.1-Flash-1214](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214) | 2026-12-14 | 魔搭 | — | 新增 |
 | [muse-ember-1.1-free](https://opencode.ai/zen) | 2026-12-08 | OpenCode | 1M | 推理 |
+| [subq-savant-1.4-free](https://opencode.ai/zen) | 2026-12-04 | OpenCode | 4.2M | 推理 |
 | [Qwen/Qwen4-35B-A3B](https://modelscope.cn/models/Qwen/Qwen4-35B-A3B) | 2026-12-03 | 魔搭 | — | — |
-| [subquadratic/subq-savant-1.4](https://vercel.com/ai-gateway/models/subquadratic/subq-savant-1.4) | 2026-12-02 | Vercel / OpenCode | 4.2M | 推理 |
 | [recursive/flint-v1.1:free](https://openrouter.ai/recursive/flint-v1.1:free) | 2026-12-02 | OpenRouter / Vercel / Kilo / OpenCode | 262K | 开源权重、推理 |
 | [reflection/beam-contributor](https://vercel.com/ai-gateway/models/reflection/beam-contributor) | 2026-12-01 | Vercel | 1M | 开源权重、推理 |
 | [scaledown/toolcall:free](https://openrouter.ai/scaledown/toolcall:free) | 2026-12-01 | OpenRouter / Vercel / Kilo | 1M | — |
 | [XingChen-AGI/Xing4.1-Preview](https://modelscope.cn/models/XingChen-AGI/Xing4.1-Preview) | 2026-11-22 | 魔搭 | — | — |
 
-其余 61 个见 ai.json。
+其余 53 个见 ai.json。
