@@ -1,8 +1,8 @@
 {
   "kind": "freeai",
   "date": "2026-12-22",
-  "generated_at": "2026-12-22T15:43:48",
-  "title": "免费 AI 模型日报：3 个近期大参数模型",
+  "generated_at": "2026-12-22T15:48:25",
+  "title": "免费 AI 模型日报：10 个近期大参数模型",
   "digest": "",
   "channels": {
     "国内": [
@@ -1417,11 +1417,224 @@
         }
       ],
       "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "moonshotai/Kimi-K3.1-Pro",
+      "name": "Kimi-K3.1-Pro",
+      "provider": "moonshotai",
+      "url": "https://modelscope.cn/models/moonshotai/Kimi-K3.1-Pro",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-11-04",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "name": "DeepSeek-V4.1-Flash-1017",
+      "provider": "deepseek-ai",
+      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-10-17",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "nvidia/nemotron-3.5-super-vl:free",
+      "name": "NVIDIA: Nemotron 3.5 Super VL (free)",
+      "provider": "nvidia",
+      "url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free",
+      "source": "OpenRouter",
+      "sources": [
+        "OpenRouter",
+        "Kilo",
+        "OpenCode"
+      ],
+      "context": 1048576,
+      "created": "2026-10-15",
+      "is_new": false,
+      "open_weight": true,
+      "reasoning": true,
+      "modality": "text+image+video->text",
+      "description": "NVIDIA Nemotron 3.5 Super VL is an open multimodal mixture-of-experts model from NVIDIA, with 12B active parameters out of 120B total. It takes text…",
+      "quotas": [
+        {
+          "source": "OpenRouter",
+          "platform": "OpenRouter",
+          "kind": "免费层（限速）",
+          "quota": "免费模型 20 次/分；累计充值 <$10 时 50 次/天，≥$10 时 1000 次/天",
+          "quota_source": "https://openrouter.ai/docs/api-reference/limits"
+        },
+        {
+          "source": "Kilo",
+          "platform": "Kilo Code Gateway",
+          "kind": "免费层（限速）",
+          "quota": "isFree 模型限速免费，具体数值以平台为准",
+          "quota_source": "https://kilocode.ai"
+        },
+        {
+          "source": "OpenCode",
+          "platform": "OpenCode Zen",
+          "kind": "免费层（限速）",
+          "quota": "free 档模型限速免费；免费对话模型需在 OpenCode 客户端内调用",
+          "quota_source": "https://opencode.ai/docs/zen/"
+        }
+      ],
+      "quota": "OpenRouter：免费模型 20 次/分；累计充值 <$10 时 50 次/天，≥$10 时 1000 次/天；Kilo Code Gateway：isFree 模型限速免费，具体数值以平台为准；OpenCode Zen：free 档模型限速免费；免费对话模型需在 OpenCode 客户端内调用"
+    },
+    {
+      "id": "stepfun-ai/Step-5-Preview",
+      "name": "Step-5-Preview",
+      "provider": "stepfun-ai",
+      "url": "https://modelscope.cn/models/stepfun-ai/Step-5-Preview",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-09-20",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "name": "DeepSeek-V4.1-Flash",
+      "provider": "deepseek-ai",
+      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash",
+      "source": "魔搭",
+      "sources": [
+        "魔搭",
+        "OpenCode"
+      ],
+      "context": 200000,
+      "created": "2026-09-10",
+      "is_new": false,
+      "open_weight": true,
+      "reasoning": true,
+      "modality": "",
+      "description": "December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        },
+        {
+          "source": "OpenCode",
+          "platform": "OpenCode Zen",
+          "kind": "免费层（限速）",
+          "quota": "free 档模型限速免费；免费对话模型需在 OpenCode 客户端内调用",
+          "quota_source": "https://opencode.ai/docs/zen/"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页；OpenCode Zen：free 档模型限速免费；免费对话模型需在 OpenCode 客户端内调用"
+    },
+    {
+      "id": "nex-agi/Nex-N2.5-Pro",
+      "name": "Nex-N2.5-Pro",
+      "provider": "nex-agi",
+      "url": "https://modelscope.cn/models/nex-agi/Nex-N2.5-Pro",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-09-08",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "Qwen/Qwen3.8-Flash-Next",
+      "name": "Qwen3.8-Flash-Next",
+      "provider": "Qwen",
+      "url": "https://modelscope.cn/models/Qwen/Qwen3.8-Flash-Next",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-08-24",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
     }
   ],
   "free_models": {
-    "fetched_at": "2026-12-22T07:43:43+00:00",
-    "total": 2385,
+    "fetched_at": "2026-12-22T07:48:21+00:00",
+    "total": 2387,
     "free": 36,
     "new": 0,
     "raw": 81,
@@ -1442,7 +1655,7 @@
         "new": 0
       },
       "Kilo": {
-        "total": 478,
+        "total": 480,
         "free": 5,
         "new": 0
       },
@@ -2114,7 +2327,7 @@
         "new": 0
       },
       "Kilo": {
-        "total": 478,
+        "total": 480,
         "free": 5,
         "new": 0
       },
@@ -2134,14 +2347,14 @@
         "new": 0
       }
     },
-    "model_total": 2385,
+    "model_total": 2387,
     "model_merged": 36,
     "model_raw": 81
   },
   "history": [
     {
       "date": "2026-12-22",
-      "title": "免费 AI 模型日报：3 个近期大参数模型",
+      "title": "免费 AI 模型日报：10 个近期大参数模型",
       "channels": 16,
       "models": 36,
       "new_models": 0

@@ -52,8 +52,8 @@ _NON_TEXT_RE = re.compile(
 # 总参数下限：低于这个量级的模型能力有限，不如直接用大模型
 MIN_TOTAL_PARAMS_B = 20.0
 
-# 页面「近期大参数模型」的展示门槛：最近多少天内上架 + 至少多大参数
-FEATURED_DAYS = 30
+# 页面「近期大参数模型」的展示门槛：至少多大参数 + 最多展示几个（按上架时间取最新的）
+MAX_FEATURED = 10
 LARGE_PARAMS_B = 100.0
 
 # 名字里的总参数，如 35B / 1.7b / 550B；前面带 A 的是激活参数（A3B、A10B），不算总参数
@@ -139,15 +139,11 @@ def is_large_model(model_id: str) -> bool:
     return params is None or params >= LARGE_PARAMS_B
 
 
-def featured_models(models: list[dict], days: int = FEATURED_DAYS) -> list[dict]:
-    """页面只展示最近上架的大参数模型；完整清单仍保留在 ai.json。"""
-    cutoff = _cutoff_date(datetime.now(timezone.utc), days)
-    rows = [
-        model
-        for model in models
-        if str(model.get("created") or "") >= cutoff and is_large_model(str(model.get("id") or ""))
-    ]
-    return rows or list(models[:10])
+def featured_models(models: list[dict], limit: int = MAX_FEATURED) -> list[dict]:
+    """页面只展示最新上架的大参数模型；完整清单仍保留在 ai.json。"""
+    rows = [model for model in models if is_large_model(str(model.get("id") or ""))]
+    rows.sort(key=lambda model: str(model.get("created") or ""), reverse=True)
+    return (rows or list(models))[:limit]
 
 
 def _finish_pool(result: dict, source: str, total: int, items: list[dict], new_days: int) -> dict:

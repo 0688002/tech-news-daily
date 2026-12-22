@@ -111,7 +111,7 @@ Windows 双击 `run-ai.bat`；Actions 是 `.github/workflows/daily-ai.yml`，北
 
    只留「今天就能免费调、且值得推荐」的通用对话模型：总参数低于 20B、名字带 mini / lite / nano / tiny / small 的小档位（`MiniMax` 是品牌名不算，ID 里写明参数够大的以参数为准）、基座续写 / 文本转 SQL / 意图分类 / 评测打分等专用模型、以及看不出出处的匿名代号模型都会筛掉。筛选在 `wn/freeai.py` 的 `must_drop()` 里统一收口。
 
-   合并后按**上架时间**由新到旧排列：页面「近期大参数模型」只展示最近 30 天且参数 ≥ 100B 的模型（ID 里未标参数的按大模型处理），完整清单见 `ai.json`。时间来源：OpenRouter / Kilo 取接口 `created`，魔搭优先取模型 ID 末尾的 MMDD 版本日期（如 `DeepSeek-V4.1-Flash-1214` → 2026-12-14），再取模型页创建时间（`/api/v1/models/{id}` 的 `CreatedTime`），接口 `created` 仅作回退，Vercel 取 `released`，OpenCode 取 `release_date`，AirForce 取官方发布日期（接口 `created` 为请求时间，不可用），Pollinations 接口未提供日期则标「—」；同一模型多来源时取最早日期。标注来源、上架时间、上下文、开源权重、推理、新增；并与上一期 `ai.json` 对比，标出「新增」「下架 / 转收费」。
+   合并后按**上架时间**由新到旧排列：页面「近期大参数模型」只展示最新 10 个且参数 ≥ 100B 的模型（ID 里未标参数的按大模型处理），完整清单见 `ai.json`。时间来源：OpenRouter / Kilo 取接口 `created`，魔搭优先取模型 ID 末尾的 MMDD 版本日期（如 `DeepSeek-V4.1-Flash-1214` → 2026-12-14），再取模型页创建时间（`/api/v1/models/{id}` 的 `CreatedTime`），接口 `created` 仅作回退，Vercel 取 `released`，OpenCode 取 `release_date`，AirForce 取官方发布日期（接口 `created` 为请求时间，不可用），Pollinations 接口未提供日期则标「—」；同一模型多来源时取最早日期。标注来源、上架时间、上下文、开源权重、推理、新增；并与上一期 `ai.json` 对比，标出「新增」「下架 / 转收费」。
 
 所有额度、限速与条款以各平台官网控制台为准。
 

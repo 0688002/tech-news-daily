@@ -8,7 +8,7 @@ from __future__ import annotations
 import html
 from datetime import datetime, timedelta, timezone
 
-from .freeai import FEATURED_DAYS
+from .freeai import MAX_FEATURED
 
 PAGE_BG = "#f1f3f6"
 PAPER = "#ffffff"
@@ -91,7 +91,7 @@ def _stats_html(payload: dict) -> str:
         (
             "近期推荐",
             str(len(featured)),
-            f"最近 {FEATURED_DAYS} 天 · 大参数模型",
+            f"最新 {MAX_FEATURED} 个大参数模型",
         ),
         (
             "全部免费模型",
@@ -199,7 +199,7 @@ def _pool_html(pool: dict, diff: dict, models: list[dict], total_count: int = 0)
 <section style="margin:0 0 4px;">
   <div style="margin:0 0 2px;">
     <p style="margin:0;font-size:12px;font-weight:700;letter-spacing:1.5px;color:{INK};">近期大参数模型</p>
-    <p style="margin:3px 0 0;font-size:11px;line-height:1.7;color:{FAINT};">最近 {FEATURED_DAYS} 天 · {len(models)} 个 · 完整 {total} 个免费模型见 ai.json</p>
+    <p style="margin:3px 0 0;font-size:11px;line-height:1.7;color:{FAINT};">最新 {len(models)} 个 · 完整 {total} 个免费模型见 ai.json</p>
   </div>
   {diff_line}
   {cards}
@@ -273,7 +273,7 @@ def build_markdown(payload: dict, date_str: str, generated_at: str, cover_path: 
         diff = payload.get("pool_diff") or {}
         lines.extend(
             [
-                f"## 近期大参数模型（最近 {FEATURED_DAYS} 天 · {len(featured)} 个）",
+                f"## 近期大参数模型（最新 {len(featured)} 个）",
                 "",
             ]
         )
