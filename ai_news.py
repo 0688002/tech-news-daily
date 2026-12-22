@@ -1,7 +1,7 @@
-"""入口：免费 AI API 清单 → output/ai.html / ai.md / ai.json。
+"""入口：免费 AI 模型日报 → output/ai.html / ai.md / ai.json。
 
-列出免费渠道与实时免费模型（多来源合并、按上架时间由新到旧排列），
-不调用任何大模型，数据全部来自公开接口与人工维护的渠道清单。
+只列实时免费模型（多来源合并、按上架时间由新到旧），每个模型直接标注所在平台的免费额度；
+不调用任何大模型，数据全部来自公开接口与人工维护的额度表。
 
 用法：
     python ai_news.py                 # 生成最新一期
@@ -22,7 +22,7 @@ from wn.config import OUTPUT_DIR
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="免费 AI API 清单：免费渠道 / 实时免费模型（按上架时间排序）")
+    parser = argparse.ArgumentParser(description="免费 AI 模型日报：实时免费模型 + 所在平台免费额度")
     parser.add_argument("--date", default="", help="日期 YYYY-MM-DD，默认今天（东八区）")
     return parser.parse_args()
 
@@ -62,7 +62,7 @@ def main() -> int:
     model_sources = pool.get("sources") or {}
     active_sources = sum(1 for info in model_sources.values() if (info or {}).get("free"))
 
-    title = f"免费 AI API 清单：{total_channels} 个渠道、{len(models)} 个免费模型"
+    title = f"免费 AI 模型日报：{len(featured)} 个近期大参数模型"
     digest = ""
     history = freeai.history_entry(date_str, title, channels, models, prev)
 
@@ -109,8 +109,8 @@ def main() -> int:
     log(f"HTML: {OUTPUT_DIR / 'ai.html'}（{len(html_text.encode('utf-8')) / 1024:.0f} KB）")
     log(f"标题: {title}")
     log(
-        f"免费渠道 {total_channels} 家；免费模型 {len(models)} 个（新增 {pool.get('new', 0)}，"
-        f"合并来源 {active_sources} 个）"
+        f"近期大参数模型 {len(featured)} 个；全部免费模型 {len(models)} 个（新增 {pool.get('new', 0)}，"
+        f"合并来源 {active_sources} 个，渠道 {total_channels} 家）"
     )
     return 0
 

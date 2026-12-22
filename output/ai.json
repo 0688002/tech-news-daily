@@ -1,8 +1,8 @@
 {
   "kind": "freeai",
   "date": "2026-12-22",
-  "generated_at": "2026-12-22T15:26:35",
-  "title": "免费 AI API 清单：16 个渠道、36 个免费模型",
+  "generated_at": "2026-12-22T15:43:48",
+  "title": "免费 AI 模型日报：3 个近期大参数模型",
   "digest": "",
   "channels": {
     "国内": [
@@ -1420,7 +1420,7 @@
     }
   ],
   "free_models": {
-    "fetched_at": "2026-12-22T07:26:30+00:00",
+    "fetched_at": "2026-12-22T07:43:43+00:00",
     "total": 2385,
     "free": 36,
     "new": 0,
@@ -2141,7 +2141,7 @@
   "history": [
     {
       "date": "2026-12-22",
-      "title": "免费 AI API 清单：16 个渠道、36 个免费模型",
+      "title": "免费 AI 模型日报：3 个近期大参数模型",
       "channels": 16,
       "models": 36,
       "new_models": 0
