@@ -99,7 +99,8 @@ Windows 双击 `run-ai.bat`；Actions 是 `.github/workflows/daily-ai.yml`，北
 
 每期两块：
 
-1. **免费渠道**（自动发现，按国内 / 海外分组）：不写死渠道名单。以 LiteLLM 维护的全量模型价格表为主干，凡是平台下有输入、输出成本均为 0 的对话模型，就把这个平台认定为当期的一条免费渠道；国内平台基本不进这张表，由 `wn/freeai_discover.py` 里的 `CURATED_CHANNELS` 清单兜底，加新渠道只往那里追加一条即可。本地运行时（Ollama 等）、云厂商专属部署（Bedrock / SageMaker / Vertex 等）、付费产品内嵌模型、受监管地区服务、只转发别家模型的编排层会被排除。价格表 12 小时缓存一份到 `.cache/litellm_prices.json`，拉不到就沿用旧缓存；直连失败会依次尝试本地代理。每家一行写清「免费方式 + 免费模型 + 免费量 + 控制台入口」，和上一期 `ai.json` 对比标出本期新出现的渠道。
+1. **免费渠道**（自动发现，按国内 / 海外分组）：不写死渠道名单。以 LiteLLM 维护的全量模型价格表为主干，凡是平台下有输入、输出成本均为 0 的对话模型，就把这个平台认定为当期的一条免费渠道；国内平台基本不进这张表，由 `wn/freeai_discover.py` 里的 `CURATED_CHANNELS` 清单兜底，加新渠道只往那里追加一条即可。本地运行时（Ollama 等）、云厂商专属部署（Bedrock / SageMaker / Vertex 等）、付费产品内嵌模型、受监管地区服务、只转发别家模型的编排层会被排除。价格表 12 小时缓存一份到 `.cache/litellm_prices.json`，拉不到就沿用旧缓存；直连失败会依次尝试本地代理。此外模型池的实际来源平台（OpenRouter、魔搭、Vercel、Kilo、OpenCode、AirForce、Pollinations）也会合并进渠道表。每家一行写清「免费方式 + 免费模型 + 免费额度 + 控制台入口」，额度旁附官方出处与核对日期；和上一期 `ai.json` 对比标出本期新出现的渠道。
+   额度数字没有统一接口可查，登记在 `wn/freeai_quota.py`：每条带官方文档链接和核对日期（OpenRouter、Vercel、Cohere、OpenCode 等已核对），未登记的平台显示「限速免费，具体额度以控制台为准」，不编造数字。核对日期更新时改 `QUOTA_CHECKED` 并复查对应条目。
 2. **免费模型（实时接口）**：并发拉 7 个公开模型列表，筛出免费文本模型后按规范化模型名跨来源合并去重，统一展示：
    - OpenRouter（`https://openrouter.ai/api/v1/models`，prompt / completion 为 0）
    - 魔搭 ModelScope 免费推理 API（`https://api-inference.modelscope.cn/v1/models`，实名注册即可调用）

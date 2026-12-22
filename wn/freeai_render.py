@@ -29,7 +29,7 @@ FONT = (
 MONO = "'SF Mono',Menlo,Consolas,'Courier New',monospace"
 CST = timezone(timedelta(hours=8))
 
-MAX_MODEL_ROWS = 10
+MAX_MODEL_ROWS = 60
 
 
 def esc(text: str | None) -> str:
@@ -181,6 +181,13 @@ def _channels_html(channels: dict[str, list[dict]]) -> str:
                 if ch.get("api_base")
                 else ""
             )
+            quota_src = ch.get("quota_source") or ""
+            quota_src_bit = (
+                f'　·　额度来源 <a href="{esc(quota_src)}" style="color:{FAINT};text-decoration:none;border-bottom:1px solid {HAIR};">官方说明</a>'
+                f'（{esc(ch.get("quota_checked") or "")} 核对）'
+                if quota_src
+                else ""
+            )
             rows.append(
                 f'<div style="padding:11px 0;border-top:1px solid {HAIR};">'
                 f'<p style="margin:0;font-size:14px;line-height:1.8;color:{INK};">'
@@ -189,12 +196,12 @@ def _channels_html(channels: dict[str, list[dict]]) -> str:
                 f"{new_badge}</p>"
                 f'<p style="margin:3px 0 0;font-size:12px;line-height:1.85;color:{BODY};">'
                 f'<span style="color:{MUTED};">免费模型</span>　{esc(ch.get("models", ""))}</p>'
-                f'<p style="margin:1px 0 0;font-size:12px;line-height:1.85;color:{BODY};">'
-                f'<span style="color:{MUTED};">免费量</span>　{esc(ch.get("quota", ""))}</p>'
+                f'<p style="margin:1px 0 0;font-size:12px;line-height:1.85;color:{INK};">'
+                f'<span style="color:{MUTED};">免费额度</span>　{esc(ch.get("quota", ""))}</p>'
                 f'<p style="margin:2px 0 0;font-size:11px;line-height:1.8;color:{FAINT};">'
                 f'{api_bit}'
                 f'入口 <a href="{esc(ch.get("console", ""))}" style="color:{MUTED};text-decoration:none;border-bottom:1px solid {HAIR};">{esc(ch.get("console", ""))}</a>'
-                f"{note}</p></div>"
+                f"{quota_src_bit}{note}</p></div>"
             )
         blocks.append(
             f'<p style="margin:16px 0 2px;font-size:12px;font-weight:700;letter-spacing:1px;color:{LEAD};">'
@@ -205,9 +212,30 @@ def _channels_html(channels: dict[str, list[dict]]) -> str:
         return ""
     return f"""
 <section style="margin:22px 0 0;padding:18px 16px 12px;background:{PAPER};border:1px solid {HAIR};border-radius:14px;">
-  {_section_head("免费渠道", "免费方式 · 免费模型 · 免费量")}
+  {_section_head("免费渠道", "免费方式 · 免费模型 · 免费额度")}
   {''.join(blocks)}
 </section>"""
+
+
+def _model_quota_html(model: dict) -> str:
+    """模型所在平台的免费额度：一行说清在哪用、能用多少。"""
+    quotas = model.get("quotas") or []
+    if not quotas:
+        return ""
+    bits = []
+    for quota in quotas:
+        source = quota.get("quota_source") or ""
+        label = esc(quota.get("platform", ""))
+        if source:
+            label = (
+                f'<a href="{esc(source)}" style="color:{ACCENT};text-decoration:none;'
+                f'border-bottom:1px solid {ACCENT_SOFT};">{label}</a>'
+            )
+        bits.append(f'{label}　{esc(quota.get("quota", ""))}')
+    return (
+        f'<p style="margin:2px 0 0;font-size:12px;line-height:1.8;color:{LEAD};">'
+        f'<span style="color:{MUTED};">免费额度</span>　' + "　｜　".join(bits) + "</p>"
+    )
 
 
 def _pool_html(pool: dict, diff: dict, models: list[dict]) -> str:
@@ -223,6 +251,7 @@ def _pool_html(pool: dict, diff: dict, models: list[dict]) -> str:
             f'<div>{_date_badge(str(model.get("created") or ""))}'
             f'<a href="{esc(model.get("url", ""))}" style="margin-left:8px;font-size:13px;font-weight:600;line-height:1.7;color:{INK};text-decoration:none;font-family:{MONO};">{esc(model.get("id", ""))}</a>{badge}</div>'
             f'<p style="margin:3px 0 0;font-size:12px;line-height:1.8;color:{MUTED};">{esc(meta)}</p>'
+            f"{_model_quota_html(model)}"
             f"</div>"
         )
     if len(models) > MAX_MODEL_ROWS:
@@ -245,7 +274,7 @@ def _pool_html(pool: dict, diff: dict, models: list[dict]) -> str:
 
     return f"""
 <section style="margin:22px 0 0;padding:18px 16px 12px;background:{PAPER};border:1px solid {HAIR};border-radius:14px;">
-  {_section_head("免费模型", "按上架时间由新到旧")}
+  {_section_head("今日可用模型", f"共 {len(models)} 个 · 每个模型标注所在平台免费额度")}
   {diff_line}
   <div style="margin:8px 0 0;">{''.join(rows)}</div>
 </section>"""
@@ -329,7 +358,7 @@ def build_markdown(payload: dict, date_str: str, generated_at: str, cover_path: 
             [
                 f"## 免费渠道 · {region}（{len(rows_data)} 家）",
                 "",
-                "| 平台 | 免费方式 | 免费模型 | 免费量 | API / 入口 |",
+                "| 平台 | 免费方式 | 免费模型 | 免费额度 | API / 入口 |",
                 "| --- | --- | --- | --- | --- |",
             ]
         )
@@ -350,7 +379,7 @@ def build_markdown(payload: dict, date_str: str, generated_at: str, cover_path: 
         diff = payload.get("pool_diff") or {}
         lines.extend(
             [
-                "## 免费模型（按上架时间排序）",
+                f"## 今日可用模型（{len(models)} 个）",
                 "",
             ]
         )
@@ -364,8 +393,8 @@ def build_markdown(payload: dict, date_str: str, generated_at: str, cover_path: 
 
         lines.extend(
             [
-                "| 模型 | 上架 | 来源 | 上下文 | 备注 |",
-                "| --- | --- | --- | --- | --- |",
+                "| 模型 | 上架 | 来源 | 上下文 | 免费额度 | 备注 |",
+                "| --- | --- | --- | --- | --- | --- |",
             ]
         )
         for model in models[:MAX_MODEL_ROWS]:
@@ -379,10 +408,14 @@ def build_markdown(payload: dict, date_str: str, generated_at: str, cover_path: 
             if model.get("modality") and model.get("modality") != "text->text":
                 notes.append(str(model["modality"]))
             sources = model.get("sources") or ([model.get("source")] if model.get("source") else [])
+            quota_text = "；".join(
+                f"{_md_cell(q.get('platform'))}：{_md_cell(q.get('quota'))}"
+                for q in (model.get("quotas") or [])
+            )
             lines.append(
                 f"| [{_md_cell(model.get('id'))}]({model.get('url', '')}) | {_md_cell(model.get('created')) or '—'} | "
                 f"{_md_cell(' / '.join(str(s) for s in sources))} | "
-                f"{_ctx(model.get('context'))} | {'、'.join(notes) or '—'} |"
+                f"{_ctx(model.get('context'))} | {quota_text or '—'} | {'、'.join(notes) or '—'} |"
             )
         if len(models) > MAX_MODEL_ROWS:
             lines.extend(["", f"其余 {len(models) - MAX_MODEL_ROWS} 个见 ai.json。"])

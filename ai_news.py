@@ -49,14 +49,14 @@ def main() -> int:
     # 1. 实时模型接口：多来源合并后的免费模型池
     pool, stats = freeai.fetch_pools()
 
-    # 2. 当期免费渠道：价格表自动发现 + 国内兜底清单
+    # 2. 当期免费渠道：价格表自动发现 + 国内兜底清单 + 模型池来源平台
     prev = freeai.previous_report()
-    channels = freeai.catalog(prev)
+    channels = freeai.catalog(prev, pool)
 
     # 3. 与上期对比、历史
     generated_at = datetime.now().isoformat(timespec="seconds")
     pool_diff = freeai.diff_pool(prev, pool)
-    models = freeai.unified_models(pool, pool_diff)
+    models = freeai.attach_quotas(freeai.unified_models(pool, pool_diff))
     total_channels = sum(len(v or []) for v in channels.values())
     model_sources = pool.get("sources") or {}
     active_sources = sum(1 for info in model_sources.values() if (info or {}).get("free"))

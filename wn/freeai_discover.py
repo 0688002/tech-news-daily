@@ -15,6 +15,7 @@ import time
 from pathlib import Path
 
 from .common import get, log, session
+from .freeai_quota import quota_for
 
 # LiteLLM 维护的全量模型价格表（含 litellm_provider 与 token 成本）
 LITELLM_PRICES_URL = (
@@ -316,14 +317,17 @@ def discover_channels(prev: dict | None = None) -> list[dict]:
         shown = "、".join(models[:3])
         if len(models) > 3:
             shown += f" 等 {len(models)} 个"
+        quota = quota_for(slot["name"], slot["console"])
         rows.append(
             {
                 "name": slot["name"],
                 "region": slot["region"],
                 "group": "长期免费模型",
-                "method": "0 价模型",
+                "method": quota["kind"],
                 "models": shown,
-                "quota": "输入输出均标价 $0，按平台限速调用",
+                "quota": quota["quota"],
+                "quota_source": quota["quota_source"],
+                "quota_checked": quota["quota_checked"],
                 "api_base": "",
                 "console": slot["console"],
                 "note": "",
@@ -338,7 +342,18 @@ def discover_channels(prev: dict | None = None) -> list[dict]:
         if channel["name"] in auto_names:
             continue
         row = dict(channel)
-        row.update({"group": "长期免费模型", "auto": False, "is_new": channel["name"] not in prev_names})
+        quota = quota_for(channel["name"], channel.get("console", ""))
+        row.update(
+            {
+                "group": "长期免费模型",
+                "method": quota["kind"],
+                "quota": quota["quota"],
+                "quota_source": quota["quota_source"],
+                "quota_checked": quota["quota_checked"],
+                "auto": False,
+                "is_new": channel["name"] not in prev_names,
+            }
+        )
         rows.append(row)
 
     rows.sort(key=lambda r: (r["region"] != "国内", r["name"]))

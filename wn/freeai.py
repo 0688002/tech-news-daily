@@ -15,6 +15,7 @@ from urllib.parse import quote
 from .common import clean_html, get, log, truncate
 from .config import OUTPUT_DIR
 from .freeai_discover import discover_channels
+from .freeai_quota import SOURCE_CHANNELS, platform_name, quota_for
 from .freeai_sources import (
     AIRFORCE_MODELS,
     KILO_MODELS,
@@ -716,12 +717,83 @@ def fetch_pools(new_days: int = 7) -> tuple[dict, dict]:
 
 # ---------------------------------------------------------------- 清单 / 汇总 / 对比
 
-def catalog(prev: dict | None = None) -> dict[str, list[dict]]:
-    """当期免费渠道：价格表自动发现 + 国内兜底清单，按地区分组。"""
+def catalog(prev: dict | None = None, pool: dict | None = None) -> dict[str, list[dict]]:
+    """当期免费渠道：价格表自动发现 + 国内兜底清单 + 模型池来源平台，按地区分组。
+
+    模型池来源（OpenRouter / 魔搭 / Vercel 等）会实际提供免费模型，必须和
+    价格表发现的平台一起列出，否则「模型在哪能用、额度多少」对不上。
+    """
+    rows = discover_channels(prev)
+    existing = {row["name"] for row in rows}
+
+    prev_channels = (prev or {}).get("channels") or {}
+    prev_names = {
+        str(ch.get("name") or "")
+        for ch in (prev_channels.get("国内") or []) + (prev_channels.get("海外") or [])
+        if ch.get("name")
+    }
+
+    by_source: dict[str, list[dict]] = {}
+    for item in (pool or {}).get("items") or []:
+        sources = item.get("sources") or ([item.get("source")] if item.get("source") else [])
+        for source in sources:
+            by_source.setdefault(str(source), []).append(item)
+
+    for source, info in SOURCE_CHANNELS.items():
+        name = platform_name(source)
+        items = by_source.get(source) or []
+        if not items or name in existing:
+            continue
+        shown = "、".join(str(item.get("id") or "").split("/")[-1] for item in items[:3])
+        if len(items) > 3:
+            shown += f" 等 {len(items)} 个"
+        quota = quota_for(name, info.get("console", ""))
+        rows.append(
+            {
+                "name": name,
+                "region": info.get("region", "海外"),
+                "group": "长期免费模型",
+                "method": quota["kind"],
+                "models": shown,
+                "quota": quota["quota"],
+                "quota_source": quota["quota_source"],
+                "quota_checked": quota["quota_checked"],
+                "api_base": info.get("api_base", ""),
+                "console": info.get("console", ""),
+                "note": info.get("note", ""),
+                "auto": False,
+                "is_new": name not in prev_names,
+            }
+        )
+
     groups: dict[str, list[dict]] = {"国内": [], "海外": []}
-    for channel in discover_channels(prev):
-        groups.setdefault(channel.get("region") or "海外", []).append(channel)
+    for row in rows:
+        groups.setdefault(row.get("region") or "海外", []).append(row)
+    for values in groups.values():
+        values.sort(key=lambda r: str(r.get("name") or ""))
     return groups
+
+
+def attach_quotas(models: list[dict]) -> list[dict]:
+    """给每个模型挂上所在来源平台的免费额度，模型表里直接能看到「能用多少」。"""
+    for model in models:
+        sources = model.get("sources") or ([model.get("source")] if model.get("source") else [])
+        quotas: list[dict] = []
+        for source in sources:
+            name = platform_name(str(source))
+            q = quota_for(name)
+            quotas.append(
+                {
+                    "source": str(source),
+                    "platform": name,
+                    "kind": q["kind"],
+                    "quota": q["quota"],
+                    "quota_source": q["quota_source"],
+                }
+            )
+        model["quotas"] = quotas
+        model["quota"] = "；".join(f"{q['platform']}：{q['quota']}" for q in quotas)
+    return models
 
 
 def previous_report() -> dict:
