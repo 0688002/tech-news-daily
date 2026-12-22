@@ -1,7 +1,7 @@
 {
   "kind": "freeai",
-  "date": "2026-12-21",
-  "generated_at": "2026-12-21T02:42:42",
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T04:18:07",
   "title": "免费 AI API 清单：18 个渠道、63 个免费模型",
   "digest": "",
   "channels": {
@@ -256,7 +256,7 @@
       ],
       "context": 0,
       "created": "2026-12-14",
-      "is_new": true,
+      "is_new": false,
       "open_weight": false,
       "reasoning": false,
       "modality": "",
@@ -340,7 +340,8 @@
       "url": "https://vercel.com/ai-gateway/models/reflection/beam-contributor",
       "source": "Vercel",
       "sources": [
-        "Vercel"
+        "Vercel",
+        "Kilo"
       ],
       "context": 1048576,
       "created": "2026-12-01",
@@ -1299,39 +1300,39 @@
     }
   ],
   "free_models": {
-    "fetched_at": "2026-12-21T02:42:29+00:00",
-    "total": 2320,
+    "fetched_at": "2026-12-22T04:17:58+00:00",
+    "total": 2385,
     "free": 63,
-    "new": 3,
-    "raw": 80,
+    "new": 2,
+    "raw": 81,
     "sources": {
       "OpenRouter": {
-        "total": 480,
+        "total": 488,
         "free": 12,
         "new": 2
       },
       "魔搭": {
         "total": 43,
         "free": 41,
-        "new": 1
+        "new": 0
       },
       "Vercel": {
-        "total": 549,
+        "total": 566,
         "free": 5,
         "new": 0
       },
       "Kilo": {
-        "total": 475,
-        "free": 11,
+        "total": 478,
+        "free": 12,
         "new": 2
       },
       "OpenCode": {
-        "total": 144,
+        "total": 146,
         "free": 10,
-        "new": 1
+        "new": 0
       },
       "AirForce": {
-        "total": 628,
+        "total": 663,
         "free": 0,
         "new": 0
       },
@@ -1389,7 +1390,7 @@
         ],
         "context": 0,
         "created": "2026-12-14",
-        "is_new": true,
+        "is_new": false,
         "open_weight": false,
         "reasoning": false,
         "modality": "",
@@ -1473,7 +1474,8 @@
         "url": "https://vercel.com/ai-gateway/models/reflection/beam-contributor",
         "source": "Vercel",
         "sources": [
-          "Vercel"
+          "Vercel",
+          "Kilo"
         ],
         "context": 1048576,
         "created": "2026-12-01",
@@ -2453,51 +2455,9 @@
           "Kilo"
         ],
         "created": "2026-12-15"
-      },
-      {
-        "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-        "name": "DeepSeek-V4.1-Flash-1214",
-        "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214",
-        "sources": [
-          "魔搭"
-        ],
-        "created": "2026-12-14"
       }
     ],
-    "removed": [
-      {
-        "id": "ministral-14b-2512",
-        "name": "Mistral: ministral-14b-2512"
-      },
-      {
-        "id": "ministral-3b-2512",
-        "name": "Mistral: ministral-3b-2512"
-      },
-      {
-        "id": "ministral-8b-2512",
-        "name": "Mistral: ministral-8b-2512"
-      },
-      {
-        "id": "mistral-large-2512",
-        "name": "Mistral: mistral-large-2512"
-      },
-      {
-        "id": "codestral-2508",
-        "name": "Mistral: codestral-2508"
-      },
-      {
-        "id": "voxtral-small-2507",
-        "name": "Mistral: voxtral-small-2507"
-      },
-      {
-        "id": "mistral-tiny-2407",
-        "name": "Mistral: mistral-tiny-2407"
-      },
-      {
-        "id": "open-mistral-nemo-2407",
-        "name": "Mistral: open-mistral-nemo-2407"
-      }
-    ],
+    "removed": [],
     "domestic": {
       "added": [],
       "removed": []
@@ -2506,32 +2466,32 @@
   "sources": {
     "model_sources": {
       "OpenRouter": {
-        "total": 480,
+        "total": 488,
         "free": 12,
         "new": 2
       },
       "魔搭": {
         "total": 43,
         "free": 41,
-        "new": 1
+        "new": 0
       },
       "Vercel": {
-        "total": 549,
+        "total": 566,
         "free": 5,
         "new": 0
       },
       "Kilo": {
-        "total": 475,
-        "free": 11,
+        "total": 478,
+        "free": 12,
         "new": 2
       },
       "OpenCode": {
-        "total": 144,
+        "total": 146,
         "free": 10,
-        "new": 1
+        "new": 0
       },
       "AirForce": {
-        "total": 628,
+        "total": 663,
         "free": 0,
         "new": 0
       },
@@ -2541,12 +2501,19 @@
         "new": 0
       }
     },
-    "model_total": 2320,
+    "model_total": 2385,
     "model_merged": 63,
-    "model_raw": 80,
+    "model_raw": 81,
     "free_channels": 18
   },
   "history": [
+    {
+      "date": "2026-12-22",
+      "title": "免费 AI API 清单：18 个渠道、63 个免费模型",
+      "channels": 18,
+      "models": 63,
+      "new_models": 2
+    },
     {
       "date": "2026-12-21",
       "title": "免费 AI API 清单：18 个渠道、63 个免费模型",
