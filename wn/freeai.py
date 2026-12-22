@@ -14,9 +14,9 @@ from urllib.parse import quote
 
 from .common import clean_html, get, log, truncate
 from .config import OUTPUT_DIR
+from .freeai_discover import discover_channels
 from .freeai_sources import (
     AIRFORCE_MODELS,
-    FREE_TIERS,
     KILO_MODELS,
     MODELSCOPE_MODELS,
     MODELSCOPE_MODEL_DETAIL,
@@ -41,6 +41,33 @@ _SOURCE_PRIORITY = {name: index for index, name in enumerate(MODEL_SOURCES)}
 # 模型表里明显不是文本对话的模型 ID 关键词
 _NON_TEXT_RE = re.compile(
     r"lyria|suno|whisper|tts|embed|rerank|moderation|image|flux|video|audio|speech|ocr",
+    re.I,
+)
+
+# ---------------------------------------------------------------- 免费模型筛选
+# 清单只留「今天就能免费调、且值得推荐」的通用对话模型：
+# 小参数模型、非对话专用模型、查不到出处的匿名代号模型都筛掉。
+
+# 总参数下限：低于这个量级的模型能力有限，不如直接用大模型
+MIN_TOTAL_PARAMS_B = 20.0
+
+# 名字里的总参数，如 35B / 1.7b / 550B；前面带 A 的是激活参数（A3B、A10B），不算总参数
+_TOTAL_PARAMS_RE = re.compile(r"(?<![Aa\d.])(\d+(?:\.\d+)?)\s*[bB](?![a-zA-Z0-9])")
+
+# 小参数档位词；MiniMax 是品牌名，不能当小模型处理
+_SMALL_WORD_RE = re.compile(r"mini|lite|nano|tiny|small", re.I)
+_SMALL_WORD_EXEMPT_RE = re.compile(r"minimax", re.I)
+
+# 非对话 / 专用用途模型：基座续写、文本转 SQL、意图分类、评测打分、LoRA 微调适配器
+# （-lora 结尾的是别人训练的微调适配器，必须挂到基座上才能用，不是可独立调用的模型）
+_SPECIALIZED_RE = re.compile(
+    r"[-_]PT\b|xiyansql|compassjudger|embed|rerank|moderation|medical|ocr|fim|intent|[-_]lora\b", re.I
+)
+
+# 匿名代号模型：名字看不出是谁家的什么模型，无法判断能力与稳定性，不做推荐
+_CODENAME_RE = re.compile(
+    r"^(stealth|reflection|scaledown|early-access|prime-intellect|subq|muse-ember|medaibase)\b|"
+    r"toolcall|intellect-\d|openai-fast|big-pickle|iceman|hy4-flash|subq-savant|muse-ember|mimo-v\d|EA-\d",
     re.I,
 )
 
@@ -102,11 +129,17 @@ def _empty_pool(source: str, now: datetime) -> dict:
 
 
 def _finish_pool(result: dict, source: str, total: int, items: list[dict], new_days: int) -> dict:
+    # 统一筛选出口：不要的小模型 / 非对话模型在这里一次性剔除，各来源计数因此保持一致
+    raw_items = list(items)
+    items = [item for item in items if not must_drop(str(item.get("id") or ""))]
     result["total"] = total
+    result["raw"] = len(raw_items)
     result["free"] = len(items)
     result["new"] = sum(1 for item in items if item.get("is_new"))
     result["items"] = items
-    log(f"  {source}: 共 {total} 个模型，免费 {result['free']} 个，近 {new_days} 天新增 {result['new']} 个")
+    dropped = len(raw_items) - len(items)
+    tail = f"，筛掉 {dropped} 个" if dropped else ""
+    log(f"  {source}: 共 {total} 个模型，免费 {result['free']} 个{tail}，近 {new_days} 天新增 {result['new']} 个")
     return result
 
 
@@ -525,6 +558,38 @@ def model_key(model_id: str) -> str:
     return text.strip()
 
 
+def total_params_b(model_id: str) -> float | None:
+    """从模型 ID / 名字里读总参数量（单位 B）；读不到返回 None。
+
+    只认 B 后缀，A 前缀是激活参数（MoE 的 A3B），不能当总参数用。
+    """
+    match = _TOTAL_PARAMS_RE.search(str(model_id or ""))
+    if not match:
+        return None
+    try:
+        return float(match.group(1))
+    except (TypeError, ValueError):
+        return None
+
+
+def must_drop(model_id: str) -> bool:
+    """判断这个模型是否不该进推荐清单（小模型 / 非对话 / 匿名代号）。"""
+    text = str(model_id or "").strip()
+    if not text:
+        return True
+    leaf = text.split("/")[-1]
+    if _NON_TEXT_RE.search(text) or _SPECIALIZED_RE.search(text) or _CODENAME_RE.search(text):
+        return True
+    params = total_params_b(leaf)
+    if params is not None and params < MIN_TOTAL_PARAMS_B:
+        return True
+    # 名字里带 mini/lite/nano/tiny/small 的小档位模型（MiniMax 是品牌名，豁免）；
+    # 但 ID 里写明参数且够大时以参数为准，如 nemotron-3-nano-omni-30b-a3b 实际是 30B
+    if params is None and _SMALL_WORD_RE.search(_SMALL_WORD_EXEMPT_RE.sub("", leaf)):
+        return True
+    return False
+
+
 def _sort_by_created(rows: list[dict]) -> list[dict]:
     """按上架时间由新到旧；无日期的排最后，同日按上下文、模型名排序。"""
     rows.sort(key=lambda row: str(row.get("id") or ""))
@@ -617,7 +682,7 @@ def fetch_pools(new_days: int = 7) -> tuple[dict, dict]:
                 by_source[name] = _empty_pool(name, now)
 
     ordered = [by_source[name] for name, _ in fetchers]
-    raw_count = sum(len(result.get("items") or []) for result in ordered)
+    raw_count = sum(int(result.get("raw") or 0) for result in ordered)
     items = merge_models(ordered, new_days)
     model_sources = {
         result["source"]: {
@@ -641,7 +706,6 @@ def fetch_pools(new_days: int = 7) -> tuple[dict, dict]:
         "model_total": pool["total"],
         "model_merged": len(items),
         "model_raw": raw_count,
-        "free_channels": len(FREE_TIERS),
     }
     log(
         f"模型池：原始 {raw_count} 条 → 合并去重 {len(items)} 个免费模型"
@@ -652,23 +716,11 @@ def fetch_pools(new_days: int = 7) -> tuple[dict, dict]:
 
 # ---------------------------------------------------------------- 清单 / 汇总 / 对比
 
-def catalog() -> dict[str, list[dict]]:
-    """人工维护的免费渠道清单，按地区分组。"""
+def catalog(prev: dict | None = None) -> dict[str, list[dict]]:
+    """当期免费渠道：价格表自动发现 + 国内兜底清单，按地区分组。"""
     groups: dict[str, list[dict]] = {"国内": [], "海外": []}
-    for tier in FREE_TIERS:
-        groups.setdefault(tier.region, []).append(
-            {
-                "name": tier.name,
-                "region": tier.region,
-                "group": tier.group,
-                "method": tier.kind,
-                "models": tier.models,
-                "quota": tier.quota,
-                "api_base": tier.api_base,
-                "console": tier.console,
-                "note": tier.note,
-            }
-        )
+    for channel in discover_channels(prev):
+        groups.setdefault(channel.get("region") or "海外", []).append(channel)
     return groups
 
 

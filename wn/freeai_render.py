@@ -174,17 +174,25 @@ def _channels_html(channels: dict[str, list[dict]]) -> str:
                 if ch.get("note")
                 else ""
             )
+            new_badge = _new_badge() if ch.get("is_new") else ""
+            # 自动发现的渠道没有固定 api_base，只有控制台入口，此时不显示空路径
+            api_bit = (
+                f'API <span style="font-family:{MONO};">{esc(ch["api_base"])}</span>　·　'
+                if ch.get("api_base")
+                else ""
+            )
             rows.append(
                 f'<div style="padding:11px 0;border-top:1px solid {HAIR};">'
                 f'<p style="margin:0;font-size:14px;line-height:1.8;color:{INK};">'
                 f'<span style="font-weight:700;">{esc(ch.get("name", ""))}</span>'
-                f'<span style="display:inline-block;margin-left:8px;">{_badge(ch.get("method", ""))}</span></p>'
+                f'<span style="display:inline-block;margin-left:8px;">{_badge(ch.get("method", ""))}</span>'
+                f"{new_badge}</p>"
                 f'<p style="margin:3px 0 0;font-size:12px;line-height:1.85;color:{BODY};">'
                 f'<span style="color:{MUTED};">免费模型</span>　{esc(ch.get("models", ""))}</p>'
                 f'<p style="margin:1px 0 0;font-size:12px;line-height:1.85;color:{BODY};">'
                 f'<span style="color:{MUTED};">免费量</span>　{esc(ch.get("quota", ""))}</p>'
                 f'<p style="margin:2px 0 0;font-size:11px;line-height:1.8;color:{FAINT};">'
-                f'API <span style="font-family:{MONO};">{esc(ch.get("api_base", ""))}</span>　·　'
+                f'{api_bit}'
                 f'入口 <a href="{esc(ch.get("console", ""))}" style="color:{MUTED};text-decoration:none;border-bottom:1px solid {HAIR};">{esc(ch.get("console", ""))}</a>'
                 f"{note}</p></div>"
             )
@@ -327,9 +335,13 @@ def build_markdown(payload: dict, date_str: str, generated_at: str, cover_path: 
         )
         for ch in rows_data:
             note = f"（{ch['note']}）" if ch.get("note") else ""
+            name = _md_cell(ch.get("name"))
+            if ch.get("is_new"):
+                name += " `新增`"
+            api = f"`{_md_cell(ch.get('api_base'))}` · " if ch.get("api_base") else ""
             lines.append(
-                f"| {_md_cell(ch.get('name'))} | {_md_cell(ch.get('method'))} | {_md_cell(ch.get('models'))} | "
-                f"{_md_cell(ch.get('quota'))} | `{_md_cell(ch.get('api_base'))}` · "
+                f"| {name} | {_md_cell(ch.get('method'))} | {_md_cell(ch.get('models'))} | "
+                f"{_md_cell(ch.get('quota'))} | {api}"
                 f"[控制台]({ch.get('console', '')}){note} |"
             )
         lines.append("")

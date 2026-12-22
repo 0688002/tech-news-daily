@@ -99,7 +99,7 @@ Windows 双击 `run-ai.bat`；Actions 是 `.github/workflows/daily-ai.yml`，北
 
 每期两块：
 
-1. **免费渠道**（人工维护，按国内 / 海外分组）：每家一行写清「免费方式 + 免费模型 + 免费量 + API base / 控制台入口」。只收可长期或周期性免费调用的 API：国内（智谱、百度千帆、腾讯混元、讯飞星火、魔搭）5 家，海外（OpenRouter、OpenCode Zen、Vercel AI Gateway、Kilo Code Gateway、AirForce、Pollinations、Google AI Studio、Groq、Mistral、Cerebras、GitHub Models、Cloudflare Workers AI、Hugging Face）13 家，共 18 家；不收「本地部署」和「新用户额度 / 体验金」类渠道。改 `wn/freeai_sources.py` 的 `FREE_TIERS` 即可增删。
+1. **免费渠道**（自动发现，按国内 / 海外分组）：不写死渠道名单。以 LiteLLM 维护的全量模型价格表为主干，凡是平台下有输入、输出成本均为 0 的对话模型，就把这个平台认定为当期的一条免费渠道；国内平台基本不进这张表，由 `wn/freeai_discover.py` 里的 `CURATED_CHANNELS` 清单兜底，加新渠道只往那里追加一条即可。本地运行时（Ollama 等）、云厂商专属部署（Bedrock / SageMaker / Vertex 等）、付费产品内嵌模型、受监管地区服务、只转发别家模型的编排层会被排除。价格表 12 小时缓存一份到 `.cache/litellm_prices.json`，拉不到就沿用旧缓存；直连失败会依次尝试本地代理。每家一行写清「免费方式 + 免费模型 + 免费量 + 控制台入口」，和上一期 `ai.json` 对比标出本期新出现的渠道。
 2. **免费模型（实时接口）**：并发拉 7 个公开模型列表，筛出免费文本模型后按规范化模型名跨来源合并去重，统一展示：
    - OpenRouter（`https://openrouter.ai/api/v1/models`，prompt / completion 为 0）
    - 魔搭 ModelScope 免费推理 API（`https://api-inference.modelscope.cn/v1/models`，实名注册即可调用）
@@ -108,11 +108,14 @@ Windows 双击 `run-ai.bat`；Actions 是 `.github/workflows/daily-ai.yml`，北
    - OpenCode Zen（`https://opencode.ai/zen/v1/models`，`type=chat` 且 cost 中所有 price 为 0）
    - AirForce（`https://api.airforce/v1/models`，`tier=free` 的对话模型）
    - Pollinations（`https://text.pollinations.ai/models`，匿名免费档）
+
+   只留「今天就能免费调、且值得推荐」的通用对话模型：总参数低于 20B、名字带 mini / lite / nano / tiny / small 的小档位（`MiniMax` 是品牌名不算，ID 里写明参数够大的以参数为准）、基座续写 / 文本转 SQL / 意图分类 / 评测打分等专用模型、以及看不出出处的匿名代号模型都会筛掉。筛选在 `wn/freeai.py` 的 `must_drop()` 里统一收口。
+
    合并后按**上架时间**由新到旧排列：页面上只展示最新 10 个，完整列表见 `ai.json`。时间来源：OpenRouter / Kilo 取接口 `created`，魔搭优先取模型 ID 末尾的 MMDD 版本日期（如 `DeepSeek-V4.1-Flash-1214` → 2026-12-14），再取模型页创建时间（`/api/v1/models/{id}` 的 `CreatedTime`），接口 `created` 仅作回退，Vercel 取 `released`，OpenCode 取 `release_date`，AirForce 取官方发布日期（接口 `created` 为请求时间，不可用），Pollinations 接口未提供日期则标「—」；同一模型多来源时取最早日期。标注来源、上架时间、上下文、开源权重、推理、新增；并与上一期 `ai.json` 对比，标出「新增」「下架 / 转收费」。
 
 所有额度、限速与条款以各平台官网控制台为准。
 
-相关文件：`ai_news.py`（入口）、`wn/freeai_sources.py`（接口地址 + 免费渠道清单）、`wn/freeai.py`（多来源模型池、日期修正、合并对比）、`wn/freeai_cover.py`（头图）、`wn/freeai_render.py`（HTML / Markdown）。每次运行生成 `output/ai-cover.png`（1200x630 亮色头图）并内联到 `ai.html` 顶部、作为首图写进 `ai.md`。
+相关文件：`ai_news.py`（入口）、`wn/freeai_discover.py`（从价格表推导免费渠道 + 国内兜底清单）、`wn/freeai_sources.py`（模型池接口地址）、`wn/freeai.py`（多来源模型池、模型筛选、日期修正、合并对比）、`wn/freeai_cover.py`（头图）、`wn/freeai_render.py`（HTML / Markdown）。每次运行生成 `output/ai-cover.png`（1200x630 亮色头图）并内联到 `ai.html` 顶部、作为首图写进 `ai.md`。
 
 ## 栏目切换（按星期）
 

@@ -49,11 +49,11 @@ def main() -> int:
     # 1. 实时模型接口：多来源合并后的免费模型池
     pool, stats = freeai.fetch_pools()
 
-    # 2. 人工清单：免费渠道
-    channels = freeai.catalog()
+    # 2. 当期免费渠道：价格表自动发现 + 国内兜底清单
+    prev = freeai.previous_report()
+    channels = freeai.catalog(prev)
 
     # 3. 与上期对比、历史
-    prev = freeai.previous_report()
     generated_at = datetime.now().isoformat(timespec="seconds")
     pool_diff = freeai.diff_pool(prev, pool)
     models = freeai.unified_models(pool, pool_diff)
@@ -77,6 +77,11 @@ def main() -> int:
         "pool_diff": pool_diff,
         "sources": stats,
         "history": history,
+    }
+    # 下一期用来判断「新出现的渠道」，因此单独落一份渠道名单
+    payload["auto_channels"] = {
+        "国内": [ch.get("name") for ch in channels.get("国内") or []],
+        "海外": [ch.get("name") for ch in channels.get("海外") or []],
     }
 
     # 4. 头图：程序绘制 1200x630 亮色封面，内联进 HTML、作为首图写进 Markdown
