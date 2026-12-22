@@ -1,7 +1,7 @@
 {
   "kind": "freeai",
   "date": "2026-12-22",
-  "generated_at": "2026-12-22T15:17:06",
+  "generated_at": "2026-12-22T15:26:35",
   "title": "免费 AI API 清单：16 个渠道、36 个免费模型",
   "digest": "",
   "channels": {
@@ -1312,8 +1312,115 @@
       "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
     }
   ],
+  "featured_models": [
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "provider": "deepseek-ai",
+      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-12-14",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "recursive/flint-v1.1:free",
+      "name": "Recursive: Flint 1.1 (free)",
+      "provider": "recursive",
+      "url": "https://openrouter.ai/recursive/flint-v1.1:free",
+      "source": "OpenRouter",
+      "sources": [
+        "OpenRouter",
+        "Vercel",
+        "Kilo",
+        "OpenCode"
+      ],
+      "context": 262144,
+      "created": "2026-12-02",
+      "is_new": false,
+      "open_weight": true,
+      "reasoning": true,
+      "modality": "text->text",
+      "description": "Flint 1.1 is an open-weight mixture-of-experts model from Recursive, with about 2.5B active parameters out of 39.8B total, built for coding agents. I…",
+      "quotas": [
+        {
+          "source": "OpenRouter",
+          "platform": "OpenRouter",
+          "kind": "免费层（限速）",
+          "quota": "免费模型 20 次/分；累计充值 <$10 时 50 次/天，≥$10 时 1000 次/天",
+          "quota_source": "https://openrouter.ai/docs/api-reference/limits"
+        },
+        {
+          "source": "Vercel",
+          "platform": "Vercel AI Gateway",
+          "kind": "周期免费额度",
+          "quota": "每月 $5 免费额度，仅限 Free Tier 模型；按模型限速",
+          "quota_source": "https://vercel.com/docs/ai-gateway/pricing"
+        },
+        {
+          "source": "Kilo",
+          "platform": "Kilo Code Gateway",
+          "kind": "免费层（限速）",
+          "quota": "isFree 模型限速免费，具体数值以平台为准",
+          "quota_source": "https://kilocode.ai"
+        },
+        {
+          "source": "OpenCode",
+          "platform": "OpenCode Zen",
+          "kind": "免费层（限速）",
+          "quota": "free 档模型限速免费；免费对话模型需在 OpenCode 客户端内调用",
+          "quota_source": "https://opencode.ai/docs/zen/"
+        }
+      ],
+      "quota": "OpenRouter：免费模型 20 次/分；累计充值 <$10 时 50 次/天，≥$10 时 1000 次/天；Vercel AI Gateway：每月 $5 免费额度，仅限 Free Tier 模型；按模型限速；Kilo Code Gateway：isFree 模型限速免费，具体数值以平台为准；OpenCode Zen：free 档模型限速免费；免费对话模型需在 OpenCode 客户端内调用"
+    },
+    {
+      "id": "XingChen-AGI/Xing4.1-Preview",
+      "name": "Xing4.1-Preview",
+      "provider": "XingChen-AGI",
+      "url": "https://modelscope.cn/models/XingChen-AGI/Xing4.1-Preview",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-11-22",
+      "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    }
+  ],
   "free_models": {
-    "fetched_at": "2026-12-22T07:16:59+00:00",
+    "fetched_at": "2026-12-22T07:26:30+00:00",
     "total": 2385,
     "free": 36,
     "new": 0,

@@ -8,6 +8,8 @@ from __future__ import annotations
 import html
 from datetime import datetime, timedelta, timezone
 
+from .freeai import FEATURED_DAYS
+
 PAGE_BG = "#f3f4f6"
 PAPER = "#ffffff"
 INK = "#0f1218"
@@ -238,9 +240,10 @@ def _model_quota_html(model: dict) -> str:
     )
 
 
-def _pool_html(pool: dict, diff: dict, models: list[dict]) -> str:
+def _pool_html(pool: dict, diff: dict, models: list[dict], total_count: int = 0) -> str:
     if not models:
         return ""
+    total = total_count or len(models)
 
     rows = []
     for model in models[:MAX_MODEL_ROWS]:
@@ -259,6 +262,11 @@ def _pool_html(pool: dict, diff: dict, models: list[dict]) -> str:
             f'<p style="margin:8px 0 0;font-size:12px;line-height:1.8;color:{FAINT};">'
             f"其余 {len(models) - MAX_MODEL_ROWS} 个见 ai.json。</p>"
         )
+    else:
+        rows.append(
+            f'<p style="margin:8px 0 0;font-size:12px;line-height:1.8;color:{FAINT};">'
+            f"完整 {total} 个免费模型见 ai.json。</p>"
+        )
 
     diff_bits = []
     if diff.get("added"):
@@ -274,7 +282,7 @@ def _pool_html(pool: dict, diff: dict, models: list[dict]) -> str:
 
     return f"""
 <section style="margin:22px 0 0;padding:18px 16px 12px;background:{PAPER};border:1px solid {HAIR};border-radius:14px;">
-  {_section_head("今日可用模型", f"共 {len(models)} 个 · 每个模型标注所在平台免费额度")}
+  {_section_head("近期大参数模型", f"最近 {FEATURED_DAYS} 天 · {len(models)} 个 · 每个模型标注所在平台免费额度")}
   {diff_line}
   <div style="margin:8px 0 0;">{''.join(rows)}</div>
 </section>"""
@@ -285,6 +293,7 @@ def build_html(payload: dict, date_str: str, generated_at: str, cover_src: str =
     channels = payload.get("channels") or {}
     pool = payload.get("free_models") or {}
     models = payload.get("models") or []
+    featured = payload.get("featured_models") or models
 
     total_channels = sum(len(v or []) for v in channels.values())
     meta = (
@@ -320,7 +329,7 @@ def build_html(payload: dict, date_str: str, generated_at: str, cover_src: str =
 
   <div style="padding:0 10px;">
     {_channels_html(channels)}
-    {_pool_html(pool, payload.get("pool_diff") or {}, models)}
+    {_pool_html(pool, payload.get("pool_diff") or {}, featured, total_count=len(models))}
   </div>
 </div>
 </body>
@@ -338,6 +347,7 @@ def build_markdown(payload: dict, date_str: str, generated_at: str, cover_path: 
     title = payload.get("title") or "免费 AI API 清单"
     channels = payload.get("channels") or {}
     models = payload.get("models") or []
+    featured = payload.get("featured_models") or models
     total_channels = sum(len(v or []) for v in channels.values())
 
     lines: list[str] = []
@@ -375,11 +385,11 @@ def build_markdown(payload: dict, date_str: str, generated_at: str, cover_path: 
             )
         lines.append("")
 
-    if models:
+    if featured:
         diff = payload.get("pool_diff") or {}
         lines.extend(
             [
-                f"## 今日可用模型（{len(models)} 个）",
+                f"## 近期大参数模型（最近 {FEATURED_DAYS} 天 · {len(featured)} 个）",
                 "",
             ]
         )
@@ -397,7 +407,7 @@ def build_markdown(payload: dict, date_str: str, generated_at: str, cover_path: 
                 "| --- | --- | --- | --- | --- | --- |",
             ]
         )
-        for model in models[:MAX_MODEL_ROWS]:
+        for model in featured[:MAX_MODEL_ROWS]:
             notes = []
             if model.get("is_new"):
                 notes.append("新增")
@@ -417,7 +427,6 @@ def build_markdown(payload: dict, date_str: str, generated_at: str, cover_path: 
                 f"{_md_cell(' / '.join(str(s) for s in sources))} | "
                 f"{_ctx(model.get('context'))} | {quota_text or '—'} | {'、'.join(notes) or '—'} |"
             )
-        if len(models) > MAX_MODEL_ROWS:
-            lines.extend(["", f"其余 {len(models) - MAX_MODEL_ROWS} 个见 ai.json。"])
+        lines.extend(["", f"完整 {len(models)} 个免费模型见 ai.json。"])
         lines.append("")
     return "\n".join(lines).rstrip() + "\n"

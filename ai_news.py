@@ -57,6 +57,7 @@ def main() -> int:
     generated_at = datetime.now().isoformat(timespec="seconds")
     pool_diff = freeai.diff_pool(prev, pool)
     models = freeai.attach_quotas(freeai.unified_models(pool, pool_diff))
+    featured = freeai.featured_models(models)
     total_channels = sum(len(v or []) for v in channels.values())
     model_sources = pool.get("sources") or {}
     active_sources = sum(1 for info in model_sources.values() if (info or {}).get("free"))
@@ -73,6 +74,7 @@ def main() -> int:
         "digest": digest,
         "channels": channels,
         "models": models,
+        "featured_models": featured,
         "free_models": pool,
         "pool_diff": pool_diff,
         "sources": stats,
