@@ -1,0 +1,160 @@
+{
+  "kind": "article",
+  "date": "2026-12-22",
+  "theme": "技术精选",
+  "theme_key": "general",
+  "cover": "2026-12-22-cover.png",
+  "generated_at": "2026-12-22T03:33:10",
+  "degraded": false,
+  "aigc": true,
+  "review_flags": [],
+  "sources": {
+    "量子位": 10,
+    "雷峰网": 8,
+    "InfoQ 中文": 10,
+    "开源中国": 12,
+    "Solidot": 10,
+    "阮一峰的网络日志": 0,
+    "V2EX": 8,
+    "少数派": 5,
+    "小众软件": 8,
+    "异次元软件": 3,
+    "IT之家": 10,
+    "爱范儿": 8,
+    "快科技": 10,
+    "蓝点网": 8,
+    "钛媒体": 6,
+    "极客公园": 0,
+    "掘金": 10,
+    "博客园": 10,
+    "SegmentFault": 3,
+    "美团技术团队": 6,
+    "Reddit": 0,
+    "Hacker News": 45,
+    "GitHub Trending": 16,
+    "AI 工具源": 30,
+    "YouTube": 23
+  },
+  "article": {
+    "title": "AI 工具链重构：从编码到安全的五维透视",
+    "digest": "Cursor 曝零点击漏洞，Anthropic 发新模型，RTX 3060 跑通大模型。覆盖安全、算力与开发工具，助你避开坑、用上力。",
+    "intro": "AI 编程工具渗透日常，安全隐患随之浮现；国产芯片与模型组合拓宽本地推理边界；大厂动作牵动行业格局。精选五条信息，帮你在编码、硬件与安全之间找准位置。",
+    "cover_tag": "AI 重构进行时",
+    "cover_text": "安全与算力",
+    "cover_lines": [
+      "Cursor 漏洞",
+      "3060 跑通大模型"
+    ],
+    "items": [
+      {
+        "ref": 18,
+        "headline": "Cursor 曝零点击漏洞：打开文件夹即遭代码执行",
+        "category": "安全",
+        "summary": "Pluto Security 披露 Cursor、谷歌 Antigravity 等工具存在 CVE-2026-70094 漏洞。该缺陷源于 VS Code 调试器，攻击者只需诱导开发者打开恶意代码文件夹，代码即可在信任弹窗出现前执行。开发者处理外部仓库时需极度谨慎，建议禁用自动信任，或在隔离环境中预览陌生项目，避免主力开发机中招。",
+        "insight": "工具自动化程度越高，安全边界越模糊，务必警惕默认行为。",
+        "cn_impact": "国内团队大量使用 VS Code 系工具，需检查补丁并限制未知项目自动运行。",
+        "tags": [
+          "零点击",
+          "Cursor"
+        ],
+        "source": "快科技",
+        "url": "https://news.mydrivers.com/1/1175/1175117.htm",
+        "domestic": true,
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "打开文件夹即触发零点击攻击！Cursor与谷歌Antigravity等AI编程工具曝漏洞"
+      },
+      {
+        "ref": 3,
+        "headline": "Anthropic 发布 Opus 5.6，System Card 同步上线",
+        "category": "AI",
+        "summary": "Anthropic 推出 Opus 5.6 与 Sonnet 5.6 模型，并附系统安全卡片。Opus 5.6 在复杂推理与代码生成上表现更稳，适合高难度开发场景。国内开发者需关注 API 接入成本与合规性，部分企业正对比测试国产模型与新发模型在长上下文任务中的实际表现。",
+        "insight": "顶流模型更新，评估国产替代性价比仍是长期课题。",
+        "cn_impact": "国内可用替代模型需关注价格与网络，建议结合业务测试。",
+        "tags": [
+          "Opus 5.6",
+          "模型更新"
+        ],
+        "source": "Hacker News",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "domestic": false,
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "Opus 5.6 and Sonnet 5.6"
+      },
+      {
+        "ref": 15,
+        "headline": "12GB RTX 3060 本地跑 5520 亿参数 DeepSeek 模型",
+        "category": "数码/硬件",
+        "summary": "Magnitude 团队通过开源推理引擎，在 RTX 3060 12GB 显存电脑上运行 5520 亿参数的 DeepSeek V4.1 Flash 1017。配合 32GB 内存与 PCIe 4.0 SSD，实现每秒 6 Token 的生成速度。模型经 2 比特量化后体积 249GB。这表明消费级硬件在极限压缩下也能支撑百亿级模型，为个人开发者提供低成本本地推理方案。",
+        "insight": "量化技术突破显存瓶颈，旧卡焕发第二春。",
+        "cn_impact": "国内硬件普及率高，该方案对旧卡用户极具实操价值。",
+        "tags": [
+          "DeepSeek",
+          "本地推理"
+        ],
+        "source": "IT之家",
+        "url": "https://www.ithome.com/1/045/534.htm",
+        "domestic": true,
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "12GB 显存 RTX 3060 显卡跑起 5520 亿参数 DeepSeek，借助 SSD 每秒生成 6 个 Token"
+      },
+      {
+        "ref": 20,
+        "headline": "谷歌 Antigravity 移动端上线，免费用户同步开放云端",
+        "category": "软件/效率",
+        "summary": "谷歌发布 Antigravity 的 Android 与 iOS 原生客户端，并于同日开放云端功能给免费用户。移动端补齐了桌面端体验，让开发者在通勤路上也能监控任务。该工具主打多模型协作与自主规划，适合管理并行项目。国内用户需注意网络配置，建议结合内网穿透工具使用，以充分利用其云端算力。",
+        "insight": "工具碎片化是趋势，移动端成为管理 AI 任务的新入口。",
+        "cn_impact": "网络受限是主要障碍，建议寻找合规加速方案再尝试。",
+        "tags": [
+          "移动端",
+          "谷歌"
+        ],
+        "source": "小众软件",
+        "url": "https://www.appinn.com/antigravity-mobile-app",
+        "domestic": true,
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "谷歌 Antigravity 手机版正式发布，免费用户也能用"
+      },
+      {
+        "ref": 22,
+        "headline": "Linux Kernel 7.4 支持 HDMI 2.1，高刷电视接 PC 更顺",
+        "category": "系统/装机",
+        "summary": "Linux Kernel 7.4 默认在 AMDGPU 驱动中启用 HDMI 2.1 固定速率链路，支持更高带宽的显示模式。新版本还包含 HDMI 可变刷新率与自动低延迟功能。这对使用 Linux 连接高刷电视的玩家是利好，画面更流畅。建议升级内核并确认显卡驱动兼容，特别是用 Linux 当游戏主机的用户，能直接享受低延迟。",
+        "insight": "系统更新惠及日常场景，Linux 游戏机体验再升级。",
+        "cn_impact": "Linux 社区活跃，升级指南易得，对国产硬件适配友好。",
+        "tags": [
+          "内核",
+          "HDMI"
+        ],
+        "source": "蓝点网",
+        "url": "https://www.landian.news/archives/156323.html",
+        "domestic": true,
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "Linux Kernel 7.4正式版发布：AMD显卡默认启用HDMI 2.1 终于支持高刷电视"
+      }
+    ],
+    "closing": "工具、硬件与安全交织成网，选择适合的组合比盲目追随热点更重要。你最近在用哪种方案跑本地模型？评论区聊聊你的配置。",
+    "editor_note": "本文信息来自公开报道与开源社区，由 AI 辅助整理，细节以原文为准。",
+    "theme": "技术精选",
+    "theme_key": "general",
+    "aigc": true,
+    "fact_warnings": [],
+    "compliance_notes": [],
+    "review_flags": [],
+    "date": "2026-12-22"
+  }
+}
