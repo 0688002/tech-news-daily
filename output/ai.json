@@ -1,7 +1,7 @@
 {
   "kind": "freeai",
-  "date": "2026-12-22",
-  "generated_at": "2026-12-22T15:48:25",
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T03:41:15",
   "title": "免费 AI 模型日报：10 个近期大参数模型",
   "digest": "",
   "channels": {
@@ -148,7 +148,7 @@
         "region": "海外",
         "group": "长期免费模型",
         "method": "免费层（限速）",
-        "models": "flint-v1.1:free、nemotron-3.5-super-vl:free、nemotron-3.5-lightning:free 等 5 个",
+        "models": "flint-v1.1:free、particle-1:free、nemotron-3.5-super-vl:free 等 6 个",
         "quota": "isFree 模型限速免费，具体数值以平台为准",
         "quota_source": "https://kilocode.ai",
         "quota_checked": "2026-12-22",
@@ -193,7 +193,7 @@
         "region": "海外",
         "group": "长期免费模型",
         "method": "免费层（限速）",
-        "models": "flint-v1.1:free、nemotron-3.5-super-vl:free、glm-5.3:free 等 8 个",
+        "models": "flint-v1.1:free、particle-1:free、nemotron-3.5-super-vl:free 等 9 个",
         "quota": "免费模型 20 次/分；累计充值 <$10 时 50 次/天，≥$10 时 1000 次/天",
         "quota_source": "https://openrouter.ai/docs/api-reference/limits",
         "quota_checked": "2026-12-22",
@@ -409,6 +409,41 @@
         }
       ],
       "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "particle-ai/particle-1:free",
+      "name": "Particle AI: Particle-1 (free)",
+      "provider": "particle-ai",
+      "url": "https://openrouter.ai/particle-ai/particle-1:free",
+      "source": "OpenRouter",
+      "sources": [
+        "OpenRouter",
+        "Kilo"
+      ],
+      "context": 1048576,
+      "created": "2026-10-28",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": true,
+      "modality": "text+image->text",
+      "description": "Particle-1 is a token-efficient agentic coding model from Particle AI, post-trained on DeepSeek V4.1 Flash. It is suited for software engineering wor…",
+      "quotas": [
+        {
+          "source": "OpenRouter",
+          "platform": "OpenRouter",
+          "kind": "免费层（限速）",
+          "quota": "免费模型 20 次/分；累计充值 <$10 时 50 次/天，≥$10 时 1000 次/天",
+          "quota_source": "https://openrouter.ai/docs/api-reference/limits"
+        },
+        {
+          "source": "Kilo",
+          "platform": "Kilo Code Gateway",
+          "kind": "免费层（限速）",
+          "quota": "isFree 模型限速免费，具体数值以平台为准",
+          "quota_source": "https://kilocode.ai"
+        }
+      ],
+      "quota": "OpenRouter：免费模型 20 次/分；累计充值 <$10 时 50 次/天，≥$10 时 1000 次/天；Kilo Code Gateway：isFree 模型限速免费，具体数值以平台为准"
     },
     {
       "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -1446,6 +1481,41 @@
       "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
     },
     {
+      "id": "particle-ai/particle-1:free",
+      "name": "Particle AI: Particle-1 (free)",
+      "provider": "particle-ai",
+      "url": "https://openrouter.ai/particle-ai/particle-1:free",
+      "source": "OpenRouter",
+      "sources": [
+        "OpenRouter",
+        "Kilo"
+      ],
+      "context": 1048576,
+      "created": "2026-10-28",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": true,
+      "modality": "text+image->text",
+      "description": "Particle-1 is a token-efficient agentic coding model from Particle AI, post-trained on DeepSeek V4.1 Flash. It is suited for software engineering wor…",
+      "quotas": [
+        {
+          "source": "OpenRouter",
+          "platform": "OpenRouter",
+          "kind": "免费层（限速）",
+          "quota": "免费模型 20 次/分；累计充值 <$10 时 50 次/天，≥$10 时 1000 次/天",
+          "quota_source": "https://openrouter.ai/docs/api-reference/limits"
+        },
+        {
+          "source": "Kilo",
+          "platform": "Kilo Code Gateway",
+          "kind": "免费层（限速）",
+          "quota": "isFree 模型限速免费，具体数值以平台为准",
+          "quota_source": "https://kilocode.ai"
+        }
+      ],
+      "quota": "OpenRouter：免费模型 20 次/分；累计充值 <$10 时 50 次/天，≥$10 时 1000 次/天；Kilo Code Gateway：isFree 模型限速免费，具体数值以平台为准"
+    },
+    {
       "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "name": "DeepSeek-V4.1-Flash-1017",
       "provider": "deepseek-ai",
@@ -1603,45 +1673,18 @@
         }
       ],
       "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
-    },
-    {
-      "id": "Qwen/Qwen3.8-Flash-Next",
-      "name": "Qwen3.8-Flash-Next",
-      "provider": "Qwen",
-      "url": "https://modelscope.cn/models/Qwen/Qwen3.8-Flash-Next",
-      "source": "魔搭",
-      "sources": [
-        "魔搭"
-      ],
-      "context": 0,
-      "created": "2026-08-24",
-      "is_new": false,
-      "open_weight": false,
-      "reasoning": false,
-      "modality": "",
-      "description": "",
-      "quotas": [
-        {
-          "source": "魔搭",
-          "platform": "魔搭 ModelScope",
-          "kind": "每日免费额度",
-          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
-          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
-        }
-      ],
-      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
     }
   ],
   "free_models": {
-    "fetched_at": "2026-12-22T07:48:21+00:00",
-    "total": 2387,
-    "free": 36,
+    "fetched_at": "2026-12-23T03:41:06+00:00",
+    "total": 2389,
+    "free": 37,
     "new": 0,
     "raw": 81,
     "sources": {
       "OpenRouter": {
         "total": 488,
-        "free": 8,
+        "free": 9,
         "new": 0
       },
       "魔搭": {
@@ -1650,13 +1693,13 @@
         "new": 0
       },
       "Vercel": {
-        "total": 566,
+        "total": 570,
         "free": 2,
         "new": 0
       },
       "Kilo": {
-        "total": 480,
-        "free": 5,
+        "total": 478,
+        "free": 6,
         "new": 0
       },
       "OpenCode": {
@@ -1763,6 +1806,24 @@
         "reasoning": false,
         "modality": "",
         "description": ""
+      },
+      {
+        "id": "particle-ai/particle-1:free",
+        "name": "Particle AI: Particle-1 (free)",
+        "provider": "particle-ai",
+        "url": "https://openrouter.ai/particle-ai/particle-1:free",
+        "source": "OpenRouter",
+        "sources": [
+          "OpenRouter",
+          "Kilo"
+        ],
+        "context": 1048576,
+        "created": "2026-10-28",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": true,
+        "modality": "text+image->text",
+        "description": "Particle-1 is a token-efficient agentic coding model from Particle AI, post-trained on DeepSeek V4.1 Flash. It is suited for software engineering wor…"
       },
       {
         "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -2302,7 +2363,18 @@
     ]
   },
   "pool_diff": {
-    "added": [],
+    "added": [
+      {
+        "id": "particle-ai/particle-1:free",
+        "name": "Particle AI: Particle-1 (free)",
+        "url": "https://openrouter.ai/particle-ai/particle-1:free",
+        "sources": [
+          "OpenRouter",
+          "Kilo"
+        ],
+        "created": "2026-10-28"
+      }
+    ],
     "removed": [],
     "domestic": {
       "added": [],
@@ -2313,7 +2385,7 @@
     "model_sources": {
       "OpenRouter": {
         "total": 488,
-        "free": 8,
+        "free": 9,
         "new": 0
       },
       "魔搭": {
@@ -2322,13 +2394,13 @@
         "new": 0
       },
       "Vercel": {
-        "total": 566,
+        "total": 570,
         "free": 2,
         "new": 0
       },
       "Kilo": {
-        "total": 480,
-        "free": 5,
+        "total": 478,
+        "free": 6,
         "new": 0
       },
       "OpenCode": {
@@ -2347,11 +2419,18 @@
         "new": 0
       }
     },
-    "model_total": 2387,
-    "model_merged": 36,
+    "model_total": 2389,
+    "model_merged": 37,
     "model_raw": 81
   },
   "history": [
+    {
+      "date": "2026-12-23",
+      "title": "免费 AI 模型日报：10 个近期大参数模型",
+      "channels": 16,
+      "models": 37,
+      "new_models": 1
+    },
     {
       "date": "2026-12-22",
       "title": "免费 AI 模型日报：10 个近期大参数模型",
