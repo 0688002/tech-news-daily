@@ -1,7 +1,7 @@
 {
   "kind": "freeai",
-  "date": "2026-12-23",
-  "generated_at": "2026-12-23T03:41:15",
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T03:44:08",
   "title": "免费 AI 模型日报：10 个近期大参数模型",
   "digest": "",
   "channels": {
@@ -422,7 +422,7 @@
       ],
       "context": 1048576,
       "created": "2026-10-28",
-      "is_new": true,
+      "is_new": false,
       "open_weight": false,
       "reasoning": true,
       "modality": "text+image->text",
@@ -1492,7 +1492,7 @@
       ],
       "context": 1048576,
       "created": "2026-10-28",
-      "is_new": true,
+      "is_new": false,
       "open_weight": false,
       "reasoning": true,
       "modality": "text+image->text",
@@ -1676,14 +1676,14 @@
     }
   ],
   "free_models": {
-    "fetched_at": "2026-12-23T03:41:06+00:00",
-    "total": 2389,
+    "fetched_at": "2026-12-24T03:43:59+00:00",
+    "total": 2395,
     "free": 37,
     "new": 0,
-    "raw": 81,
+    "raw": 80,
     "sources": {
       "OpenRouter": {
-        "total": 488,
+        "total": 489,
         "free": 9,
         "new": 0
       },
@@ -1693,22 +1693,22 @@
         "new": 0
       },
       "Vercel": {
-        "total": 570,
+        "total": 574,
         "free": 2,
         "new": 0
       },
       "Kilo": {
-        "total": 478,
+        "total": 479,
         "free": 6,
         "new": 0
       },
       "OpenCode": {
-        "total": 146,
+        "total": 145,
         "free": 4,
         "new": 0
       },
       "AirForce": {
-        "total": 663,
+        "total": 664,
         "free": 0,
         "new": 0
       },
@@ -2363,18 +2363,7 @@
     ]
   },
   "pool_diff": {
-    "added": [
-      {
-        "id": "particle-ai/particle-1:free",
-        "name": "Particle AI: Particle-1 (free)",
-        "url": "https://openrouter.ai/particle-ai/particle-1:free",
-        "sources": [
-          "OpenRouter",
-          "Kilo"
-        ],
-        "created": "2026-10-28"
-      }
-    ],
+    "added": [],
     "removed": [],
     "domestic": {
       "added": [],
@@ -2384,7 +2373,7 @@
   "sources": {
     "model_sources": {
       "OpenRouter": {
-        "total": 488,
+        "total": 489,
         "free": 9,
         "new": 0
       },
@@ -2394,22 +2383,22 @@
         "new": 0
       },
       "Vercel": {
-        "total": 570,
+        "total": 574,
         "free": 2,
         "new": 0
       },
       "Kilo": {
-        "total": 478,
+        "total": 479,
         "free": 6,
         "new": 0
       },
       "OpenCode": {
-        "total": 146,
+        "total": 145,
         "free": 4,
         "new": 0
       },
       "AirForce": {
-        "total": 663,
+        "total": 664,
         "free": 0,
         "new": 0
       },
@@ -2419,11 +2408,18 @@
         "new": 0
       }
     },
-    "model_total": 2389,
+    "model_total": 2395,
     "model_merged": 37,
-    "model_raw": 81
+    "model_raw": 80
   },
   "history": [
+    {
+      "date": "2026-12-24",
+      "title": "免费 AI 模型日报：10 个近期大参数模型",
+      "channels": 16,
+      "models": 37,
+      "new_models": 0
+    },
     {
       "date": "2026-12-23",
       "title": "免费 AI 模型日报：10 个近期大参数模型",
