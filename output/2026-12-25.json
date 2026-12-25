@@ -1,0 +1,171 @@
+{
+  "kind": "article",
+  "date": "2026-12-25",
+  "theme": "装机与工具",
+  "theme_key": "diy",
+  "cover": "2026-12-25-cover.png",
+  "generated_at": "2026-12-25T02:47:56",
+  "degraded": false,
+  "aigc": true,
+  "review_flags": [],
+  "sources": {
+    "量子位": 10,
+    "雷峰网": 0,
+    "InfoQ 中文": 10,
+    "开源中国": 12,
+    "Solidot": 10,
+    "阮一峰的网络日志": 1,
+    "V2EX": 8,
+    "少数派": 8,
+    "小众软件": 7,
+    "异次元软件": 2,
+    "IT之家": 10,
+    "爱范儿": 8,
+    "快科技": 10,
+    "蓝点网": 8,
+    "钛媒体": 6,
+    "极客公园": 0,
+    "掘金": 0,
+    "博客园": 10,
+    "SegmentFault": 3,
+    "美团技术团队": 6,
+    "GitHub Trending": 18,
+    "Reddit": 0,
+    "Hacker News": 45,
+    "AI 工具源": 31,
+    "YouTube": 24
+  },
+  "article": {
+    "title": "26B模型进笔记本、杀毒软件不再卡死Windows、装机新件盘点",
+    "digest": "26B参数推理模型压缩到4.8GB跑进MacBook Air，杀毒软件新架构告别内核挂起风险，还有新主板、迷你主机等装机新动向。",
+    "intro": "AI模型开始往本地设备里塞，系统底层工具也换了安全逻辑。本期围绕装机与工具主线，挑了5条内容：从能跑在笔记本上的大模型，到微软新安全平台，再到硬件厂商的新品与供应链消息。",
+    "cover_tag": "装机与工具",
+    "cover_text": "26B跑本地",
+    "cover_lines": [
+      "Neutrino-2",
+      "26B模型进MacBook"
+    ],
+    "items": [
+      {
+        "ref": 13,
+        "headline": "52GB压到4.8GB，26B模型跑上MacBook Air",
+        "category": "数码/硬件",
+        "summary": "Fermion Research 发布了 Neutrino-2 模型，这是一个 26.4B 参数的推理大模型。该模型通过自定义的底层压缩内核，将体积从原始的 52.14GB 压缩到了 4.8GB。压缩后的模型可以直接在没有风扇的 16GB 苹果 M5 MacBook Air 上本地运行。官方资料显示，这是基于 Thinking Machines Lab 开源的 Inkling-2-Mini 架构压缩而来。这意味着现在不需要昂贵的独立显卡也能在轻薄本上跑起百亿级别参数的模型，本地离线推理的门槛进一步降低。",
+        "insight": "本地跑大模型的门槛又低了一截，适合想折腾离线环境的开发者。",
+        "cn_impact": "暂无国内信息，但该架构对本地算力要求低，国内 M 系列 Mac 用户可直接使用。",
+        "tags": [
+          "AI",
+          "本地运行",
+          "MacBook"
+        ],
+        "source": "快科技",
+        "url": "https://news.mydrivers.com/1/1175/1175982.htm",
+        "domestic": true,
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "52GB压到4.8GB！26B模型跑上MacBook Air飙百词"
+      },
+      {
+        "ref": 14,
+        "headline": "微软推新平台，杀毒软件崩了不再拖死 Windows",
+        "category": "系统/装机",
+        "summary": "微软正在推动杀毒软件减少对系统内核的依赖，新平台名为终端安全平台（WESP）。比特梵德、ESET 等开发商已经开始适配。WESP 已经通过 11 月更新在 Windows 11 25H2 和 26H2 版本中推出。过去如果杀毒软件的核心驱动发生崩溃，很容易直接导致系统死机蓝屏。新平台架构调整后，杀软的崩溃被隔离处理，不再拖累整个操作系统。对于长期被杀毒软件误杀或死机困扰的用户，系统底层的稳定性会有实打实的提升。",
+        "insight": "减少死机的实用改进，日常装机和系统维护会少点麻烦。",
+        "cn_impact": "国内 Windows 用户升级 25H2/26H2 并更新杀软后，稳定性会提升。",
+        "tags": [
+          "系统/装机",
+          "Windows",
+          "安全"
+        ],
+        "source": "蓝点网",
+        "url": "https://www.landian.news/archives/156554.html",
+        "domestic": true,
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "微软推动杀毒软件减少对内核的依赖 比特梵德等开发商已开始适配新平台"
+      },
+      {
+        "ref": 16,
+        "headline": "技嘉新 Z990 主板：背面走线，颜值党狂喜",
+        "category": "数码/硬件",
+        "summary": "技嘉公布了新一代 Z990 AORUS STEALTH DUO X ICE 主板的预热视频，计划在下个 CES 展示。新主板采用 Z990 芯片组与 LGA 1954 插槽，支持第四代酷睿 Ultra 桌面处理器。为了减少机箱正面的线材，技嘉将 24Pin 主板供电、USB 前置接口等改到背面走线，并采用了双内存插槽布局。外观主打白色，大面积散热装甲覆盖 PCB。对于追求机箱整洁度、喜欢全白配色的装机玩家，这种背插设计能省下不少理线时间，也更容易塞进小机箱。",
+        "insight": "背插设计让理线轻松，适合颜值党和小机箱玩家。",
+        "cn_impact": "暂无国内信息，Z990 平台国内同步发售。",
+        "tags": [
+          "数码/硬件",
+          "主板",
+          "装机"
+        ],
+        "source": "快科技",
+        "url": "https://news.mydrivers.com/1/1175/1175973.htm",
+        "domestic": true,
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "为装机颜值党打造！技嘉新一代Z990主板亮相：背插、超频两手抓"
+      },
+      {
+        "ref": 21,
+        "headline": "内存和 SSD 要降价了，集邦预测 2027 年底见效",
+        "category": "数码/硬件",
+        "summary": "集邦咨询发布报告，预测消费级内存价格有望在 2027 年底下降，固态硬盘（SSD）的价格下降可能会更快。报告指出，NAND 闪存市场在 2027 年可能会转为轻度供过于求的局面，而 DRAM 供应紧张的状况也将缓解。预计 SSD 产品从 2027 年上半年开始陆续降价，消费级内存则要等到年底。对于计划升级内存和固态硬盘的玩家，现在可以先观望，等半年到一年后有价格优势时再动手，没必要在这个节点去加钱囤货。",
+        "insight": "给装机党吃颗定心丸，想换固态和内存的可以晚点再买。",
+        "cn_impact": "国内硬件价格通常同步国际走势，囤货需求不强的可以等等看。",
+        "tags": [
+          "数码/硬件",
+          "内存",
+          "固态硬盘"
+        ],
+        "source": "蓝点网",
+        "url": "https://www.landian.news/archives/156556.html",
+        "domestic": true,
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "集邦咨询预测消费级内存价格有望在2027年底下降 固态硬盘价格下降或许会更快"
+      },
+      {
+        "ref": 8,
+        "headline": "paperclipai/paperclip：The open-source app everyone uses to…",
+        "category": "AI",
+        "summary": "GitHub 上的开源项目 Paperclip 专门用于在办公环境中管理 AI Agent。该项目已拥有 124,000 多个 star，使用 TypeScript 编写，最近一次代码推送在 12 月 25 日。它支持 Agent 编排、Agent 技能管理和多智能体协同。如果你平时写代码喜欢折腾 Agent 框架，但不想被各种杂乱的脚本困扰，可以看看这个工具。它提供了一套现成的调度机制，适合用来管理多个 LLM 任务的执行流，把散落的 Agent 统一在一个应用里跑起来。",
+        "insight": "管 Agent 的开源利器，写后端和 AI 应用的人值得一试。",
+        "cn_impact": "开源项目国内可直接部署，TypeScript 技术栈在国内也较普及。",
+        "tags": [
+          "开源/编程",
+          "AI",
+          "Agent"
+        ],
+        "source": "GitHub·AI 工具",
+        "url": "https://github.com/paperclipai/paperclip",
+        "domestic": false,
+        "repo": "paperclipai/paperclip",
+        "stars": 124193,
+        "language": "TypeScript",
+        "today_stars": 0,
+        "title_original": "paperclipai/paperclip：The open-source app everyone uses to manage agents at work",
+        "fact_warnings": [
+          "headline：12万"
+        ],
+        "image_path": "../images/2026-12-25/05-paperclipai-paperclip.jpg"
+      }
+    ],
+    "closing": "本地算力越来越强，系统工具越来越稳，装机硬件选择也多了。面对这波降价和新硬件，你打算在什么时机把机箱里的东西换一波？",
+    "editor_note": "本文信息来自公开报道与开源社区，由 AI 辅助整理，细节以原文为准。",
+    "theme": "装机与工具",
+    "theme_key": "diy",
+    "aigc": true,
+    "fact_warnings": [
+      "第 5 条 headline：12万"
+    ],
+    "compliance_notes": [],
+    "review_flags": [],
+    "date": "2026-12-25"
+  }
+}
