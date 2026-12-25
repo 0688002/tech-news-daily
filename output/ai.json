@@ -1,7 +1,7 @@
 {
   "kind": "freeai",
-  "date": "2026-12-24",
-  "generated_at": "2026-12-24T03:44:08",
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T03:24:21",
   "title": "免费 AI 模型日报：10 个近期大参数模型",
   "digest": "",
   "channels": {
@@ -204,6 +204,36 @@
         "is_new": false
       },
       {
+        "name": "Opencode",
+        "region": "海外",
+        "group": "长期免费模型",
+        "method": "免费模型",
+        "models": "big-pickle、deepseek-v4.1-flash-free、flint-v1.1-free 等 8 个",
+        "quota": "限速免费，具体额度以控制台为准",
+        "quota_source": "",
+        "quota_checked": "2026-12-22",
+        "api_base": "",
+        "console": "",
+        "note": "",
+        "auto": true,
+        "is_new": true
+      },
+      {
+        "name": "Opencode Go",
+        "region": "海外",
+        "group": "长期免费模型",
+        "method": "免费模型",
+        "models": "beam-contributor、iceman-contributor-free",
+        "quota": "限速免费，具体额度以控制台为准",
+        "quota_source": "",
+        "quota_checked": "2026-12-22",
+        "api_base": "",
+        "console": "",
+        "note": "",
+        "auto": true,
+        "is_new": true
+      },
+      {
         "name": "PublicAI",
         "region": "海外",
         "group": "长期免费模型",
@@ -252,6 +282,33 @@
   },
   "models": [
     {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017:auto",
+      "name": "DeepSeek-V4.1-Flash-1017:auto",
+      "provider": "deepseek-ai",
+      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-12-15",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
       "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "name": "DeepSeek-V4.1-Flash-1214",
       "provider": "deepseek-ai",
@@ -263,6 +320,60 @@
       "context": 0,
       "created": "2026-12-14",
       "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "XingChen-AGI/Xing4.0-29B-A4B:auto",
+      "name": "Xing4.0-29B-A4B:auto",
+      "provider": "XingChen-AGI",
+      "url": "https://modelscope.cn/models/XingChen-AGI/Xing4.0-29B-A4B:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-12-09",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "Qwen/Qwen4-35B-A3B:auto",
+      "name": "Qwen4-35B-A3B:auto",
+      "provider": "Qwen",
+      "url": "https://modelscope.cn/models/Qwen/Qwen4-35B-A3B:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-12-04",
+      "is_new": true,
       "open_weight": false,
       "reasoning": false,
       "modality": "",
@@ -357,6 +468,33 @@
       "quota": "OpenRouter：免费模型 20 次/分；累计充值 <$10 时 50 次/天，≥$10 时 1000 次/天；Vercel AI Gateway：每月 $5 免费额度，仅限 Free Tier 模型；按模型限速；Kilo Code Gateway：isFree 模型限速免费，具体数值以平台为准；OpenCode Zen：free 档模型限速免费；免费对话模型需在 OpenCode 客户端内调用"
     },
     {
+      "id": "XingChen-AGI/Xing4.1-Preview:auto",
+      "name": "Xing4.1-Preview:auto",
+      "provider": "XingChen-AGI",
+      "url": "https://modelscope.cn/models/XingChen-AGI/Xing4.1-Preview:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-11-30",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
       "id": "XingChen-AGI/Xing4.1-Preview",
       "name": "Xing4.1-Preview",
       "provider": "XingChen-AGI",
@@ -444,6 +582,33 @@
         }
       ],
       "quota": "OpenRouter：免费模型 20 次/分；累计充值 <$10 时 50 次/天，≥$10 时 1000 次/天；Kilo Code Gateway：isFree 模型限速免费，具体数值以平台为准"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+      "name": "DeepSeek-V4.1-Flash-1214:auto",
+      "provider": "deepseek-ai",
+      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-10-19",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
     },
     {
       "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -570,6 +735,33 @@
       "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
     },
     {
+      "id": "nex-agi/Nex-N2.5-Pro:auto",
+      "name": "Nex-N2.5-Pro:auto",
+      "provider": "nex-agi",
+      "url": "https://modelscope.cn/models/nex-agi/Nex-N2.5-Pro:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-09-11",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
       "id": "deepseek-ai/DeepSeek-V4.1-Flash",
       "name": "DeepSeek-V4.1-Flash",
       "provider": "deepseek-ai",
@@ -632,6 +824,33 @@
       "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
     },
     {
+      "id": "Qwen/Qwen3.8-Flash-Next:auto",
+      "name": "Qwen3.8-Flash-Next:auto",
+      "provider": "Qwen",
+      "url": "https://modelscope.cn/models/Qwen/Qwen3.8-Flash-Next:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-08-26",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
       "id": "Qwen/Qwen3.8-Flash-Next",
       "name": "Qwen3.8-Flash-Next",
       "provider": "Qwen",
@@ -643,6 +862,33 @@
       "context": 0,
       "created": "2026-08-24",
       "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "Qwen/Qwen3.8-27B:auto",
+      "name": "Qwen3.8-27B:auto",
+      "provider": "Qwen",
+      "url": "https://modelscope.cn/models/Qwen/Qwen3.8-27B:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-08-19",
+      "is_new": true,
       "open_weight": false,
       "reasoning": false,
       "modality": "",
@@ -961,6 +1207,33 @@
       "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
     },
     {
+      "id": "Shanghai_AI_Laboratory/Intern-S2-Preview:auto",
+      "name": "Intern-S2-Preview:auto",
+      "provider": "Shanghai_AI_Laboratory",
+      "url": "https://modelscope.cn/models/Shanghai_AI_Laboratory/Intern-S2-Preview:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-05-15",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
       "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
       "name": "NVIDIA: Nemotron 3 Nano Omni (free)",
       "provider": "nvidia",
@@ -1239,6 +1512,87 @@
       "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
     },
     {
+      "id": "ZhipuAI/GLM-4.7-Flash:auto",
+      "name": "GLM-4.7-Flash:auto",
+      "provider": "ZhipuAI",
+      "url": "https://modelscope.cn/models/ZhipuAI/GLM-4.7-Flash:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-01-19",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "OpenGVLab/InternVL3_5-241B-A28B:auto",
+      "name": "InternVL3_5-241B-A28B:auto",
+      "provider": "OpenGVLab",
+      "url": "https://modelscope.cn/models/OpenGVLab/InternVL3_5-241B-A28B:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2025-09-29",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "Shanghai_AI_Laboratory/Intern-S1:auto",
+      "name": "Intern-S1:auto",
+      "provider": "Shanghai_AI_Laboratory",
+      "url": "https://modelscope.cn/models/Shanghai_AI_Laboratory/Intern-S1:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2025-09-29",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
       "id": "OpenGVLab/InternVL3_5-241B-A28B",
       "name": "InternVL3_5-241B-A28B",
       "provider": "OpenGVLab",
@@ -1277,6 +1631,33 @@
       "context": 0,
       "created": "2025-07-24",
       "is_new": false,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "MiniMax/MiniMax-M1-80k:auto",
+      "name": "MiniMax-M1-80k:auto",
+      "provider": "MiniMax",
+      "url": "https://modelscope.cn/models/MiniMax/MiniMax-M1-80k:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2025-06-29",
+      "is_new": true,
       "open_weight": false,
       "reasoning": false,
       "modality": "",
@@ -1345,9 +1726,1035 @@
         }
       ],
       "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "mistralai/Mistral-Large-Instruct-2407:auto",
+      "name": "Mistral-Large-Instruct-2407:auto",
+      "provider": "mistralai",
+      "url": "https://modelscope.cn/models/mistralai/Mistral-Large-Instruct-2407:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2024-06-30",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "MiniMax/MiniMax-M2.5:auto",
+      "name": "MiniMax-M2.5:auto",
+      "provider": "MiniMax",
+      "url": "https://modelscope.cn/models/MiniMax/MiniMax-M2.5:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "MiniMax/MiniMax-M2.7:auto",
+      "name": "MiniMax-M2.7:auto",
+      "provider": "MiniMax",
+      "url": "https://modelscope.cn/models/MiniMax/MiniMax-M2.7:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "MiniMax/MiniMax-M3:auto",
+      "name": "MiniMax-M3:auto",
+      "provider": "MiniMax",
+      "url": "https://modelscope.cn/models/MiniMax/MiniMax-M3:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "Qwen/Qwen3.5-122B-A10B:auto",
+      "name": "Qwen3.5-122B-A10B:auto",
+      "provider": "Qwen",
+      "url": "https://modelscope.cn/models/Qwen/Qwen3.5-122B-A10B:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "Qwen/Qwen3.5-27B:auto",
+      "name": "Qwen3.5-27B:auto",
+      "provider": "Qwen",
+      "url": "https://modelscope.cn/models/Qwen/Qwen3.5-27B:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "Qwen/Qwen3.5-35B-A3B:auto",
+      "name": "Qwen3.5-35B-A3B:auto",
+      "provider": "Qwen",
+      "url": "https://modelscope.cn/models/Qwen/Qwen3.5-35B-A3B:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "Qwen/Qwen3.5-397B-A17B:auto",
+      "name": "Qwen3.5-397B-A17B:auto",
+      "provider": "Qwen",
+      "url": "https://modelscope.cn/models/Qwen/Qwen3.5-397B-A17B:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "Shanghai_AI_Laboratory/Intern-S1-Pro:auto",
+      "name": "Intern-S1-Pro:auto",
+      "provider": "Shanghai_AI_Laboratory",
+      "url": "https://modelscope.cn/models/Shanghai_AI_Laboratory/Intern-S1-Pro:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "ZhipuAI/GLM-4.5:auto",
+      "name": "GLM-4.5:auto",
+      "provider": "ZhipuAI",
+      "url": "https://modelscope.cn/models/ZhipuAI/GLM-4.5:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "ZhipuAI/GLM-4.6:auto",
+      "name": "GLM-4.6:auto",
+      "provider": "ZhipuAI",
+      "url": "https://modelscope.cn/models/ZhipuAI/GLM-4.6:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "ZhipuAI/GLM-4.7:auto",
+      "name": "GLM-4.7:auto",
+      "provider": "ZhipuAI",
+      "url": "https://modelscope.cn/models/ZhipuAI/GLM-4.7:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "ZhipuAI/GLM-5.1:auto",
+      "name": "GLM-5.1:auto",
+      "provider": "ZhipuAI",
+      "url": "https://modelscope.cn/models/ZhipuAI/GLM-5.1:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "ZhipuAI/GLM-5.2:auto",
+      "name": "GLM-5.2:auto",
+      "provider": "ZhipuAI",
+      "url": "https://modelscope.cn/models/ZhipuAI/GLM-5.2:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "ZhipuAI/GLM-5.3-Flash:auto",
+      "name": "GLM-5.3-Flash:auto",
+      "provider": "ZhipuAI",
+      "url": "https://modelscope.cn/models/ZhipuAI/GLM-5.3-Flash:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "ZhipuAI/GLM-5.3:auto",
+      "name": "GLM-5.3:auto",
+      "provider": "ZhipuAI",
+      "url": "https://modelscope.cn/models/ZhipuAI/GLM-5.3:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "ZhipuAI/GLM-5.4:auto",
+      "name": "GLM-5.4:auto",
+      "provider": "ZhipuAI",
+      "url": "https://modelscope.cn/models/ZhipuAI/GLM-5.4:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "ZhipuAI/GLM-5:auto",
+      "name": "GLM-5:auto",
+      "provider": "ZhipuAI",
+      "url": "https://modelscope.cn/models/ZhipuAI/GLM-5:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-R1-0528:auto",
+      "name": "DeepSeek-R1-0528:auto",
+      "provider": "deepseek-ai",
+      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-R1-0528:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4-Flash-0731:auto",
+      "name": "DeepSeek-V4-Flash-0731:auto",
+      "provider": "deepseek-ai",
+      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Flash-0731:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4-Flash:auto",
+      "name": "DeepSeek-V4-Flash:auto",
+      "provider": "deepseek-ai",
+      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Flash:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4-Pro-0813:auto",
+      "name": "DeepSeek-V4-Pro-0813:auto",
+      "provider": "deepseek-ai",
+      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Pro-0813:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4-Pro:auto",
+      "name": "DeepSeek-V4-Pro:auto",
+      "provider": "deepseek-ai",
+      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Pro:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash:auto",
+      "name": "DeepSeek-V4.1-Flash:auto",
+      "provider": "deepseek-ai",
+      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "inclusionAI/Ling-2.6-1T:auto",
+      "name": "Ling-2.6-1T:auto",
+      "provider": "inclusionAI",
+      "url": "https://modelscope.cn/models/inclusionAI/Ling-2.6-1T:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "inclusionAI/Ling-2.6-flash:auto",
+      "name": "Ling-2.6-flash:auto",
+      "provider": "inclusionAI",
+      "url": "https://modelscope.cn/models/inclusionAI/Ling-2.6-flash:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "inclusionAI/Ling-3.0-flash:auto",
+      "name": "Ling-3.0-flash:auto",
+      "provider": "inclusionAI",
+      "url": "https://modelscope.cn/models/inclusionAI/Ling-3.0-flash:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "inclusionAI/Ring-2.6-1T:auto",
+      "name": "Ring-2.6-1T:auto",
+      "provider": "inclusionAI",
+      "url": "https://modelscope.cn/models/inclusionAI/Ring-2.6-1T:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "moonshotai/Kimi-K2.5:auto",
+      "name": "Kimi-K2.5:auto",
+      "provider": "moonshotai",
+      "url": "https://modelscope.cn/models/moonshotai/Kimi-K2.5:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "moonshotai/Kimi-K2.6:auto",
+      "name": "Kimi-K2.6:auto",
+      "provider": "moonshotai",
+      "url": "https://modelscope.cn/models/moonshotai/Kimi-K2.6:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "moonshotai/Kimi-K2.7-Code:auto",
+      "name": "Kimi-K2.7-Code:auto",
+      "provider": "moonshotai",
+      "url": "https://modelscope.cn/models/moonshotai/Kimi-K2.7-Code:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "moonshotai/Kimi-K3.1-Pro:auto",
+      "name": "Kimi-K3.1-Pro:auto",
+      "provider": "moonshotai",
+      "url": "https://modelscope.cn/models/moonshotai/Kimi-K3.1-Pro:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "moonshotai/Kimi-K3:auto",
+      "name": "Kimi-K3:auto",
+      "provider": "moonshotai",
+      "url": "https://modelscope.cn/models/moonshotai/Kimi-K3:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "stepfun-ai/Step-3.5-Flash:auto",
+      "name": "Step-3.5-Flash:auto",
+      "provider": "stepfun-ai",
+      "url": "https://modelscope.cn/models/stepfun-ai/Step-3.5-Flash:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "stepfun-ai/Step-3.7-Flash:auto",
+      "name": "Step-3.7-Flash:auto",
+      "provider": "stepfun-ai",
+      "url": "https://modelscope.cn/models/stepfun-ai/Step-3.7-Flash:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "stepfun-ai/Step-5-Preview:auto",
+      "name": "Step-5-Preview:auto",
+      "provider": "stepfun-ai",
+      "url": "https://modelscope.cn/models/stepfun-ai/Step-5-Preview:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
+      "id": "stepfun-ai/step3:auto",
+      "name": "step3:auto",
+      "provider": "stepfun-ai",
+      "url": "https://modelscope.cn/models/stepfun-ai/step3:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
     }
   ],
   "featured_models": [
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017:auto",
+      "name": "DeepSeek-V4.1-Flash-1017:auto",
+      "provider": "deepseek-ai",
+      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-12-15",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
     {
       "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "name": "DeepSeek-V4.1-Flash-1214",
@@ -1425,6 +2832,33 @@
         }
       ],
       "quota": "OpenRouter：免费模型 20 次/分；累计充值 <$10 时 50 次/天，≥$10 时 1000 次/天；Vercel AI Gateway：每月 $5 免费额度，仅限 Free Tier 模型；按模型限速；Kilo Code Gateway：isFree 模型限速免费，具体数值以平台为准；OpenCode Zen：free 档模型限速免费；免费对话模型需在 OpenCode 客户端内调用"
+    },
+    {
+      "id": "XingChen-AGI/Xing4.1-Preview:auto",
+      "name": "Xing4.1-Preview:auto",
+      "provider": "XingChen-AGI",
+      "url": "https://modelscope.cn/models/XingChen-AGI/Xing4.1-Preview:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-11-30",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
     },
     {
       "id": "XingChen-AGI/Xing4.1-Preview",
@@ -1516,6 +2950,33 @@
       "quota": "OpenRouter：免费模型 20 次/分；累计充值 <$10 时 50 次/天，≥$10 时 1000 次/天；Kilo Code Gateway：isFree 模型限速免费，具体数值以平台为准"
     },
     {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+      "name": "DeepSeek-V4.1-Flash-1214:auto",
+      "provider": "deepseek-ai",
+      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+      "source": "魔搭",
+      "sources": [
+        "魔搭"
+      ],
+      "context": 0,
+      "created": "2026-10-19",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": false,
+      "modality": "",
+      "description": "",
+      "quotas": [
+        {
+          "source": "魔搭",
+          "platform": "魔搭 ModelScope",
+          "kind": "每日免费额度",
+          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
+          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
+        }
+      ],
+      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
+    },
+    {
       "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "name": "DeepSeek-V4.1-Flash-1017",
       "provider": "deepseek-ai",
@@ -1584,103 +3045,14 @@
         }
       ],
       "quota": "OpenRouter：免费模型 20 次/分；累计充值 <$10 时 50 次/天，≥$10 时 1000 次/天；Kilo Code Gateway：isFree 模型限速免费，具体数值以平台为准；OpenCode Zen：free 档模型限速免费；免费对话模型需在 OpenCode 客户端内调用"
-    },
-    {
-      "id": "stepfun-ai/Step-5-Preview",
-      "name": "Step-5-Preview",
-      "provider": "stepfun-ai",
-      "url": "https://modelscope.cn/models/stepfun-ai/Step-5-Preview",
-      "source": "魔搭",
-      "sources": [
-        "魔搭"
-      ],
-      "context": 0,
-      "created": "2026-09-20",
-      "is_new": false,
-      "open_weight": false,
-      "reasoning": false,
-      "modality": "",
-      "description": "",
-      "quotas": [
-        {
-          "source": "魔搭",
-          "platform": "魔搭 ModelScope",
-          "kind": "每日免费额度",
-          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
-          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
-        }
-      ],
-      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
-    },
-    {
-      "id": "deepseek-ai/DeepSeek-V4.1-Flash",
-      "name": "DeepSeek-V4.1-Flash",
-      "provider": "deepseek-ai",
-      "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash",
-      "source": "魔搭",
-      "sources": [
-        "魔搭",
-        "OpenCode"
-      ],
-      "context": 200000,
-      "created": "2026-09-10",
-      "is_new": false,
-      "open_weight": true,
-      "reasoning": true,
-      "modality": "",
-      "description": "December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building",
-      "quotas": [
-        {
-          "source": "魔搭",
-          "platform": "魔搭 ModelScope",
-          "kind": "每日免费额度",
-          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
-          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
-        },
-        {
-          "source": "OpenCode",
-          "platform": "OpenCode Zen",
-          "kind": "免费层（限速）",
-          "quota": "free 档模型限速免费；免费对话模型需在 OpenCode 客户端内调用",
-          "quota_source": "https://opencode.ai/docs/zen/"
-        }
-      ],
-      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页；OpenCode Zen：free 档模型限速免费；免费对话模型需在 OpenCode 客户端内调用"
-    },
-    {
-      "id": "nex-agi/Nex-N2.5-Pro",
-      "name": "Nex-N2.5-Pro",
-      "provider": "nex-agi",
-      "url": "https://modelscope.cn/models/nex-agi/Nex-N2.5-Pro",
-      "source": "魔搭",
-      "sources": [
-        "魔搭"
-      ],
-      "context": 0,
-      "created": "2026-09-08",
-      "is_new": false,
-      "open_weight": false,
-      "reasoning": false,
-      "modality": "",
-      "description": "",
-      "quotas": [
-        {
-          "source": "魔搭",
-          "platform": "魔搭 ModelScope",
-          "kind": "每日免费额度",
-          "quota": "社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页",
-          "quota_source": "https://modelscope.cn/docs/model-service/API-Inference/intro"
-        }
-      ],
-      "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
     }
   ],
   "free_models": {
-    "fetched_at": "2026-12-24T03:43:59+00:00",
-    "total": 2395,
-    "free": 37,
+    "fetched_at": "2026-12-25T03:24:06+00:00",
+    "total": 2466,
+    "free": 87,
     "new": 0,
-    "raw": 80,
+    "raw": 147,
     "sources": {
       "OpenRouter": {
         "total": 489,
@@ -1688,17 +3060,17 @@
         "new": 0
       },
       "魔搭": {
-        "total": 43,
-        "free": 28,
+        "total": 112,
+        "free": 78,
         "new": 0
       },
       "Vercel": {
-        "total": 574,
+        "total": 575,
         "free": 2,
         "new": 0
       },
       "Kilo": {
-        "total": 479,
+        "total": 480,
         "free": 6,
         "new": 0
       },
@@ -1720,6 +3092,23 @@
     },
     "items": [
       {
+        "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017:auto",
+        "name": "DeepSeek-V4.1-Flash-1017:auto",
+        "provider": "deepseek-ai",
+        "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-12-15",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
         "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
         "name": "DeepSeek-V4.1-Flash-1214",
         "provider": "deepseek-ai",
@@ -1730,6 +3119,40 @@
         ],
         "context": 0,
         "created": "2026-12-14",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "XingChen-AGI/Xing4.0-29B-A4B:auto",
+        "name": "Xing4.0-29B-A4B:auto",
+        "provider": "XingChen-AGI",
+        "url": "https://modelscope.cn/models/XingChen-AGI/Xing4.0-29B-A4B:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-12-09",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "Qwen/Qwen4-35B-A3B:auto",
+        "name": "Qwen4-35B-A3B:auto",
+        "provider": "Qwen",
+        "url": "https://modelscope.cn/models/Qwen/Qwen4-35B-A3B:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-12-04",
         "is_new": false,
         "open_weight": false,
         "reasoning": false,
@@ -1772,6 +3195,23 @@
         "reasoning": true,
         "modality": "text->text",
         "description": "Flint 1.1 is an open-weight mixture-of-experts model from Recursive, with about 2.5B active parameters out of 39.8B total, built for coding agents. I…"
+      },
+      {
+        "id": "XingChen-AGI/Xing4.1-Preview:auto",
+        "name": "Xing4.1-Preview:auto",
+        "provider": "XingChen-AGI",
+        "url": "https://modelscope.cn/models/XingChen-AGI/Xing4.1-Preview:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-11-30",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
       },
       {
         "id": "XingChen-AGI/Xing4.1-Preview",
@@ -1824,6 +3264,23 @@
         "reasoning": true,
         "modality": "text+image->text",
         "description": "Particle-1 is a token-efficient agentic coding model from Particle AI, post-trained on DeepSeek V4.1 Flash. It is suited for software engineering wor…"
+      },
+      {
+        "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "name": "DeepSeek-V4.1-Flash-1214:auto",
+        "provider": "deepseek-ai",
+        "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-10-19",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
       },
       {
         "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
@@ -1896,6 +3353,23 @@
         "description": ""
       },
       {
+        "id": "nex-agi/Nex-N2.5-Pro:auto",
+        "name": "Nex-N2.5-Pro:auto",
+        "provider": "nex-agi",
+        "url": "https://modelscope.cn/models/nex-agi/Nex-N2.5-Pro:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-09-11",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
         "id": "deepseek-ai/DeepSeek-V4.1-Flash",
         "name": "DeepSeek-V4.1-Flash",
         "provider": "deepseek-ai",
@@ -1931,6 +3405,23 @@
         "description": ""
       },
       {
+        "id": "Qwen/Qwen3.8-Flash-Next:auto",
+        "name": "Qwen3.8-Flash-Next:auto",
+        "provider": "Qwen",
+        "url": "https://modelscope.cn/models/Qwen/Qwen3.8-Flash-Next:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-08-26",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
         "id": "Qwen/Qwen3.8-Flash-Next",
         "name": "Qwen3.8-Flash-Next",
         "provider": "Qwen",
@@ -1941,6 +3432,23 @@
         ],
         "context": 0,
         "created": "2026-08-24",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "Qwen/Qwen3.8-27B:auto",
+        "name": "Qwen3.8-27B:auto",
+        "provider": "Qwen",
+        "url": "https://modelscope.cn/models/Qwen/Qwen3.8-27B:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-08-19",
         "is_new": false,
         "open_weight": false,
         "reasoning": false,
@@ -2109,6 +3617,23 @@
         "name": "Intern-S2-Preview",
         "provider": "Shanghai_AI_Laboratory",
         "url": "https://modelscope.cn/models/Shanghai_AI_Laboratory/Intern-S2-Preview",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-05-15",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "Shanghai_AI_Laboratory/Intern-S2-Preview:auto",
+        "name": "Intern-S2-Preview:auto",
+        "provider": "Shanghai_AI_Laboratory",
+        "url": "https://modelscope.cn/models/Shanghai_AI_Laboratory/Intern-S2-Preview:auto",
         "source": "魔搭",
         "sources": [
           "魔搭"
@@ -2293,6 +3818,57 @@
         "description": ""
       },
       {
+        "id": "ZhipuAI/GLM-4.7-Flash:auto",
+        "name": "GLM-4.7-Flash:auto",
+        "provider": "ZhipuAI",
+        "url": "https://modelscope.cn/models/ZhipuAI/GLM-4.7-Flash:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2026-01-19",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "OpenGVLab/InternVL3_5-241B-A28B:auto",
+        "name": "InternVL3_5-241B-A28B:auto",
+        "provider": "OpenGVLab",
+        "url": "https://modelscope.cn/models/OpenGVLab/InternVL3_5-241B-A28B:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2025-09-29",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "Shanghai_AI_Laboratory/Intern-S1:auto",
+        "name": "Intern-S1:auto",
+        "provider": "Shanghai_AI_Laboratory",
+        "url": "https://modelscope.cn/models/Shanghai_AI_Laboratory/Intern-S1:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2025-09-29",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
         "id": "OpenGVLab/InternVL3_5-241B-A28B",
         "name": "InternVL3_5-241B-A28B",
         "provider": "OpenGVLab",
@@ -2320,6 +3896,23 @@
         ],
         "context": 0,
         "created": "2025-07-24",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "MiniMax/MiniMax-M1-80k:auto",
+        "name": "MiniMax-M1-80k:auto",
+        "provider": "MiniMax",
+        "url": "https://modelscope.cn/models/MiniMax/MiniMax-M1-80k:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2025-06-29",
         "is_new": false,
         "open_weight": false,
         "reasoning": false,
@@ -2359,11 +3952,1091 @@
         "reasoning": false,
         "modality": "",
         "description": ""
+      },
+      {
+        "id": "mistralai/Mistral-Large-Instruct-2407:auto",
+        "name": "Mistral-Large-Instruct-2407:auto",
+        "provider": "mistralai",
+        "url": "https://modelscope.cn/models/mistralai/Mistral-Large-Instruct-2407:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "2024-06-30",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "MiniMax/MiniMax-M2.5:auto",
+        "name": "MiniMax-M2.5:auto",
+        "provider": "MiniMax",
+        "url": "https://modelscope.cn/models/MiniMax/MiniMax-M2.5:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "MiniMax/MiniMax-M2.7:auto",
+        "name": "MiniMax-M2.7:auto",
+        "provider": "MiniMax",
+        "url": "https://modelscope.cn/models/MiniMax/MiniMax-M2.7:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "MiniMax/MiniMax-M3:auto",
+        "name": "MiniMax-M3:auto",
+        "provider": "MiniMax",
+        "url": "https://modelscope.cn/models/MiniMax/MiniMax-M3:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "Qwen/Qwen3.5-122B-A10B:auto",
+        "name": "Qwen3.5-122B-A10B:auto",
+        "provider": "Qwen",
+        "url": "https://modelscope.cn/models/Qwen/Qwen3.5-122B-A10B:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "Qwen/Qwen3.5-27B:auto",
+        "name": "Qwen3.5-27B:auto",
+        "provider": "Qwen",
+        "url": "https://modelscope.cn/models/Qwen/Qwen3.5-27B:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "Qwen/Qwen3.5-35B-A3B:auto",
+        "name": "Qwen3.5-35B-A3B:auto",
+        "provider": "Qwen",
+        "url": "https://modelscope.cn/models/Qwen/Qwen3.5-35B-A3B:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "Qwen/Qwen3.5-397B-A17B:auto",
+        "name": "Qwen3.5-397B-A17B:auto",
+        "provider": "Qwen",
+        "url": "https://modelscope.cn/models/Qwen/Qwen3.5-397B-A17B:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "Shanghai_AI_Laboratory/Intern-S1-Pro:auto",
+        "name": "Intern-S1-Pro:auto",
+        "provider": "Shanghai_AI_Laboratory",
+        "url": "https://modelscope.cn/models/Shanghai_AI_Laboratory/Intern-S1-Pro:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "ZhipuAI/GLM-4.5:auto",
+        "name": "GLM-4.5:auto",
+        "provider": "ZhipuAI",
+        "url": "https://modelscope.cn/models/ZhipuAI/GLM-4.5:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "ZhipuAI/GLM-4.6:auto",
+        "name": "GLM-4.6:auto",
+        "provider": "ZhipuAI",
+        "url": "https://modelscope.cn/models/ZhipuAI/GLM-4.6:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "ZhipuAI/GLM-4.7:auto",
+        "name": "GLM-4.7:auto",
+        "provider": "ZhipuAI",
+        "url": "https://modelscope.cn/models/ZhipuAI/GLM-4.7:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "ZhipuAI/GLM-5.1:auto",
+        "name": "GLM-5.1:auto",
+        "provider": "ZhipuAI",
+        "url": "https://modelscope.cn/models/ZhipuAI/GLM-5.1:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "ZhipuAI/GLM-5.2:auto",
+        "name": "GLM-5.2:auto",
+        "provider": "ZhipuAI",
+        "url": "https://modelscope.cn/models/ZhipuAI/GLM-5.2:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "ZhipuAI/GLM-5.3-Flash:auto",
+        "name": "GLM-5.3-Flash:auto",
+        "provider": "ZhipuAI",
+        "url": "https://modelscope.cn/models/ZhipuAI/GLM-5.3-Flash:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "ZhipuAI/GLM-5.3:auto",
+        "name": "GLM-5.3:auto",
+        "provider": "ZhipuAI",
+        "url": "https://modelscope.cn/models/ZhipuAI/GLM-5.3:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "ZhipuAI/GLM-5.4:auto",
+        "name": "GLM-5.4:auto",
+        "provider": "ZhipuAI",
+        "url": "https://modelscope.cn/models/ZhipuAI/GLM-5.4:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "ZhipuAI/GLM-5:auto",
+        "name": "GLM-5:auto",
+        "provider": "ZhipuAI",
+        "url": "https://modelscope.cn/models/ZhipuAI/GLM-5:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "deepseek-ai/DeepSeek-R1-0528:auto",
+        "name": "DeepSeek-R1-0528:auto",
+        "provider": "deepseek-ai",
+        "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-R1-0528:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "deepseek-ai/DeepSeek-V4-Flash-0731:auto",
+        "name": "DeepSeek-V4-Flash-0731:auto",
+        "provider": "deepseek-ai",
+        "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Flash-0731:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "deepseek-ai/DeepSeek-V4-Flash:auto",
+        "name": "DeepSeek-V4-Flash:auto",
+        "provider": "deepseek-ai",
+        "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Flash:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "deepseek-ai/DeepSeek-V4-Pro-0813:auto",
+        "name": "DeepSeek-V4-Pro-0813:auto",
+        "provider": "deepseek-ai",
+        "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Pro-0813:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "deepseek-ai/DeepSeek-V4-Pro:auto",
+        "name": "DeepSeek-V4-Pro:auto",
+        "provider": "deepseek-ai",
+        "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Pro:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "deepseek-ai/DeepSeek-V4.1-Flash:auto",
+        "name": "DeepSeek-V4.1-Flash:auto",
+        "provider": "deepseek-ai",
+        "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "inclusionAI/Ling-2.6-1T:auto",
+        "name": "Ling-2.6-1T:auto",
+        "provider": "inclusionAI",
+        "url": "https://modelscope.cn/models/inclusionAI/Ling-2.6-1T:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "inclusionAI/Ling-2.6-flash:auto",
+        "name": "Ling-2.6-flash:auto",
+        "provider": "inclusionAI",
+        "url": "https://modelscope.cn/models/inclusionAI/Ling-2.6-flash:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "inclusionAI/Ling-3.0-flash:auto",
+        "name": "Ling-3.0-flash:auto",
+        "provider": "inclusionAI",
+        "url": "https://modelscope.cn/models/inclusionAI/Ling-3.0-flash:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "inclusionAI/Ring-2.6-1T:auto",
+        "name": "Ring-2.6-1T:auto",
+        "provider": "inclusionAI",
+        "url": "https://modelscope.cn/models/inclusionAI/Ring-2.6-1T:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "moonshotai/Kimi-K2.5:auto",
+        "name": "Kimi-K2.5:auto",
+        "provider": "moonshotai",
+        "url": "https://modelscope.cn/models/moonshotai/Kimi-K2.5:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "moonshotai/Kimi-K2.6:auto",
+        "name": "Kimi-K2.6:auto",
+        "provider": "moonshotai",
+        "url": "https://modelscope.cn/models/moonshotai/Kimi-K2.6:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "moonshotai/Kimi-K2.7-Code:auto",
+        "name": "Kimi-K2.7-Code:auto",
+        "provider": "moonshotai",
+        "url": "https://modelscope.cn/models/moonshotai/Kimi-K2.7-Code:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "moonshotai/Kimi-K3.1-Pro:auto",
+        "name": "Kimi-K3.1-Pro:auto",
+        "provider": "moonshotai",
+        "url": "https://modelscope.cn/models/moonshotai/Kimi-K3.1-Pro:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "moonshotai/Kimi-K3:auto",
+        "name": "Kimi-K3:auto",
+        "provider": "moonshotai",
+        "url": "https://modelscope.cn/models/moonshotai/Kimi-K3:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "stepfun-ai/Step-3.5-Flash:auto",
+        "name": "Step-3.5-Flash:auto",
+        "provider": "stepfun-ai",
+        "url": "https://modelscope.cn/models/stepfun-ai/Step-3.5-Flash:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "stepfun-ai/Step-3.7-Flash:auto",
+        "name": "Step-3.7-Flash:auto",
+        "provider": "stepfun-ai",
+        "url": "https://modelscope.cn/models/stepfun-ai/Step-3.7-Flash:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "stepfun-ai/Step-5-Preview:auto",
+        "name": "Step-5-Preview:auto",
+        "provider": "stepfun-ai",
+        "url": "https://modelscope.cn/models/stepfun-ai/Step-5-Preview:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
+      },
+      {
+        "id": "stepfun-ai/step3:auto",
+        "name": "step3:auto",
+        "provider": "stepfun-ai",
+        "url": "https://modelscope.cn/models/stepfun-ai/step3:auto",
+        "source": "魔搭",
+        "sources": [
+          "魔搭"
+        ],
+        "context": 0,
+        "created": "",
+        "is_new": false,
+        "open_weight": false,
+        "reasoning": false,
+        "modality": "",
+        "description": ""
       }
     ]
   },
   "pool_diff": {
-    "added": [],
+    "added": [
+      {
+        "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017:auto",
+        "name": "DeepSeek-V4.1-Flash-1017:auto",
+        "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": "2026-12-15"
+      },
+      {
+        "id": "XingChen-AGI/Xing4.0-29B-A4B:auto",
+        "name": "Xing4.0-29B-A4B:auto",
+        "url": "https://modelscope.cn/models/XingChen-AGI/Xing4.0-29B-A4B:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": "2026-12-09"
+      },
+      {
+        "id": "Qwen/Qwen4-35B-A3B:auto",
+        "name": "Qwen4-35B-A3B:auto",
+        "url": "https://modelscope.cn/models/Qwen/Qwen4-35B-A3B:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": "2026-12-04"
+      },
+      {
+        "id": "XingChen-AGI/Xing4.1-Preview:auto",
+        "name": "Xing4.1-Preview:auto",
+        "url": "https://modelscope.cn/models/XingChen-AGI/Xing4.1-Preview:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": "2026-11-30"
+      },
+      {
+        "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "name": "DeepSeek-V4.1-Flash-1214:auto",
+        "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": "2026-10-19"
+      },
+      {
+        "id": "nex-agi/Nex-N2.5-Pro:auto",
+        "name": "Nex-N2.5-Pro:auto",
+        "url": "https://modelscope.cn/models/nex-agi/Nex-N2.5-Pro:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": "2026-09-11"
+      },
+      {
+        "id": "Qwen/Qwen3.8-Flash-Next:auto",
+        "name": "Qwen3.8-Flash-Next:auto",
+        "url": "https://modelscope.cn/models/Qwen/Qwen3.8-Flash-Next:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": "2026-08-26"
+      },
+      {
+        "id": "Qwen/Qwen3.8-27B:auto",
+        "name": "Qwen3.8-27B:auto",
+        "url": "https://modelscope.cn/models/Qwen/Qwen3.8-27B:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": "2026-08-19"
+      },
+      {
+        "id": "Shanghai_AI_Laboratory/Intern-S2-Preview:auto",
+        "name": "Intern-S2-Preview:auto",
+        "url": "https://modelscope.cn/models/Shanghai_AI_Laboratory/Intern-S2-Preview:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": "2026-05-15"
+      },
+      {
+        "id": "ZhipuAI/GLM-4.7-Flash:auto",
+        "name": "GLM-4.7-Flash:auto",
+        "url": "https://modelscope.cn/models/ZhipuAI/GLM-4.7-Flash:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": "2026-01-19"
+      },
+      {
+        "id": "OpenGVLab/InternVL3_5-241B-A28B:auto",
+        "name": "InternVL3_5-241B-A28B:auto",
+        "url": "https://modelscope.cn/models/OpenGVLab/InternVL3_5-241B-A28B:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": "2025-09-29"
+      },
+      {
+        "id": "Shanghai_AI_Laboratory/Intern-S1:auto",
+        "name": "Intern-S1:auto",
+        "url": "https://modelscope.cn/models/Shanghai_AI_Laboratory/Intern-S1:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": "2025-09-29"
+      },
+      {
+        "id": "MiniMax/MiniMax-M1-80k:auto",
+        "name": "MiniMax-M1-80k:auto",
+        "url": "https://modelscope.cn/models/MiniMax/MiniMax-M1-80k:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": "2025-06-29"
+      },
+      {
+        "id": "mistralai/Mistral-Large-Instruct-2407:auto",
+        "name": "Mistral-Large-Instruct-2407:auto",
+        "url": "https://modelscope.cn/models/mistralai/Mistral-Large-Instruct-2407:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": "2024-06-30"
+      },
+      {
+        "id": "MiniMax/MiniMax-M2.5:auto",
+        "name": "MiniMax-M2.5:auto",
+        "url": "https://modelscope.cn/models/MiniMax/MiniMax-M2.5:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "MiniMax/MiniMax-M2.7:auto",
+        "name": "MiniMax-M2.7:auto",
+        "url": "https://modelscope.cn/models/MiniMax/MiniMax-M2.7:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "MiniMax/MiniMax-M3:auto",
+        "name": "MiniMax-M3:auto",
+        "url": "https://modelscope.cn/models/MiniMax/MiniMax-M3:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "Qwen/Qwen3.5-122B-A10B:auto",
+        "name": "Qwen3.5-122B-A10B:auto",
+        "url": "https://modelscope.cn/models/Qwen/Qwen3.5-122B-A10B:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "Qwen/Qwen3.5-27B:auto",
+        "name": "Qwen3.5-27B:auto",
+        "url": "https://modelscope.cn/models/Qwen/Qwen3.5-27B:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "Qwen/Qwen3.5-35B-A3B:auto",
+        "name": "Qwen3.5-35B-A3B:auto",
+        "url": "https://modelscope.cn/models/Qwen/Qwen3.5-35B-A3B:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "Qwen/Qwen3.5-397B-A17B:auto",
+        "name": "Qwen3.5-397B-A17B:auto",
+        "url": "https://modelscope.cn/models/Qwen/Qwen3.5-397B-A17B:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "Shanghai_AI_Laboratory/Intern-S1-Pro:auto",
+        "name": "Intern-S1-Pro:auto",
+        "url": "https://modelscope.cn/models/Shanghai_AI_Laboratory/Intern-S1-Pro:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "ZhipuAI/GLM-4.5:auto",
+        "name": "GLM-4.5:auto",
+        "url": "https://modelscope.cn/models/ZhipuAI/GLM-4.5:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "ZhipuAI/GLM-4.6:auto",
+        "name": "GLM-4.6:auto",
+        "url": "https://modelscope.cn/models/ZhipuAI/GLM-4.6:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "ZhipuAI/GLM-4.7:auto",
+        "name": "GLM-4.7:auto",
+        "url": "https://modelscope.cn/models/ZhipuAI/GLM-4.7:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "ZhipuAI/GLM-5.1:auto",
+        "name": "GLM-5.1:auto",
+        "url": "https://modelscope.cn/models/ZhipuAI/GLM-5.1:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "ZhipuAI/GLM-5.2:auto",
+        "name": "GLM-5.2:auto",
+        "url": "https://modelscope.cn/models/ZhipuAI/GLM-5.2:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "ZhipuAI/GLM-5.3-Flash:auto",
+        "name": "GLM-5.3-Flash:auto",
+        "url": "https://modelscope.cn/models/ZhipuAI/GLM-5.3-Flash:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "ZhipuAI/GLM-5.3:auto",
+        "name": "GLM-5.3:auto",
+        "url": "https://modelscope.cn/models/ZhipuAI/GLM-5.3:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "ZhipuAI/GLM-5.4:auto",
+        "name": "GLM-5.4:auto",
+        "url": "https://modelscope.cn/models/ZhipuAI/GLM-5.4:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "ZhipuAI/GLM-5:auto",
+        "name": "GLM-5:auto",
+        "url": "https://modelscope.cn/models/ZhipuAI/GLM-5:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "deepseek-ai/DeepSeek-R1-0528:auto",
+        "name": "DeepSeek-R1-0528:auto",
+        "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-R1-0528:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "deepseek-ai/DeepSeek-V4-Flash-0731:auto",
+        "name": "DeepSeek-V4-Flash-0731:auto",
+        "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Flash-0731:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "deepseek-ai/DeepSeek-V4-Flash:auto",
+        "name": "DeepSeek-V4-Flash:auto",
+        "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Flash:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "deepseek-ai/DeepSeek-V4-Pro-0813:auto",
+        "name": "DeepSeek-V4-Pro-0813:auto",
+        "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Pro-0813:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "deepseek-ai/DeepSeek-V4-Pro:auto",
+        "name": "DeepSeek-V4-Pro:auto",
+        "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Pro:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "deepseek-ai/DeepSeek-V4.1-Flash:auto",
+        "name": "DeepSeek-V4.1-Flash:auto",
+        "url": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "inclusionAI/Ling-2.6-1T:auto",
+        "name": "Ling-2.6-1T:auto",
+        "url": "https://modelscope.cn/models/inclusionAI/Ling-2.6-1T:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "inclusionAI/Ling-2.6-flash:auto",
+        "name": "Ling-2.6-flash:auto",
+        "url": "https://modelscope.cn/models/inclusionAI/Ling-2.6-flash:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "inclusionAI/Ling-3.0-flash:auto",
+        "name": "Ling-3.0-flash:auto",
+        "url": "https://modelscope.cn/models/inclusionAI/Ling-3.0-flash:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "inclusionAI/Ring-2.6-1T:auto",
+        "name": "Ring-2.6-1T:auto",
+        "url": "https://modelscope.cn/models/inclusionAI/Ring-2.6-1T:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "moonshotai/Kimi-K2.5:auto",
+        "name": "Kimi-K2.5:auto",
+        "url": "https://modelscope.cn/models/moonshotai/Kimi-K2.5:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "moonshotai/Kimi-K2.6:auto",
+        "name": "Kimi-K2.6:auto",
+        "url": "https://modelscope.cn/models/moonshotai/Kimi-K2.6:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "moonshotai/Kimi-K2.7-Code:auto",
+        "name": "Kimi-K2.7-Code:auto",
+        "url": "https://modelscope.cn/models/moonshotai/Kimi-K2.7-Code:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "moonshotai/Kimi-K3.1-Pro:auto",
+        "name": "Kimi-K3.1-Pro:auto",
+        "url": "https://modelscope.cn/models/moonshotai/Kimi-K3.1-Pro:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "moonshotai/Kimi-K3:auto",
+        "name": "Kimi-K3:auto",
+        "url": "https://modelscope.cn/models/moonshotai/Kimi-K3:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "stepfun-ai/Step-3.5-Flash:auto",
+        "name": "Step-3.5-Flash:auto",
+        "url": "https://modelscope.cn/models/stepfun-ai/Step-3.5-Flash:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "stepfun-ai/Step-3.7-Flash:auto",
+        "name": "Step-3.7-Flash:auto",
+        "url": "https://modelscope.cn/models/stepfun-ai/Step-3.7-Flash:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "stepfun-ai/Step-5-Preview:auto",
+        "name": "Step-5-Preview:auto",
+        "url": "https://modelscope.cn/models/stepfun-ai/Step-5-Preview:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      },
+      {
+        "id": "stepfun-ai/step3:auto",
+        "name": "step3:auto",
+        "url": "https://modelscope.cn/models/stepfun-ai/step3:auto",
+        "sources": [
+          "魔搭"
+        ],
+        "created": ""
+      }
+    ],
     "removed": [],
     "domestic": {
       "added": [],
@@ -2378,17 +5051,17 @@
         "new": 0
       },
       "魔搭": {
-        "total": 43,
-        "free": 28,
+        "total": 112,
+        "free": 78,
         "new": 0
       },
       "Vercel": {
-        "total": 574,
+        "total": 575,
         "free": 2,
         "new": 0
       },
       "Kilo": {
-        "total": 479,
+        "total": 480,
         "free": 6,
         "new": 0
       },
@@ -2408,11 +5081,18 @@
         "new": 0
       }
     },
-    "model_total": 2395,
-    "model_merged": 37,
-    "model_raw": 80
+    "model_total": 2466,
+    "model_merged": 87,
+    "model_raw": 147
   },
   "history": [
+    {
+      "date": "2026-12-25",
+      "title": "免费 AI 模型日报：10 个近期大参数模型",
+      "channels": 18,
+      "models": 87,
+      "new_models": 50
+    },
     {
       "date": "2026-12-24",
       "title": "免费 AI 模型日报：10 个近期大参数模型",
@@ -2480,6 +5160,8 @@
       "Mistral",
       "OpenCode Zen",
       "OpenRouter",
+      "Opencode",
+      "Opencode Go",
       "PublicAI",
       "Together AI",
       "Vercel AI Gateway"
