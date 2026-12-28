@@ -1,0 +1,163 @@
+{
+  "kind": "article",
+  "date": "2026-12-28",
+  "theme": "AI 周报",
+  "theme_key": "ai",
+  "cover": "2026-12-28-cover.png",
+  "generated_at": "2026-12-28T02:26:22",
+  "degraded": false,
+  "aigc": true,
+  "review_flags": [],
+  "sources": {
+    "量子位": 10,
+    "雷峰网": 0,
+    "InfoQ 中文": 10,
+    "开源中国": 8,
+    "Solidot": 8,
+    "阮一峰的网络日志": 0,
+    "V2EX": 8,
+    "少数派": 3,
+    "小众软件": 7,
+    "异次元软件": 1,
+    "IT之家": 10,
+    "爱范儿": 4,
+    "快科技": 10,
+    "蓝点网": 3,
+    "钛媒体": 6,
+    "极客公园": 0,
+    "掘金": 10,
+    "博客园": 10,
+    "SegmentFault": 1,
+    "美团技术团队": 6,
+    "Reddit": 0,
+    "Hacker News": 45,
+    "GitHub Trending": 13,
+    "AI 工具源": 25,
+    "YouTube": 26
+  },
+  "article": {
+    "title": "Claude Code 观点与 Agent 工具链：AI 编程下半场",
+    "digest": "Claude Code 负责人直言多 Agent 和 RAG 的问题，开源社区迅速给出落地工具；蚂蚁百灵发布新 Flash 模型，Qwen4 开启本地部署实践。",
+    "intro": "行业还在争论多 Agent 是否伪命题时，开源社区已经把“反内卷”的工具写进了 GitHub。一边是 AI 编程的架构路线之争，一边是国产大模型的快速迭代，AI 开发者的工具箱正在经历一轮洗牌。",
+    "cover_tag": "AI 工具链洗牌",
+    "cover_text": "代码反内卷",
+    "cover_lines": [
+      "Claude Code",
+      "暴论与工具"
+    ],
+    "items": [
+      {
+        "ref": 20,
+        "headline": "Claude Code 创始人：多 Agent 没涌现，RAG 不如纯文本",
+        "category": "AI",
+        "summary": "Claude Code 之父在访谈中抛出观点，直言当前多 Agent 架构并未产生真正的涌现能力，且 RAG（检索增强生成）在某些场景下效果不如直接处理纯文本。他认为优秀的 Agent 框架核心在于“狂删 Harness”（底层支撑逻辑），去掉多余的中间层。终极目标是亲手下架 Claude Code，让开发者不再依赖单一的 IDE 插件，而是构建属于自己的工作流。这种对当前主流 AI 编程范式的挑战，正在促使团队重新评估技术选型。",
+        "insight": "值得看，适合正在构建 Agent 工作流、思考技术选型的架构师。",
+        "cn_impact": "暂无国内信息",
+        "tags": [
+          "Agent",
+          "LLM"
+        ],
+        "source": "量子位",
+        "url": "https://www.qbitai.com/2026/12/519770.html",
+        "domestic": true,
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "暴论！Claude Code之父：多Agent没涌现，RAG不如纯文本，好框架都在狂删Harness"
+      },
+      {
+        "ref": 30,
+        "headline": "gstack 工具包：让 AI 写的代码不再让人提心吊胆",
+        "category": "开源/编程",
+        "summary": "garrytan 开发的 gstack 项目在 GitHub 斩获近 15 万星。它专为 Claude Code 等编程 Agent 设计，提供代码审查、QA 测试以及破坏性命令拦截。亮点是 PR 能携带“证据链”，开发者在合并 AI 生成的代码前，可以直观看到测试通过情况和潜在风险。对于习惯使用 AI 写代码但又不放心 AI 逻辑的后端开发者，这套工具提供了必要的信任基础，解决了“AI Slop”（低质量 AI 代码）流入生产环境的问题。",
+        "insight": "推荐用，适合重度使用 AI 编程助手、关注代码质量的开发者。",
+        "cn_impact": "暂无国内信息",
+        "tags": [
+          "GitHub",
+          "Agent Skill"
+        ],
+        "source": "GitHub·AI 工具",
+        "url": "https://github.com/garrytan/gstack",
+        "domestic": false,
+        "repo": "garrytan/gstack",
+        "stars": 146090,
+        "language": "TypeScript",
+        "today_stars": 0,
+        "title_original": "garrytan/gstack：Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
+        "image_path": "../images/2026-12-28/02-garrytan-gstack.jpg"
+      },
+      {
+        "ref": 25,
+        "headline": "蚂蚁百灵开源 Ling-3.3-flash，登顶 Flash 模型榜",
+        "category": "AI",
+        "summary": "蚂蚁百灵正式发布并开源了新一代 Flash 模型 Ling-3.3-flash。该模型在保持参数规模不变的前提下，智能水平登顶开源 Flash 模型榜单。对于国内开发者而言，这意味着在低成本、高并发的在线服务场景下，有了更优的开源选项。无需复杂的量化或微调，直接调用即可获得较好的推理能力，适合快速部署对延迟敏感的应用场景，降低了中小团队使用大模型的门槛。",
+        "insight": "推荐看，适合追求性价比、需要国产开源大模型落地的团队。",
+        "cn_impact": "国内直连可用，无需网络访问受限，支持中文。",
+        "tags": [
+          "开源模型",
+          "蚂蚁百灵"
+        ],
+        "source": "量子位",
+        "url": "https://www.qbitai.com/2026/12/519715.html",
+        "domestic": true,
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "蚂蚁百灵发布 Ling-3.3-flash：参数规模不变，智能水平登顶开源 Flash 模型榜"
+      },
+      {
+        "ref": 19,
+        "headline": "Qwen4-35B 本地部署实践：单卡跑通 1M 上下文",
+        "category": "AI",
+        "summary": "通义 Qwen4-35B-A3B 是一款 12 月推出的开源 MoE 模型，总参数 35B，但每 token 仅激活 3B 参数。它原生支持 1M 上下文，并具备图像与视频理解能力。掘金社区的部署实践记录显示，该模型在本地单卡环境下即可流畅运行。对于拥有高端显卡的个人开发者，这意味着可以把大模型数据完全留在本地，既保证了隐私安全，又能处理超长文档分析，是“折腾电脑”爱好者的新选择。",
+        "insight": "值得折腾，适合有显卡、想在本地跑大模型的极客。",
+        "cn_impact": "国内开源生态，代码与权重下载流畅。",
+        "tags": [
+          "本地部署",
+          "MoE"
+        ],
+        "source": "掘金",
+        "url": "https://juejin.cn/post/7723621169451810870",
+        "domestic": true,
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "Qwen4-35B-A3B 部署"
+      },
+      {
+        "ref": 17,
+        "headline": "枫树浏览器复活：Embiody 1.0 专为 AI 智能体设计",
+        "category": "软件/效率",
+        "summary": "老网民熟悉的枫树浏览器创始人翟俊龙推出了新浏览器 Embiody 1.0，支持 Windows 和 macOS。与 Chrome 等为人设计的浏览器不同，Embiody 的核心用户是 AI 智能体。它配套了 MCP 工具 BrowserDo，让 Agent 能更高效地与网页交互。这种“人机混合”的交互模式，旨在解决 Agent 在复杂网页环境中容易出现的定位和逻辑错误。对于正在做 RPA 或 Agent 开发的开发者，这是一个值得关注的工具变化。",
+        "insight": "有点意思，适合关注 Agent 基础设施、做自动化开发的程序员。",
+        "cn_impact": "国产项目，支持国内网络环境下载。",
+        "tags": [
+          "MCP",
+          "Browser"
+        ],
+        "source": "开源中国",
+        "url": "https://www.oschina.net/news/504568",
+        "domestic": true,
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "枫树浏览器创始人推出AI智能体专用浏览器Embiody 1.0，配套MCP工具BrowserDo"
+      }
+    ],
+    "closing": "AI 编程正在从“能用”走向“好用”，工具的细节越来越细。你在开发 Agent 时，最头疼的是模型幻觉还是工程实现的复杂度？欢迎留言。",
+    "editor_note": "本文信息来自公开报道与开源社区，由 AI 辅助整理，细节以原文为准。",
+    "theme": "AI 周报",
+    "theme_key": "ai",
+    "aigc": true,
+    "fact_warnings": [],
+    "compliance_notes": [
+      "cn_impact：已清理网络/营销腔"
+    ],
+    "review_flags": [],
+    "date": "2026-12-28"
+  }
+}
