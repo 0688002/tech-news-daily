@@ -1,0 +1,170 @@
+{
+  "kind": "article",
+  "date": "2026-12-29",
+  "theme": "技术精选",
+  "theme_key": "general",
+  "cover": "2026-12-29-cover.png",
+  "generated_at": "2026-12-29T04:26:46",
+  "degraded": false,
+  "aigc": true,
+  "review_flags": [],
+  "sources": {
+    "量子位": 10,
+    "雷峰网": 0,
+    "InfoQ 中文": 10,
+    "开源中国": 12,
+    "Solidot": 10,
+    "阮一峰的网络日志": 0,
+    "V2EX": 8,
+    "少数派": 7,
+    "小众软件": 7,
+    "异次元软件": 3,
+    "IT之家": 10,
+    "爱范儿": 8,
+    "快科技": 10,
+    "蓝点网": 8,
+    "钛媒体": 6,
+    "极客公园": 0,
+    "掘金": 0,
+    "博客园": 10,
+    "SegmentFault": 3,
+    "美团技术团队": 6,
+    "Reddit": 0,
+    "Hacker News": 45,
+    "GitHub Trending": 11,
+    "AI 工具源": 24,
+    "YouTube": 24
+  },
+  "article": {
+    "title": "摩尔线程堆 96GB 显存，Claude 封号风波与 Linux 手册停更",
+    "digest": "摩尔线程发布 96GB 显存游戏卡和 192GB 专业卡；Claude 账号因“识别用户国籍”被封；Linux man-pages 因缺钱停止维护；Anthropic 被指窃取研究员成果。",
+    "intro": "国产 GPU 靠显存容量切入本地大模型赛道，海外 AI 工具在权限与合规上动作频频，基础开源项目则面临资金断流的现实压力。这几件事横跨硬件、软件与基础设施，直接关联本地算力部署、工具账号安全及 Linux 维护状态。",
+    "cover_tag": "96GB显存",
+    "cover_text": "摩尔线程堆显存",
+    "cover_lines": [
+      "摩尔线程 MTT S180",
+      "96GB 显存发布"
+    ],
+    "items": [
+      {
+        "ref": 20,
+        "headline": "摩尔线程 S180 显卡 96GB 显存，AI 算力 920 TFLOPS",
+        "category": "数码/硬件",
+        "summary": "摩尔线程在 MUSA 开发者大会发布 MTT S180 全功能显卡，定位第四代 GPU，主打本地大模型、专业设计与 3A 游戏。核心卖点是 96GB 显存，对比 RTX 5090 的 32GB 和 RTX 5080 的 16GB 分别是 3 倍和 6 倍。渲染算力 57.6 TFLOPS，稠密 AI 算力 920 TFLOPS，显存带宽 920GB/s，支持硬件光追、AI 超分插帧。对本地跑大模型的用户，显存容量是硬门槛，单卡跑满 70B 参数模型更从容。",
+        "insight": "显存堆料对本地大模型友好，适合跑满参模型的用户。",
+        "cn_impact": "国内首发支持 Windows 和 WSL，面向个人智算场景。",
+        "tags": [
+          "摩尔线程",
+          "显卡",
+          "本地大模型"
+        ],
+        "source": "快科技",
+        "url": "https://news.mydrivers.com/1/1176/1176716.htm",
+        "domestic": true,
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "摩尔线程游戏显卡终于上新！MTT S180正式发布：显存是RTX 5090三倍、自研超分插帧"
+      },
+      {
+        "ref": 24,
+        "headline": "Claude 账号被“识别国籍”封禁，工具合规边界",
+        "category": "AI",
+        "summary": "这条记录把 LLM 服务的账号风控、地域限制和“AI 主动声明规则”放到一起：一旦后台策略和对话层文案联动，封号可以发生在单轮对话结束后。对依赖 Claude 做日常开发、文档生成的用户，账号资产和工具可替代性值得提前评估。",
+        "insight": "LLM 工具账号风险真实存在，关键项目别只绑一家。",
+        "cn_impact": "国内用户访问海外 LLM 工具的账号与合规风险需提前规划。",
+        "tags": [
+          "Claude",
+          "账号风控",
+          "合规"
+        ],
+        "source": "V2EX",
+        "url": "https://www.v2ex.com/t/1268439",
+        "domestic": true,
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "[程序员] claude 对话分享 -- 哈哈",
+        "fact_warnings": [
+          "summary：V2EX"
+        ]
+      },
+      {
+        "ref": 3,
+        "headline": "Linux man-pages 停更，维护资金断档",
+        "category": "开源/编程",
+        "summary": "LWN 报道 Linux man-pages 因资金不足不再维护，Hacker News 上 333 条讨论。man-pages 是传统 Unix 工具的手册页集合，很多工程师查命令用法、选项含义仍依赖它。停更意味着拼写错误、参数变更、新工具缺文档等问题不会再被集中修，发行版打包方得各自兜底。对日常敲 man 查命令的开发者，短期体验无感，长期文档可信度下降。",
+        "insight": "基础设施文档停更，长期依赖 man 查命令要留意。",
+        "cn_impact": "国内 Linux 发行版与用户仍需自行校对文档更新。",
+        "tags": [
+          "Linux",
+          "man-pages",
+          "开源维护"
+        ],
+        "source": "Hacker News",
+        "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan",
+        "domestic": false,
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "Linux man-pages are no longer maintained due to lack of funding"
+      },
+      {
+        "ref": 1,
+        "headline": "Claude Desktop 隐藏设备检查被质疑",
+        "category": "安全",
+        "summary": "Hacker News 热帖（784 分）讨论 Claude Desktop 是否存在“隐藏设备检查”，开源项目 Umber-Finch-check 用于检测本机是否运行了该检查。项目定位是帮助用户确认桌面客户端在后台收集或验证了什么。对关注端侧隐私、企业 DLP 政策的开发者，桌面 AI 工具的设备指纹、遥测范围正成为新审查项。",
+        "insight": "桌面 AI 工具端侧行为值得审查，尤其企业环境。",
+        "cn_impact": "暂无国内信息",
+        "tags": [
+          "Claude Desk…",
+          "隐私",
+          "端侧"
+        ],
+        "source": "Hacker News",
+        "url": "https://github.com/LayoutXML/Umber-Finch-check",
+        "domestic": false,
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "Check if Claude Desktop's hidden device check ran on your computer"
+      },
+      {
+        "ref": 4,
+        "headline": "DeepSeek 工程师视角，模型训练与工程取舍",
+        "category": "AI",
+        "summary": "Hacker News 热帖（371 分）收录一篇 DeepSeek 工程师的文章，谈模型训练过程中的工程判断与取舍。对国内关注 DeepSeek 系模型落地的开发者，文章提供一手视角：在推理优化、训练资源分配上做了什么选择，哪些是工程约束下的妥协。比单纯跑 benchmark 更能看出实际部署里的考量。",
+        "insight": "看模型落地，工程师视角比 benchmark 更实在。",
+        "cn_impact": "DeepSeek 为国产模型，部署落地参考价值高。",
+        "tags": [
+          "DeepSeek",
+          "模型训练",
+          "工程实践"
+        ],
+        "source": "Hacker News",
+        "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+        "domestic": false,
+        "repo": null,
+        "stars": null,
+        "language": null,
+        "today_stars": null,
+        "title_original": "The Mind of a DeepSeek Engineer"
+      }
+    ],
+    "closing": "显存堆料、账号风控、文档停更、端侧审查，AI 工具链的每一环都在被重新定价。你本地跑大模型用的哪张卡，显存够不够？",
+    "editor_note": "本文信息来自公开报道与开源社区，由 AI 辅助整理，细节以原文为准。",
+    "theme": "技术精选",
+    "theme_key": "general",
+    "aigc": true,
+    "fact_warnings": [
+      "第 2 条 summary：V2EX"
+    ],
+    "compliance_notes": [],
+    "review_flags": [],
+    "date": "2026-12-29"
+  }
+}
