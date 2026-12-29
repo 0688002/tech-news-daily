@@ -1,7 +1,7 @@
 {
   "kind": "freeai",
-  "date": "2026-12-28",
-  "generated_at": "2026-12-28T03:21:19",
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T04:59:13",
   "title": "免费 AI 模型日报：10 个近期大参数模型",
   "digest": "",
   "channels": {
@@ -148,7 +148,7 @@
         "region": "海外",
         "group": "长期免费模型",
         "method": "免费层（限速）",
-        "models": "flint-v1.1:free、particle-1:free、nemotron-3.5-super-vl:free 等 6 个",
+        "models": "flint-v1.1:free、particle-1:free、nemotron-3.5-super-vl:free 等 5 个",
         "quota": "isFree 模型限速免费，具体数值以平台为准",
         "quota_source": "https://kilocode.ai",
         "quota_checked": "2026-12-22",
@@ -1124,8 +1124,7 @@
       "url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
       "source": "OpenRouter",
       "sources": [
-        "OpenRouter",
-        "Kilo"
+        "OpenRouter"
       ],
       "context": 1000000,
       "created": "2026-06-04",
@@ -1141,16 +1140,9 @@
           "kind": "免费层（限速）",
           "quota": "免费模型 20 次/分；累计充值 <$10 时 50 次/天，≥$10 时 1000 次/天",
           "quota_source": "https://openrouter.ai/docs/api-reference/limits"
-        },
-        {
-          "source": "Kilo",
-          "platform": "Kilo Code Gateway",
-          "kind": "免费层（限速）",
-          "quota": "isFree 模型限速免费，具体数值以平台为准",
-          "quota_source": "https://kilocode.ai"
         }
       ],
-      "quota": "OpenRouter：免费模型 20 次/分；累计充值 <$10 时 50 次/天，≥$10 时 1000 次/天；Kilo Code Gateway：isFree 模型限速免费，具体数值以平台为准"
+      "quota": "OpenRouter：免费模型 20 次/分；累计充值 <$10 时 50 次/天，≥$10 时 1000 次/天"
     },
     {
       "id": "stepfun-ai/Step-3.7-Flash",
@@ -3048,14 +3040,14 @@
     }
   ],
   "free_models": {
-    "fetched_at": "2026-12-28T03:21:06+00:00",
-    "total": 2477,
+    "fetched_at": "2026-12-29T04:58:58+00:00",
+    "total": 2469,
     "free": 87,
     "new": 0,
-    "raw": 147,
+    "raw": 146,
     "sources": {
       "OpenRouter": {
-        "total": 496,
+        "total": 491,
         "free": 9,
         "new": 0
       },
@@ -3070,8 +3062,8 @@
         "new": 0
       },
       "Kilo": {
-        "total": 486,
-        "free": 6,
+        "total": 482,
+        "free": 5,
         "new": 0
       },
       "OpenCode": {
@@ -3080,7 +3072,7 @@
         "new": 0
       },
       "AirForce": {
-        "total": 663,
+        "total": 664,
         "free": 0,
         "new": 0
       },
@@ -3584,8 +3576,7 @@
         "url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free",
         "source": "OpenRouter",
         "sources": [
-          "OpenRouter",
-          "Kilo"
+          "OpenRouter"
         ],
         "context": 1000000,
         "created": "2026-06-04",
@@ -4595,7 +4586,7 @@
   "sources": {
     "model_sources": {
       "OpenRouter": {
-        "total": 496,
+        "total": 491,
         "free": 9,
         "new": 0
       },
@@ -4610,8 +4601,8 @@
         "new": 0
       },
       "Kilo": {
-        "total": 486,
-        "free": 6,
+        "total": 482,
+        "free": 5,
         "new": 0
       },
       "OpenCode": {
@@ -4620,7 +4611,7 @@
         "new": 0
       },
       "AirForce": {
-        "total": 663,
+        "total": 664,
         "free": 0,
         "new": 0
       },
@@ -4630,11 +4621,18 @@
         "new": 0
       }
     },
-    "model_total": 2477,
+    "model_total": 2469,
     "model_merged": 87,
-    "model_raw": 147
+    "model_raw": 146
   },
   "history": [
+    {
+      "date": "2026-12-29",
+      "title": "免费 AI 模型日报：10 个近期大参数模型",
+      "channels": 18,
+      "models": 87,
+      "new_models": 0
+    },
     {
       "date": "2026-12-28",
       "title": "免费 AI 模型日报：10 个近期大参数模型",
