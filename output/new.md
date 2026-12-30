@@ -1,69 +1,71 @@
-![摩尔线程堆 96GB 显存，Claude 封号风波与 Linux 手册停更封面](new-cover.png)
+![Agent 工程化落地：美团评测体系、Rust 工作台与 MCP 实践封面](new-cover.png)
 
-# 摩尔线程堆 96GB 显存，Claude 封号风波与 Linux 手册停更
+# Agent 工程化落地：美团评测体系、Rust 工作台与 MCP 实践
 
-国产 GPU 靠显存容量切入本地大模型赛道，海外 AI 工具在权限与合规上动作频频，基础开源项目则面临资金断流的现实压力。这几件事横跨硬件、软件与基础设施，直接关联本地算力部署、工具账号安全及 Linux 维护状态。
+**开源项目**
+
+Agent 系统正进入落地期，重点从模型能力转向评测、工具链和数据获取。美团闪购分享了知识库评测驱动能力演进的具体方法，开源社区在工具纳管、跨平台数据访问和审批工作流上有新进展。这五条内容覆盖了评测机制、工具整合、数据获取和流程改造，适合负责 Agent 系统落地的工程师参考。
 
 ## 本期速览
 
-01　摩尔线程 S180 显卡 96GB 显存，AI 算力 920 TFLOPS
-02　Claude 账号被“识别国籍”封禁，工具合规边界
-03　Linux man-pages 停更，维护资金断档
-04　Claude Desktop 隐藏设备检查被质疑
-05　DeepSeek 工程师视角，模型训练与工程取舍
+01　美团闪购：知识库评测驱动 Agent 问答可用率升至 95%
+02　MateOne v0.3.2：Rust 工作台统一管理 30 款 AI CLI
+03　Agent-Reach：零 API 费让 Agent 读取六大社交平台
+04　GFlow v1.6.0：国产审批工作流支持 12 种中国式节点
+05　从查作业实例看懂 Function Calling 与 MCP 的边界
 
-## 01　摩尔线程 S180 显卡 96GB 显存，AI 算力 920 TFLOPS
+## 01　美团闪购：知识库评测驱动 Agent 问答可用率升至 95%
 
-`数码/硬件`　·　快科技　·　[查看来源](https://news.mydrivers.com/1/1176/1176716.htm)
+`AI`　·　美团技术团队　·　[查看来源](https://tech.meituan.com/2026/12/24/Agent-Evaluation-White-Paper-03-Knowledge-Base.html)
 
-摩尔线程在 MUSA 开发者大会发布 MTT S180 全功能显卡，定位第四代 GPU，主打本地大模型、专业设计与 3A 游戏。核心卖点是 96GB 显存，对比 RTX 5090 的 32GB 和 RTX 5080 的 16GB 分别是 3 倍和 6 倍。渲染算力 57.6 TFLOPS，稠密 AI 算力 920 TFLOPS，显存带宽 920GB/s，支持硬件光追、AI 超分插帧。对本地跑大模型的用户，显存容量是硬门槛，单卡跑满 70B 参数模型更从容。
+美团闪购商家 AI 助理将知识库评测嵌入日常迭代。每轮评测生成整改清单和双周报告，错题按节点归因到知识、检索或生成环节，修复后用原问题复测验收，结果入库并生成贡献卡配合小组激励。半年内问答可用率从 59.3% 升至 95.3%，知识库覆盖率从 66.1% 升至 96.7%。
 
-> **点评**　显存堆料对本地大模型友好，适合跑满参模型的用户；国内首发支持 Windows 和 WSL，面向个人智算场景
+> **点评**　评测直接拉动数字变化，适合做 Agent 知识库的工程师参考；美团内部实践，方法可移植到国内 RAG 项目
 
-`#摩尔线程` `#显卡` `#本地大模型`
+`#Agent` `#评测` `#RAG`
 
-## 02　Claude 账号被“识别国籍”封禁，工具合规边界
+## 02　MateOne v0.3.2：Rust 工作台统一管理 30 款 AI CLI
 
-`AI`　·　V2EX　·　[查看来源](https://www.v2ex.com/t/1268439)
+`软件/效率`　·　开源中国　·　[查看来源](https://www.oschina.net/news/504635)
 
-这条记录把 LLM 服务的账号风控、地域限制和“AI 主动声明规则”放到一起：一旦后台策略和对话层文案联动，封号可以发生在单轮对话结束后。对依赖 Claude 做日常开发、文档生成的用户，账号资产和工具可替代性值得提前评估。
+开源 Rust 项目 MateOne v0.3.2 将 30 款 AI CLI 工具整合进统一工作台，内置可替代 IDEA、Navicat、SecureCRT、Postman 和 K8s 的研发面板。主要解决多终端切换时命令参数、环境变量和登录态易混淆的问题，以及查看 200 行 Git Diff 需挂重型 IDE 占用 4GB 内存的痛点。
 
-> **点评**　LLM 工具账号风险真实存在，关键项目别只绑一家；国内用户访问海外 LLM 工具的账号与合规风险需提前规划
+> **点评**　工具链整合工具，适合重度使用 AI CLI 的开发者；开源免费，Rust 实现，国内可直接使用
 
-`#Claude` `#账号风控` `#合规`
+`#开源` `#AI CLI` `#开发工具`
 
-## 03　Linux man-pages 停更，维护资金断档
+## 03　Agent-Reach：零 API 费让 Agent 读取六大社交平台
 
-`开源/编程`　·　Hacker News　·　[查看来源](https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan)
+`AI`　·　GitHub Trending　·　[查看来源](https://github.com/Panniantong/Agent-Reach)
 
-LWN 报道 Linux man-pages 因资金不足不再维护，Hacker News 上 333 条讨论。man-pages 是传统 Unix 工具的手册页集合，很多工程师查命令用法、选项含义仍依赖它。停更意味着拼写错误、参数变更、新工具缺文档等问题不会再被集中修，发行版打包方得各自兜底。对日常敲 man 查命令的开发者，短期体验无感，长期文档可信度下降。
+Panniantong/Agent-Reach 是 Python 编写的开源 CLI 工具，累计 13.0 万 star，新增 +1676。它为 AI Agent 提供读取和搜索 Twitter、Reddit、YouTube、GitHub、Bilibili、小红书的能力，无需为每个平台单独申请 API，也没有按调用计费的费用。
 
-> **点评**　基础设施文档停更，长期依赖 man 查命令要留意；国内 Linux 发行版与用户仍需自行校对文档更新
+> **点评**　Agent 接入多源数据的低成本方案，国内用户可直接使用；支持 Bilibili 和小红书，国内 Agent 项目可直接集成
 
-`#Linux` `#man-pages` `#开源维护`
+`#Agent` `#开源` `#CLI`
 
-## 04　Claude Desktop 隐藏设备检查被质疑
+## 04　GFlow v1.6.0：国产审批工作流支持 12 种中国式节点
 
-`安全`　·　Hacker News　·　[查看来源](https://github.com/LayoutXML/Umber-Finch-check)
+`开源/编程`　·　开源中国　·　[查看来源](https://www.oschina.net/news/504643)
 
-Hacker News 热帖（784 分）讨论 Claude Desktop 是否存在“隐藏设备检查”，开源项目 Umber-Finch-check 用于检测本机是否运行了该检查。项目定位是帮助用户确认桌面客户端在后台收集或验证了什么。对关注端侧隐私、企业 DLP 政策的开发者，桌面 AI 工具的设备指纹、遥测范围正成为新审查项。
+GFlow 极风工作流平台发布 v1.6.0，将审批工作流、智能体和自动化整合在同一平台。底座 GFlow Engine/RuleGo 基于 Apache-2.0 开源，流程定义复用 RuleGo 规则链 DSL。原生支持会签、或签、票签、顺序审批、加签减签、转办、改派、协办、退回任意节点、退回发起人、撤回、离岗代审等中国式审批模式。
 
-> **点评**　桌面 AI 工具端侧行为值得审查，尤其企业环境；暂无国内信息
+> **点评**　适配国产数据库，适合信创背景的系统改造；国产开源，支持国产数据库，国内企业可直接部署
 
-`#Claude Desk…` `#隐私` `#端侧`
+`#工作流` `#开源` `#国产`
 
-## 05　DeepSeek 工程师视角，模型训练与工程取舍
+## 05　从查作业实例看懂 Function Calling 与 MCP 的边界
 
-`AI`　·　Hacker News　·　[查看来源](https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer)
+`AI`　·　博客园　·　[查看来源](https://www.cnblogs.com/leikooo/p/24117466)
 
-Hacker News 热帖（371 分）收录一篇 DeepSeek 工程师的文章，谈模型训练过程中的工程判断与取舍。对国内关注 DeepSeek 系模型落地的开发者，文章提供一手视角：在推理优化、训练资源分配上做了什么选择，哪些是工程约束下的妥协。比单纯跑 benchmark 更能看出实际部署里的考量。
+博客园文章以助教查课程提交记录为例拆解 AI Agent 工具调用：模型选中 get_submissions 接口，传入 assignment_id=3，接口返回 200 但记录为 0 条，模型误答“还没人交”。文章指出 Function Calling 只负责传递参数，结果解读依赖模型上下文理解能力，MCP 解决工具发现和协议标准化问题，两者配合才能避免此类误判。
 
-> **点评**　看模型落地，工程师视角比 benchmark 更实在；DeepSeek 为国产模型，部署落地参考价值高
+> **点评**　简短的工具调用案例，适合团队内部分享；暂无国内信息
 
-`#DeepSeek` `#模型训练` `#工程实践`
+`#MCP` `#Agent` `#Function Ca…`
 
 ## 写在最后
 
-显存堆料、账号风控、文档停更、端侧审查，AI 工具链的每一环都在被重新定价。你本地跑大模型用的哪张卡，显存够不够？
+Agent 工程化的核心不在模型能力，在评测、工具链和数据获取这些脏活累事上。你团队里 Agent 系统最卡在哪一环：评测、工具接入还是数据质量？
 
 *本文信息来自公开报道与开源社区，由 AI 辅助整理，细节以原文为准。*
