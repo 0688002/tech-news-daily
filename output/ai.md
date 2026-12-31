@@ -2,12 +2,15 @@
 
 # 免费 AI 模型日报：10 个近期大参数模型
 
-`2026-12-30`　·　全部 87 个免费模型　·　额度以官网为准
+`2026-12-31`　·　全部 88 个免费模型　·　额度以官网为准
 
 ## 近期大参数模型（最新 10 个）
 
+> 相比上期新增 1 个：Crux-Alpha Free
+
 | 模型 | 上架 | 来源 | 上下文 | 免费额度 | 备注 |
 | --- | --- | --- | --- | --- | --- |
+| [crux-alpha-free](https://opencode.ai/zen) | 2026-12-30 | OpenCode | 1M | OpenCode Zen：free 档模型限速免费；免费对话模型需在 OpenCode 客户端内调用 | 新增、推理 |
 | [deepseek-ai/DeepSeek-V4.1-Flash-1017:auto](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017:auto) | 2026-12-15 | 魔搭 | — | 魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页 | — |
 | [deepseek-ai/DeepSeek-V4.1-Flash-1214](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214) | 2026-12-14 | 魔搭 | — | 魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页 | — |
 | [recursive/flint-v1.1:free](https://openrouter.ai/recursive/flint-v1.1:free) | 2026-12-02 | OpenRouter / Vercel / Kilo / OpenCode | 262K | OpenRouter：免费模型 20 次/分；累计充值 <$10 时 50 次/天，≥$10 时 1000 次/天；Vercel AI Gateway：每月 $5 免费额度，仅限 Free Tier 模型；按模型限速；Kilo Code Gateway：isFree 模型限速免费，具体数值以平台为准；OpenCode Zen：free 档模型限速免费；免费对话模型需在 OpenCode 客户端内调用 | 开源权重、推理 |
@@ -17,8 +20,7 @@
 | [particle-ai/particle-1:free](https://openrouter.ai/particle-ai/particle-1:free) | 2026-10-28 | OpenRouter / Kilo | 1M | OpenRouter：免费模型 20 次/分；累计充值 <$10 时 50 次/天，≥$10 时 1000 次/天；Kilo Code Gateway：isFree 模型限速免费，具体数值以平台为准 | 推理、text+image->text |
 | [deepseek-ai/DeepSeek-V4.1-Flash-1214:auto](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214:auto) | 2026-10-19 | 魔搭 | — | 魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页 | — |
 | [deepseek-ai/DeepSeek-V4.1-Flash-1017](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017) | 2026-10-17 | 魔搭 | — | 魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页 | — |
-| [nvidia/nemotron-3.5-super-vl:free](https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free) | 2026-10-15 | OpenRouter / Kilo / OpenCode | 1M | OpenRouter：免费模型 20 次/分；累计充值 <$10 时 50 次/天，≥$10 时 1000 次/天；Kilo Code Gateway：isFree 模型限速免费，具体数值以平台为准；OpenCode Zen：free 档模型限速免费；免费对话模型需在 OpenCode 客户端内调用 | 开源权重、推理、text+image+video->text |
 
-完整 87 个免费模型见 ai.json。
+完整 88 个免费模型见 ai.json。
 
-额度、限速与条款以各平台官网控制台为准 · 生成于 2026-12-30T03:45:48
+额度、限速与条款以各平台官网控制台为准 · 生成于 2026-12-31T03:54:30

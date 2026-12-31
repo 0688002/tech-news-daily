@@ -1,7 +1,7 @@
 {
   "kind": "freeai",
-  "date": "2026-12-30",
-  "generated_at": "2026-12-30T03:45:48",
+  "date": "2026-12-31",
+  "generated_at": "2026-12-31T03:54:30",
   "title": "免费 AI 模型日报：10 个近期大参数模型",
   "digest": "",
   "channels": {
@@ -178,7 +178,7 @@
         "region": "海外",
         "group": "长期免费模型",
         "method": "免费层（限速）",
-        "models": "flint-v1.1:free、nemotron-3.5-super-vl:free、DeepSeek-V4.1-Flash 等 4 个",
+        "models": "crux-alpha-free、flint-v1.1:free、nemotron-3.5-super-vl:free 等 5 个",
         "quota": "free 档模型限速免费；免费对话模型需在 OpenCode 客户端内调用",
         "quota_source": "https://opencode.ai/docs/zen/",
         "quota_checked": "2026-12-22",
@@ -281,6 +281,33 @@
     ]
   },
   "models": [
+    {
+      "id": "crux-alpha-free",
+      "name": "Crux-Alpha Free",
+      "provider": "opencode",
+      "url": "https://opencode.ai/zen",
+      "source": "OpenCode",
+      "sources": [
+        "OpenCode"
+      ],
+      "context": 1048576,
+      "created": "2026-12-30",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": true,
+      "modality": "",
+      "description": "Stealth reasoning model, free for a limited time",
+      "quotas": [
+        {
+          "source": "OpenCode",
+          "platform": "OpenCode Zen",
+          "kind": "免费层（限速）",
+          "quota": "free 档模型限速免费；免费对话模型需在 OpenCode 客户端内调用",
+          "quota_source": "https://opencode.ai/docs/zen/"
+        }
+      ],
+      "quota": "OpenCode Zen：free 档模型限速免费；免费对话模型需在 OpenCode 客户端内调用"
+    },
     {
       "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017:auto",
       "name": "DeepSeek-V4.1-Flash-1017:auto",
@@ -2721,6 +2748,33 @@
   ],
   "featured_models": [
     {
+      "id": "crux-alpha-free",
+      "name": "Crux-Alpha Free",
+      "provider": "opencode",
+      "url": "https://opencode.ai/zen",
+      "source": "OpenCode",
+      "sources": [
+        "OpenCode"
+      ],
+      "context": 1048576,
+      "created": "2026-12-30",
+      "is_new": true,
+      "open_weight": false,
+      "reasoning": true,
+      "modality": "",
+      "description": "Stealth reasoning model, free for a limited time",
+      "quotas": [
+        {
+          "source": "OpenCode",
+          "platform": "OpenCode Zen",
+          "kind": "免费层（限速）",
+          "quota": "free 档模型限速免费；免费对话模型需在 OpenCode 客户端内调用",
+          "quota_source": "https://opencode.ai/docs/zen/"
+        }
+      ],
+      "quota": "OpenCode Zen：free 档模型限速免费；免费对话模型需在 OpenCode 客户端内调用"
+    },
+    {
       "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017:auto",
       "name": "DeepSeek-V4.1-Flash-1017:auto",
       "provider": "deepseek-ai",
@@ -2994,57 +3048,14 @@
         }
       ],
       "quota": "魔搭 ModelScope：社区推理 API 每日免费调用，需绑定阿里云并实名；单模型上限见模型页"
-    },
-    {
-      "id": "nvidia/nemotron-3.5-super-vl:free",
-      "name": "NVIDIA: Nemotron 3.5 Super VL (free)",
-      "provider": "nvidia",
-      "url": "https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free",
-      "source": "OpenRouter",
-      "sources": [
-        "OpenRouter",
-        "Kilo",
-        "OpenCode"
-      ],
-      "context": 1048576,
-      "created": "2026-10-15",
-      "is_new": false,
-      "open_weight": true,
-      "reasoning": true,
-      "modality": "text+image+video->text",
-      "description": "NVIDIA Nemotron 3.5 Super VL is an open multimodal mixture-of-experts model from NVIDIA, with 12B active parameters out of 120B total. It takes text…",
-      "quotas": [
-        {
-          "source": "OpenRouter",
-          "platform": "OpenRouter",
-          "kind": "免费层（限速）",
-          "quota": "免费模型 20 次/分；累计充值 <$10 时 50 次/天，≥$10 时 1000 次/天",
-          "quota_source": "https://openrouter.ai/docs/api-reference/limits"
-        },
-        {
-          "source": "Kilo",
-          "platform": "Kilo Code Gateway",
-          "kind": "免费层（限速）",
-          "quota": "isFree 模型限速免费，具体数值以平台为准",
-          "quota_source": "https://kilocode.ai"
-        },
-        {
-          "source": "OpenCode",
-          "platform": "OpenCode Zen",
-          "kind": "免费层（限速）",
-          "quota": "free 档模型限速免费；免费对话模型需在 OpenCode 客户端内调用",
-          "quota_source": "https://opencode.ai/docs/zen/"
-        }
-      ],
-      "quota": "OpenRouter：免费模型 20 次/分；累计充值 <$10 时 50 次/天，≥$10 时 1000 次/天；Kilo Code Gateway：isFree 模型限速免费，具体数值以平台为准；OpenCode Zen：free 档模型限速免费；免费对话模型需在 OpenCode 客户端内调用"
     }
   ],
   "free_models": {
-    "fetched_at": "2026-12-30T03:45:33+00:00",
-    "total": 2469,
-    "free": 87,
-    "new": 0,
-    "raw": 146,
+    "fetched_at": "2026-12-31T03:54:15+00:00",
+    "total": 2467,
+    "free": 88,
+    "new": 1,
+    "raw": 147,
     "sources": {
       "OpenRouter": {
         "total": 491,
@@ -3057,7 +3068,7 @@
         "new": 0
       },
       "Vercel": {
-        "total": 574,
+        "total": 572,
         "free": 2,
         "new": 0
       },
@@ -3067,12 +3078,12 @@
         "new": 0
       },
       "OpenCode": {
-        "total": 145,
-        "free": 4,
-        "new": 0
+        "total": 144,
+        "free": 5,
+        "new": 1
       },
       "AirForce": {
-        "total": 664,
+        "total": 665,
         "free": 0,
         "new": 0
       },
@@ -3083,6 +3094,23 @@
       }
     },
     "items": [
+      {
+        "id": "crux-alpha-free",
+        "name": "Crux-Alpha Free",
+        "provider": "opencode",
+        "url": "https://opencode.ai/zen",
+        "source": "OpenCode",
+        "sources": [
+          "OpenCode"
+        ],
+        "context": 1048576,
+        "created": "2026-12-30",
+        "is_new": true,
+        "open_weight": false,
+        "reasoning": true,
+        "modality": "",
+        "description": "Stealth reasoning model, free for a limited time"
+      },
       {
         "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017:auto",
         "name": "DeepSeek-V4.1-Flash-1017:auto",
@@ -4576,7 +4604,17 @@
     ]
   },
   "pool_diff": {
-    "added": [],
+    "added": [
+      {
+        "id": "crux-alpha-free",
+        "name": "Crux-Alpha Free",
+        "url": "https://opencode.ai/zen",
+        "sources": [
+          "OpenCode"
+        ],
+        "created": "2026-12-30"
+      }
+    ],
     "removed": [],
     "domestic": {
       "added": [],
@@ -4596,7 +4634,7 @@
         "new": 0
       },
       "Vercel": {
-        "total": 574,
+        "total": 572,
         "free": 2,
         "new": 0
       },
@@ -4606,12 +4644,12 @@
         "new": 0
       },
       "OpenCode": {
-        "total": 145,
-        "free": 4,
-        "new": 0
+        "total": 144,
+        "free": 5,
+        "new": 1
       },
       "AirForce": {
-        "total": 664,
+        "total": 665,
         "free": 0,
         "new": 0
       },
@@ -4621,11 +4659,18 @@
         "new": 0
       }
     },
-    "model_total": 2469,
-    "model_merged": 87,
-    "model_raw": 146
+    "model_total": 2467,
+    "model_merged": 88,
+    "model_raw": 147
   },
   "history": [
+    {
+      "date": "2026-12-31",
+      "title": "免费 AI 模型日报：10 个近期大参数模型",
+      "channels": 18,
+      "models": 88,
+      "new_models": 1
+    },
     {
       "date": "2026-12-30",
       "title": "免费 AI 模型日报：10 个近期大参数模型",
