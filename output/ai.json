@@ -1,7 +1,7 @@
 {
   "kind": "freeai",
-  "date": "2026-12-31",
-  "generated_at": "2026-12-31T03:54:30",
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T04:03:48",
   "title": "免费 AI 模型日报：10 个近期大参数模型",
   "digest": "",
   "channels": {
@@ -3051,14 +3051,14 @@
     }
   ],
   "free_models": {
-    "fetched_at": "2026-12-31T03:54:15+00:00",
-    "total": 2467,
+    "fetched_at": "2027-01-01T04:03:32+00:00",
+    "total": 2465,
     "free": 88,
     "new": 1,
-    "raw": 147,
+    "raw": 146,
     "sources": {
       "OpenRouter": {
-        "total": 491,
+        "total": 489,
         "free": 9,
         "new": 0
       },
@@ -3068,7 +3068,7 @@
         "new": 0
       },
       "Vercel": {
-        "total": 572,
+        "total": 571,
         "free": 2,
         "new": 0
       },
@@ -3083,7 +3083,7 @@
         "new": 1
       },
       "AirForce": {
-        "total": 665,
+        "total": 666,
         "free": 0,
         "new": 0
       },
@@ -4624,7 +4624,7 @@
   "sources": {
     "model_sources": {
       "OpenRouter": {
-        "total": 491,
+        "total": 489,
         "free": 9,
         "new": 0
       },
@@ -4634,7 +4634,7 @@
         "new": 0
       },
       "Vercel": {
-        "total": 572,
+        "total": 571,
         "free": 2,
         "new": 0
       },
@@ -4649,7 +4649,7 @@
         "new": 1
       },
       "AirForce": {
-        "total": 665,
+        "total": 666,
         "free": 0,
         "new": 0
       },
@@ -4659,11 +4659,18 @@
         "new": 0
       }
     },
-    "model_total": 2467,
+    "model_total": 2465,
     "model_merged": 88,
-    "model_raw": 147
+    "model_raw": 146
   },
   "history": [
+    {
+      "date": "2027-01-01",
+      "title": "免费 AI 模型日报：10 个近期大参数模型",
+      "channels": 18,
+      "models": 88,
+      "new_models": 1
+    },
     {
       "date": "2026-12-31",
       "title": "免费 AI 模型日报：10 个近期大参数模型",
@@ -4754,13 +4761,6 @@
       "channels": 18,
       "models": 70,
       "new_models": 2
-    },
-    {
-      "date": "2026-12-18",
-      "title": "免费 AI API 清单：18 个渠道、71 个免费模型",
-      "channels": 18,
-      "models": 71,
-      "new_models": 3
     }
   ],
   "auto_channels": {
